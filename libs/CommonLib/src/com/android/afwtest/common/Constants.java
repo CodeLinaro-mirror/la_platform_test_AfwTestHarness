@@ -164,13 +164,13 @@ public final class Constants {
     /**
      * Package name of system util app.
      */
-    public static final String SYSTEM_UTIL_PKG_NAME = "com.google.android.afwtest.systemutil";
+    public static final String SYSTEM_UTIL_PKG_NAME = "com.android.afwtest.systemutil";
 
     /**
      * Send NFC bump action.
      */
     public static final String ACTION_SEND_NFC_BUMP
-            = "com.google.android.afwtest.systemutil.action.SEND_NFC_BUMP";
+            = "com.android.afwtest.systemutil.action.SEND_NFC_BUMP";
 
     /**
      * Private constructor to prevent instantiation.

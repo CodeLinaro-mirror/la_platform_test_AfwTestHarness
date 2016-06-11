@@ -56,7 +56,7 @@ public final class NfcBumpSimulator {
      * @param propsConfigFile {@link Properties} configuration file containing NFC bump properties.
      * @return Device admin package name after provisioning completes successfully
      */
-    public static String sendNfcBump(Context context, String propsConfigFile) throws Exception {
+    public static String sendNfcBump(Context context, String propsConfigFile) throws IOException {
 
         TestConfig testConfig = TestConfig.get(propsConfigFile);
 

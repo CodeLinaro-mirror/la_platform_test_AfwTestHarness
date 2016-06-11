@@ -36,7 +36,7 @@ import java.util.Properties;
 public final class Utils {
 
     /**
-     * Start provisioning by sending an intent to AfwTestSystemUtil app.
+     * Start provisioning by sending an intent to AfwThSystemUtil app.
      *
      * @param context {@link Context} object
      * @param nfcBumpFilePath path of the file containing the parameters to be sent in the Nfc bump
