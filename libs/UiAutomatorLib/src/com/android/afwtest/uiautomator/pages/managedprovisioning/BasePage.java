@@ -17,11 +17,13 @@
 package com.android.afwtest.uiautomator.pages.managedprovisioning;
 
 import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_ERROR_MSG_SELECTOR;
-import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_LEARN_MORE_LINK_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_OK_BUTTON_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_PKG_NAME;
 import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_PKG_SELECTOR;
 
 import android.os.SystemClock;
+import android.support.test.uiautomator.By;
+import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
 
 import com.android.afwtest.common.Timer;
@@ -41,6 +43,9 @@ public abstract class BasePage extends UiPage {
      * Thread sleep time, in milliseconds.
      */
     protected static final long THREAD_SLEEP_TIME_MS = TimeUnit.SECONDS.toMillis(1);
+
+    private static final BySelector LEARN_MORE_TEXT_1 =
+            By.res(MANAGED_PROVISIONING_PKG_NAME, "learn_more_text1");
 
     /**
      * Default provisioning timeout in milliseconds.
@@ -96,7 +101,7 @@ public abstract class BasePage extends UiPage {
             }
 
             // Dismiss the dialog with: "Your administrator has the ability to monitor...".
-            if (getUiDevice().hasObject(MANAGED_PROVISIONING_LEARN_MORE_LINK_SELECTOR)) {
+            if (getUiDevice().hasObject(LEARN_MORE_TEXT_1)) {
                 getUiDevice().findObject(MANAGED_PROVISIONING_OK_BUTTON_SELECTOR).click();
                 SystemClock.sleep(THREAD_SLEEP_TIME_MS);
                 continue;

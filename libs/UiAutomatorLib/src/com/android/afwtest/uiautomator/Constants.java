@@ -18,6 +18,7 @@ package com.android.afwtest.uiautomator;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
+import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
@@ -38,6 +39,12 @@ public final class Constants {
      * GMSCore Pakcage name.
      */
     public static final String GMS_PKG_NAME = "com.google.android.gms";
+
+    /**
+     * GMSCore package name regular expression string.
+     */
+    public static final String GMS_PKG_NAME_REGEX =
+            "com.google.android.gms(|.policy_auth)";
 
     /**
      * Managed provisioning package name.
@@ -75,7 +82,7 @@ public final class Constants {
      * Regular expression string to match resource id of GMSCore NEXT button.
      */
     public static final String GMS_NEXT_BTN_RESOURCE_ID_REGEX =
-            GMS_PKG_NAME + ":id/(auth_setup_wizard_navbar_next|suw_navbar_next)";
+            GMS_PKG_NAME_REGEX + ":id/(auth_setup_wizard_navbar_next|suw_navbar_next)";
 
     /**
      * {@link BySelector} for {@link Button} in GMS core with description "ACCEPT".
@@ -106,7 +113,14 @@ public final class Constants {
     /**
      * {@link BySelector} for {@link CheckBox} in GMS core with resource-id "agree_backup".
      */
-    public static final BySelector GMS_CHECK_BOX_SELECTOR = By.res(GMS_PKG_NAME, "agree_backup");
+    public static final BySelector GMS_CHECK_BOX_SELECTOR =
+            By.res(Pattern.compile(GMS_PKG_NAME_REGEX + ":id/agree_backup"));
+
+    /**
+     * {@link BySelector} for {@link Button} in GMS core with text "CLOSE".
+     */
+    public static final BySelector GMS_CLOSE_BACKUP_MESSAGE_SELECTOR =
+            By.pkg(GMS_PKG_NAME).text("CLOSE");
 
     /**
      * @{@link BySelector} for downloading MDMs in GmsCore.
@@ -117,32 +131,28 @@ public final class Constants {
                     .pkg(GMS_PKG_NAME);
 
     /**
+     * {@link BySelector} for GMSCore web view UI.
+     */
+    public static final BySelector GMS_WEBVIEW_SELECTOR =
+            By.pkg(Constants.GMS_PKG_NAME).clazz(WebView.class.getName());
+
+    /**
      * @{@link BySelector} unique to the add account page of GmsCore.
      */
     public static final BySelector GMS_ADD_ACCOUNT_PAGE_SELECTOR =
             By.pkg(GMS_PKG_NAME).desc("Add your account");
 
     /**
-     * {@link BySelector} for {@link Button} in ManagedProvisioning with with
-     * resource-id suw_navbar_next.
+     * {@link BySelector} for {@link Button} in ManagedProvisioning to set up the profile/device.
      */
     public static final BySelector MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR = By.res(
-            MANAGED_PROVISIONING_PKG_NAME, "suw_navbar_next");
+            Pattern.compile(MANAGED_PROVISIONING_PKG_NAME + ":id/(suw_navbar_next|setup_button)"));
 
     /**
      * {@link BySelector} in ManagedProvisioning.
      */
     public static final BySelector MANAGED_PROVISIONING_PKG_SELECTOR = By.pkg(
             MANAGED_PROVISIONING_PKG_NAME);
-
-
-    /**
-     * {@link BySelector} for "Learn more" button on some Managed Provisioning dialog.
-     */
-    public static final BySelector MANAGED_PROVISIONING_LEARN_MORE_LINK_SELECTOR =
-            By.res(MANAGED_PROVISIONING_PKG_NAME, "learn_more_link")
-                    .enabled(true)
-                    .clickable(true);
 
     /**
      * {@link BySelector} for {@link Button} in ManagedProvisioning with resource-id

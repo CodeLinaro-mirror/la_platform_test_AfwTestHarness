@@ -18,7 +18,7 @@ package com.android.afwtest.uiautomator.pages.gms;
 
 import static com.android.afwtest.uiautomator.Constants.GMS_DOWNLOADING_DIALOG_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_RES_SELECTOR;
-import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
+import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME_REGEX;
 
 import android.os.SystemClock;
 import android.support.test.uiautomator.By;
@@ -31,6 +31,7 @@ import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
 
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  * GMS Google Apps device policy page.
@@ -62,7 +63,8 @@ public final class GoogleAppsDevicePolicyPage extends UiPage {
      * {@link BySelector} for the MDM app icon.
      */
     private static final BySelector MDM_ICON_SELECTOR =
-            By.res(GMS_PKG_NAME, "auth_device_management_download_app_icon");
+            By.res(Pattern.compile(GMS_PKG_NAME_REGEX +
+                    ":id/auth_device_management_download_app_icon"));
 
     /**
      * Constructor.

@@ -16,29 +16,25 @@
 
 package com.android.afwtest.uiautomator.pages.gms;
 
-import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_SELECTOR;
-import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
-import static com.android.afwtest.uiautomator.Constants.GMS_TEXT_FIELD_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BTN_RESOURCE_ID_REGEX;
+import static com.android.afwtest.uiautomator.Constants.GMS_WEBVIEW_SELECTOR;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
+import android.view.KeyCharacterMap;
+import android.view.KeyEvent;
 
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
-import com.android.afwtest.uiautomator.utils.TextField;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
+
+import java.util.regex.Pattern;
 
 /**
  * GMS Core auth enter password page.
  */
 public final class EnterPasswordPage extends UiPage {
-
-    /**
-     * {@link BySelector} unique to this page.
-     */
-    private static final BySelector ENTER_PASSWORD_PAGE_SELECTOR =
-            By.pkg(GMS_PKG_NAME).desc("Forgot password?");
 
     /**
      * Password of the account to add.
@@ -57,23 +53,11 @@ public final class EnterPasswordPage extends UiPage {
     }
 
     /**
-     * Constructor.
-     *
-     * @param uiDevice {@link UiDevice} object
-     * @param config {@link TestConfig} object holding test configurations
-     * @param customPasswordKey property key of the password in {@link TestConfig}
-     */
-    public EnterPasswordPage(UiDevice uiDevice, TestConfig config, String customPasswordKey) {
-        super(uiDevice, config);
-        mPassword = config.getProperty(customPasswordKey);
-    }
-
-    /**
      * {@inheritDoc}
      */
     @Override
     public BySelector uniqueElement() {
-        return ENTER_PASSWORD_PAGE_SELECTOR;
+        return GMS_WEBVIEW_SELECTOR;
     }
 
     /**
@@ -81,10 +65,19 @@ public final class EnterPasswordPage extends UiPage {
      */
     @Override
     public void navigate() throws Exception {
-        TextField.enterTextAndActivateNavigationBtn(getUiDevice(),
-                GMS_TEXT_FIELD_SELECTOR,
-                mPassword,
-                GMS_NEXT_BUTTON_SELECTOR);
-        WidgetUtils.waitAndClick(getUiDevice(), GMS_NEXT_BUTTON_SELECTOR);
+        //Enter password by key event
+        KeyCharacterMap map = KeyCharacterMap.load(KeyCharacterMap.VIRTUAL_KEYBOARD);
+        KeyEvent[] events = map.getEvents(mPassword.toCharArray());
+        for (KeyEvent event : events) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                getUiDevice().pressKeyCode(event.getKeyCode(), event.getMetaState());
+            }
+        }
+
+        WidgetUtils.waitAndClick(getUiDevice(),
+                By.res(Pattern.compile(GMS_NEXT_BTN_RESOURCE_ID_REGEX)));
+        // Wait until the next button is gone.
+        WidgetUtils.waitToBeGone(getUiDevice(),
+                By.res(Pattern.compile(GMS_NEXT_BTN_RESOURCE_ID_REGEX)));
     }
 }

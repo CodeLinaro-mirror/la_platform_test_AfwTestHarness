@@ -28,6 +28,7 @@ import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
 
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  * Managed Provisioning setup your profile page.
@@ -40,7 +41,8 @@ public class SetupYourProfilePage extends BasePage {
      * {@link BySelector} unique to this page.
      */
     private static final BySelector SET_UP_YOUR_PROFILE_PAGE_SELECTOR =
-            By.pkg(MANAGED_PROVISIONING_PKG_NAME).text("Set up your profile");
+            By.pkg(MANAGED_PROVISIONING_PKG_NAME)
+                    .text(Pattern.compile("Set up .* profile"));
 
     /**
      * Constructor.

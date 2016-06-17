@@ -23,11 +23,13 @@ import static com.android.afwtest.uiautomator.Constants.STAT_TESTDPC_WORK_PROFIL
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
+import android.widget.CheckBox;
 
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
 
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  * Managed Provisioning setup your device page.
@@ -37,13 +39,23 @@ public class SetupYourDevicePage extends BasePage {
     /**
      * Default UI waiting time, in milliseconds.
      */
-    private static final long DEFAULT_TIMEOUT_MS = TimeUnit.SECONDS.toMillis(3);
+    private static final long DEFAULT_TIMEOUT_MS = TimeUnit.SECONDS.toMillis(20);
 
     /**
      * {@link BySelector} unique to this page.
      */
     private static final BySelector SET_UP_YOUR_DEVICE_PAGE_SELECTOR =
-            By.pkg(MANAGED_PROVISIONING_PKG_NAME).text("Set up your device");
+            By.pkg(MANAGED_PROVISIONING_PKG_NAME)
+                    .text(Pattern.compile("Set up work device"));
+
+    /**
+     * {@link BySelector} for {@link CheckBox} with resource-id user_consent_checkbox on
+     * base ManagedProvisioning dialog.
+     */
+    private static final BySelector MANAGED_PROVISIONING_CONSENT_CHECKBOX_SELECTOR =
+            By.res(MANAGED_PROVISIONING_PKG_NAME, "user_consent_checkbox")
+                    .clazz(CheckBox.class.getName())
+                    .checkable(true);
 
     /**
      * Constructor.
@@ -69,6 +81,8 @@ public class SetupYourDevicePage extends BasePage {
     @Override
     public void navigate() throws Exception {
         WidgetUtils.waitAndClick(getUiDevice(), MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR,
+                DEFAULT_TIMEOUT_MS);
+        WidgetUtils.waitAndClick(getUiDevice(), MANAGED_PROVISIONING_CONSENT_CHECKBOX_SELECTOR,
                 DEFAULT_TIMEOUT_MS);
 
         onProvisioningStarted();

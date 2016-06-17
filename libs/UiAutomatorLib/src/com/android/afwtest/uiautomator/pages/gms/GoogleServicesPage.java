@@ -17,8 +17,9 @@
 package com.android.afwtest.uiautomator.pages.gms;
 
 import static com.android.afwtest.uiautomator.Constants.GMS_CHECK_BOX_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.GMS_CLOSE_BACKUP_MESSAGE_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_RES_SELECTOR;
-import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
+import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME_REGEX;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
@@ -33,6 +34,7 @@ import com.android.afwtest.uiautomator.utils.WidgetUtils;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  * GMS Core Google Services page.
@@ -48,7 +50,7 @@ public final class GoogleServicesPage extends UiPage {
      * {@link BySelector} unique to this page.
      */
     private static final BySelector GOOGLE_SERVICES_PAGE_SELECTOR =
-            By.pkg(GMS_PKG_NAME).text("Google services");
+            By.pkg(Pattern.compile(GMS_PKG_NAME_REGEX)).text("Google services");
 
     /**
      * Constructor.
@@ -82,8 +84,12 @@ public final class GoogleServicesPage extends UiPage {
      */
     @Override
     public void navigate() throws Exception {
+        // Un-check "agree backup" checkbox.
+        WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_CHECK_BOX_SELECTOR, DEFAULT_TIMEOUT_MS);
 
-        WidgetUtils.waitAndClick(getUiDevice(), GMS_CHECK_BOX_SELECTOR, DEFAULT_TIMEOUT_MS);
+        // Click on CLOSE button, if exists
+        WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_CLOSE_BACKUP_MESSAGE_SELECTOR,
+                DEFAULT_TIMEOUT_MS);
 
         // Scroll down
         UiScrollable page = new UiScrollable(

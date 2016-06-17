@@ -29,7 +29,6 @@ import android.support.test.uiautomator.UiObject2;
 import android.support.test.uiautomator.UiWatcher;
 import android.text.TextUtils;
 import android.util.Log;
-import android.widget.Button;
 
 import com.android.afwtest.common.test.TestConfig;
 
@@ -58,26 +57,19 @@ public final class AfwTestUiWatcher implements UiWatcher {
     /**
      * Regex string for app crashed message.
      */
-    private static final String APP_STOPPED_MSG_REGEX = "Unfortunately,.*has stopped.*";
+    private static final String APP_STOPPED_MSG_REGEX = ".*has stopped.*";
 
     /**
-     * {@link Pattern} to match app crashed message.
-     */
-    private static final Pattern APP_STOPPED_MSG_PATTERN = Pattern.compile(APP_STOPPED_MSG_REGEX);
-
-    /**
-     * {@link BySelector} for app crashed message.
+     * {@link BySelector} for app stopped dialog title.
      */
     private static final BySelector APP_STOPPED_MSG_SELECTOR =
-            By.res(ANDROID_PKG_NAME, "message")
-                    .text(APP_STOPPED_MSG_PATTERN);
+            By.res(ANDROID_PKG_NAME, "alertTitle");
 
     /**
-     * {@link BySelector} for "OK" button on app crash dialog.
+     * {@link BySelector} for mute option on app stop dialog.
      */
-    private static final BySelector APP_STOPPED_DIALOG_OK_BUTTON_SELECTOR =
-            By.clazz(Button.class.getName())
-                    .text("OK");
+    private static final BySelector APP_STOPPED_DIALOG_MUTE_SELECTOR =
+            By.res(ANDROID_PKG_NAME, "aerr_mute");
 
     /**
      * Words to match for "Accept" button's text or description.
@@ -191,7 +183,7 @@ public final class AfwTestUiWatcher implements UiWatcher {
     private boolean clearAppStoppedDialog() throws IOException {
 
         if (mUiDevice.hasObject(APP_STOPPED_MSG_SELECTOR)
-                && mUiDevice.hasObject(APP_STOPPED_DIALOG_OK_BUTTON_SELECTOR)) {
+                && mUiDevice.hasObject(APP_STOPPED_DIALOG_MUTE_SELECTOR)) {
 
             UiObject2 msgWidget = mUiDevice.findObject(APP_STOPPED_MSG_SELECTOR);
             if (msgWidget != null) {
@@ -204,7 +196,7 @@ public final class AfwTestUiWatcher implements UiWatcher {
                 }
                 Log.w(TAG, String.format("Auto closing: %s", msg));
                 sFatalAppCrashMsg = null;
-                return safeClick(mUiDevice.findObject(APP_STOPPED_DIALOG_OK_BUTTON_SELECTOR));
+                return safeClick(mUiDevice.findObject(APP_STOPPED_DIALOG_MUTE_SELECTOR));
             }
         }
 
