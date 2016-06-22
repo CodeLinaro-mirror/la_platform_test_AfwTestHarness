@@ -22,11 +22,15 @@ import com.android.tradefed.build.IBuildInfo;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.device.PackageInfo;
+import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.targetprep.TargetSetupError;
+import com.android.tradefed.util.CommandResult;
+import com.android.tradefed.util.CommandStatus;
 import com.android.tradefed.util.RunUtil;
 
 import java.io.File;
 import java.util.concurrent.TimeUnit;
+
 
 /**
  * Abstract class to keep common functionality.
@@ -34,6 +38,7 @@ import java.util.concurrent.TimeUnit;
 public abstract class AfwTestTargetPreparer {
 
     private CtsBuildHelper mBuildHelper;
+    private Long mTimeoutSecs = TimeUnit.MINUTES.toSeconds(5);
 
     /**
      * Gets an instance of {@link CtsBuildHelper}.
@@ -134,6 +139,44 @@ public abstract class AfwTestTargetPreparer {
         }
 
         return TestConfig.getInstance().getTimeoutSize();
+    }
+
+    /**
+     * Wipes device via fastboot.
+     *
+     * <p>
+     * Refers to com.android.tradefed.targetprep.DeviceWiper
+     * </p>
+     *
+     * @param device test device
+     */
+    protected void wipeDevice(ITestDevice device)
+            throws DeviceNotAvailableException, TargetSetupError {
+
+        CLog.i(String.format("Wiping device %s".format(device.getSerialNumber())));
+
+        device.rebootIntoBootloader();
+        fastbootFormat(device, "cache");
+        fastbootFormat(device, "userdata");
+        device.executeFastbootCommand("reboot");
+    }
+
+
+    /**
+     * Performs fastboot erase/format operation on certain partition
+     *
+     * @param device test device
+     * @param partition android partition, e.g. userdata, cache, system
+     */
+    protected void fastbootFormat(ITestDevice device, String partition)
+            throws DeviceNotAvailableException, TargetSetupError {
+
+        CLog.i("Attempting: fastboot format %s", partition);
+        CommandResult r = device.executeLongFastbootCommand("format", partition);
+        if (r.getStatus() != CommandStatus.SUCCESS) {
+            throw new TargetSetupError(
+                    String.format("format %s failed: %s", partition, r.getStderr()));
+        }
     }
 }
 
