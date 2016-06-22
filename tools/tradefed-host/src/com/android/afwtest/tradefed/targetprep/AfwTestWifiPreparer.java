@@ -91,8 +91,13 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
 
         // Implement retry.
         for (int i = 0; i < mWifiAttempts; ++i) {
-            if (device.connectToWifiNetworkIfNeeded(wifiSsid, wifiPassword)) {
-                return;
+            try {
+
+                if (device.connectToWifiNetworkIfNeeded(wifiSsid, wifiPassword)) {
+                    return;
+                }
+            } catch(Exception e) {
+                CLog.e("Error trying to connect to Wifi:", e);
             }
             boolean lastAttempt = (i + 1) == mWifiAttempts;
             if (!lastAttempt) {

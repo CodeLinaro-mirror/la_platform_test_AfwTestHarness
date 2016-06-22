@@ -25,8 +25,6 @@ import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.targetprep.ITargetPreparer;
 import com.android.tradefed.targetprep.TargetSetupError;
-import com.android.tradefed.util.CommandResult;
-import com.android.tradefed.util.CommandStatus;
 
 import java.util.concurrent.TimeUnit;
 
@@ -176,39 +174,6 @@ public class AfwTestFactoryReset extends AfwTestTargetPreparer implements ITarge
             result += " --ez afwtest.wipe.protection.data true";
         }
         return result;
-    }
-
-    /**
-     * Wipes device via fastboot.
-     *
-     * @param device test device
-     */
-    private void wipeDevice(ITestDevice device)
-            throws DeviceNotAvailableException, TargetSetupError {
-
-        CLog.i(String.format("Wiping device %s".format(device.getSerialNumber())));
-
-        device.rebootIntoBootloader();
-        fastbootFormat(device, "cache");
-        fastbootFormat(device, "userdata");
-        device.executeFastbootCommand("reboot");
-    }
-
-    /**
-     * Performs fastboot erase/format operation on certain partition
-     *
-     * @param device test device
-     * @param partition android partition, e.g. userdata, cache, system
-     */
-    private void fastbootFormat(ITestDevice device, String partition)
-            throws DeviceNotAvailableException, TargetSetupError {
-
-        CLog.i("Attempting: fastboot format %s", partition);
-        CommandResult r = device.executeLongFastbootCommand("format", partition);
-        if (r.getStatus() != CommandStatus.SUCCESS) {
-            throw new TargetSetupError(
-                    String.format("format %s failed: %s", partition, r.getStderr()));
-        }
     }
 }
 
