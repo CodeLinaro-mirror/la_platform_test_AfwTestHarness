@@ -16,7 +16,7 @@
 
 package com.android.afwtest.uiautomator.pages.gms;
 
-import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BTN_RESOURCE_ID_REGEX;
+import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_WEBVIEW_SELECTOR;
 
 import android.support.test.uiautomator.By;
@@ -28,8 +28,6 @@ import android.view.KeyEvent;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
-
-import java.util.regex.Pattern;
 
 /**
  * GMS Core auth enter password page.
@@ -74,10 +72,8 @@ public final class EnterPasswordPage extends UiPage {
             }
         }
 
-        WidgetUtils.waitAndClick(getUiDevice(),
-                By.res(Pattern.compile(GMS_NEXT_BTN_RESOURCE_ID_REGEX)));
+        WidgetUtils.waitAndClick(getUiDevice(), GMS_NEXT_BUTTON_SELECTOR);
         // Wait until the next button is gone.
-        WidgetUtils.waitToBeGone(getUiDevice(),
-                By.res(Pattern.compile(GMS_NEXT_BTN_RESOURCE_ID_REGEX)));
+        WidgetUtils.waitToBeGone(getUiDevice(), GMS_NEXT_BUTTON_SELECTOR);
     }
 }

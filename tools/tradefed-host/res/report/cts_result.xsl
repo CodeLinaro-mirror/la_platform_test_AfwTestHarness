@@ -325,9 +325,7 @@
                         </TR>
                         <TR>
                             <TD class="rowtitle">Afw Test Harness Version</TD>
-                            <TD>
-                                <xsl:value-of select="2.0.1"/>
-                            </TD>
+                            <TD>2.0.1</TD>
                         </TR>
                         <TR>
                             <TD class="rowtitle">Test timeout</TD>
