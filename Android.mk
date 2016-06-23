@@ -14,4 +14,8 @@
 # limitations under the License.
 #
 
+include test/AfwTestHarness/build/config.mk
+include test/AfwTestHarness/AfwTestHarnessBuildUtil.mk
+include test/AfwTestHarness/AfwTestHarnessBuild.mk
+
 include $(call all-subdir-makefiles)
