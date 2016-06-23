@@ -18,7 +18,6 @@
     <plan name="afw-userdebug-build">
         <package name="AfwTestNfcProvisioningTestCases"/>
         <package name="AfwTestSuwDoProvisioningTestCases"/>
-        <package name="AfwTestSuwPoProvisioningTestCases"/>
     </plan>
 
     <!-- For user build-->

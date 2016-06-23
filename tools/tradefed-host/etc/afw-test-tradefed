@@ -16,7 +16,8 @@
 #
 
 # launcher script for afw-test-tradefed harness
-# Can be used from an Android build environment, or a standalone android-afw-test zip
+# Can be used from an Android build environment, or a standalone
+# android-afw-test-harness zip
 
 checkFile() {
     if [ ! -f "$1" ]; then
