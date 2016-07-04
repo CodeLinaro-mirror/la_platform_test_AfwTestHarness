@@ -60,7 +60,7 @@ public class AfwTestEncryptDevice extends AfwTestTargetPreparer implements ITarg
             CLog.i(String.format("Encrypting device %s: #%d", device.getSerialNumber(), i+1));
 
             // Exit from loop if the device is encrypted successfully
-            if (device.encryptDevice(mInplace)) {
+            if (encryptDevice(device)) {
                 break;
             }
 
@@ -75,7 +75,27 @@ public class AfwTestEncryptDevice extends AfwTestTargetPreparer implements ITarg
         }
 
         device.waitForDeviceAvailable(TimeUnit.SECONDS.toMillis(mTimeoutSecs) * getTimeoutSize());
-
         CLog.i(String.format("Device %s is encrypted successfully", device.getSerialNumber()));
+
+        postDeviceEncryption(device);
+    }
+
+    /**
+     * Encrypts the device.
+     *
+     * @param device test device
+     * @return {@code true} if device was encrypted successfully; {@code false} otherwise
+     */
+    protected boolean encryptDevice(ITestDevice device) throws DeviceNotAvailableException {
+        return device.encryptDevice(mInplace);
+    }
+
+    /**
+     * Actions after encryption.
+     *
+     * @param device test device
+     */
+    protected void postDeviceEncryption(ITestDevice device) throws DeviceNotAvailableException {
+        // By default do nothing.
     }
 }

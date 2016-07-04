@@ -18,7 +18,8 @@
 afw_th_test_packages := \
     AfwTestNfcProvisioningTestCases \
     AfwTestNonSuwPoProvisioningTestCases \
-    AfwTestSuwDoProvisioningTestCases
+    AfwTestSuwDoProvisioningTestCases \
+    AfwTestSuwPoProvisioningTestCases
 
 # Support packages
 afw_th_support_packages := \
