@@ -26,7 +26,7 @@
     <include name="afw-test-common"/>
 
     <!-- Encrypt Device -->
-    <target_preparer class="com.android.afwtest.tradefed.targetprep.AfwTestEncryptDevice"/>
+    <include name="afw-test-encrypt-device"/>
 
     <!-- Connect wifi -->
     <include name="afw-test-wifi"/>
