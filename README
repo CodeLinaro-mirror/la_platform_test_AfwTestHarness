@@ -55,7 +55,7 @@ To build Afw Test Harness, browse to this directory and then:
 
 Similar to CTS, "make afw-test-harness" will create a directory,
 
-  out/host/<platform>/afw-test/android-cts
+  out/host/<platform>/afw-th/android-cts
 
 which contains all necessary binaries, configuration files and tools to run the
 test suite. This directory is also zipped into a file, android-afw-test-harness.zip,
@@ -81,10 +81,10 @@ Run Afw Test Harness
    Type 'list plans' to see all the test plans.
 
    Plan definitions can be found in:
-     out/host/<platform>/afw-test/android-cts/repository/plans.
+     out/host/<platform>/afw-th/android-cts/repository/plans.
 
   Each test plan is a xml file which contains all or several test packages from
-  afw-test/tests.
+  AfwTestHarness/tests.
 
   Plan 'afw-userdebug-build' contains all test packages that require a userdebug build.
   Plan 'afw-user-build' can run on user build but requires the test device to be setup

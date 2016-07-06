@@ -17,7 +17,7 @@
 -include test/AfwTestHarness/AfwTestCaseList.mk
 
 afw_th_src_dir := test/AfwTestHarness
-afw_th_dir := $(HOST_OUT)/afw-test
+afw_th_dir := $(HOST_OUT)/afw-th
 afw_th_tools_src_dir := $(afw_th_src_dir)/tools
 afw_th_tests_src_dir := $(afw_th_src_dir)/tests
 
@@ -52,7 +52,7 @@ $(DEFAULT_TEST_PLAN): $(afw_th_dir)/all_afw_th_files_stamp $(afw_th_tools_src_di
 
 afw_th_name := android-afw-test-harness
 
-# Package afw-test and clean up.
+# Package afw-test-harness and clean up.
 #
 INTERNAL_AFW_TH_TARGET := $(afw_th_dir)/$(afw_th_name).zip
 $(INTERNAL_AFW_TH_TARGET): PRIVATE_NAME := android-cts
@@ -66,4 +66,4 @@ $(INTERNAL_AFW_TH_TARGET): $(afw_th_dir)/all_afw_th_files_stamp $(DEFAULT_TEST_P
 
 .PHONY: afw-test-harness
 afw-test-harness: $(INTERNAL_AFW_TH_TARGET) adb
-
+$(call dist-for-goals,afw-test-harness,$(INTERNAL_AFW_TEST_TARGET))
