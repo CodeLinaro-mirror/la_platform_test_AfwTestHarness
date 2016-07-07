@@ -66,4 +66,4 @@ $(INTERNAL_AFW_TH_TARGET): $(afw_th_dir)/all_afw_th_files_stamp $(DEFAULT_TEST_P
 
 .PHONY: afw-test-harness
 afw-test-harness: $(INTERNAL_AFW_TH_TARGET) adb
-$(call dist-for-goals,afw-test-harness,$(INTERNAL_AFW_TEST_TARGET))
+$(call dist-for-goals,afw-test-harness,$(INTERNAL_AFW_TH_TARGET))
