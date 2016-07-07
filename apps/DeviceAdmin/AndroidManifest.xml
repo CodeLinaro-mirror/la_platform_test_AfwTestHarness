@@ -17,12 +17,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.android.afwtest.deviceadmin" >
 
-    <uses-sdk android:minSdkVersion="22"/>
+    <uses-sdk android:minSdkVersion="22" android:targetSdkVersion="23"/>
 
     <application>
          <receiver
             android:name=".AdminReceiver"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
             <meta-data android:name="android.app.device_admin"
                        android:resource="@xml/device_admin" />
             <intent-filter>
@@ -32,7 +33,8 @@
 
         <activity
                 android:name="com.android.afwtest.deviceadmin.FactoryResetActivity"
-                android:label="Factory Reset" >
+                android:label="Factory Reset"
+                android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
