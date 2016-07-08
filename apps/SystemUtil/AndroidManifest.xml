@@ -18,7 +18,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
           package="com.android.afwtest.systemutil" >
 
-    <uses-sdk android:minSdkVersion="22" />
+    <uses-sdk android:minSdkVersion="22" android:targetSdkVersion="23"/>
 
     <uses-permission android:name="android.permission.CHANGE_CONFIGURATION"/>
     <uses-permission android:name="android.permission.DISPATCH_NFC_MESSAGE" />
@@ -41,7 +41,8 @@
         <!-- NFC Bump Sender activity -->
         <activity
                 android:name="com.android.afwtest.systemutil.NfcBumpSender"
-                android:label="NFC Bump Sender" >
+                android:label="NFC Bump Sender"
+                android:exported="true">
             <intent-filter>
                 <action android:name="com.android.afwtest.systemutil.action.SEND_NFC_BUMP" />
                 <category android:name="android.intent.category.DEFAULT" />
