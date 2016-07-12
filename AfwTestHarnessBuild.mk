@@ -62,7 +62,8 @@ $(INTERNAL_AFW_TH_TARGET): TMP_DIR := $(afw_th_dir)/temp
 $(INTERNAL_AFW_TH_TARGET): $(afw_th_dir)/all_afw_th_files_stamp $(DEFAULT_TEST_PLAN)
 	$(hide) echo "Package Android for Work Test Harness: $@"
 	$(hide) $(ACP) -f $(afw_th_src_dir)/afw-test.props $(PRIVATE_DIR)/repository/testcases
-	$(hide) cd $(dir $@) && zip -rq $(notdir $@) $(PRIVATE_NAME)
+	$(hide) $(ACP) -f $(afw_th_src_dir)/zip_exclude.lst $(afw_th_dir)
+	$(hide) cd $(dir $@) && zip -rq $(notdir $@) $(PRIVATE_NAME) -x@zip_exclude.lst
 
 .PHONY: afw-test-harness
 afw-test-harness: $(INTERNAL_AFW_TH_TARGET) adb
