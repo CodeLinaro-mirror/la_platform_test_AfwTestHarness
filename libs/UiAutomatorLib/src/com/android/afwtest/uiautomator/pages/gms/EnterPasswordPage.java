@@ -51,6 +51,18 @@ public final class EnterPasswordPage extends UiPage {
     }
 
     /**
+     * Constructor.
+     *
+     * @param uiDevice {@link UiDevice} object
+     * @param config {@link TestConfig} object holding test configurations
+     * @param customPasswordKey property key of the password in {@link TestConfig}
+     */
+    public EnterPasswordPage(UiDevice uiDevice, TestConfig config, String customPasswordKey) {
+        super(uiDevice, config);
+        mPassword = config.getProperty(customPasswordKey);
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
