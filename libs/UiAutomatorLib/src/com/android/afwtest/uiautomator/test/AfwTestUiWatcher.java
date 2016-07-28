@@ -77,7 +77,8 @@ public final class AfwTestUiWatcher implements UiWatcher {
     private static final String[] ACCEPT_WORDS = {
             "[aA]ccept", "ACCEPT",
             "[aA]gree", "AGREE",
-            "[aA]llow", "ALLOW"};
+            "[aA]llow", "ALLOW",
+            "[cC]lose", "CLOSE"};
 
     /**
      * {@link Pattern} to match any "Accept" word in {@link #ACCEPT_WORDS}.
