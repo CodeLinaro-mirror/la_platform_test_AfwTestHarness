@@ -1,0 +1,79 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.android.afwtest.qrcodeprovisioning;
+
+import static com.android.afwtest.common.test.TestConfig.DEFAULT_TEST_CONFIG_FILE;
+
+import android.app.admin.DevicePolicyManager;
+import android.content.Context;
+import android.support.test.uiautomator.UiAutomatorTestCase;
+
+import com.android.afwtest.common.qrcodeprovisioning.Utils;
+import com.android.afwtest.common.test.TestConfig;
+import com.android.afwtest.uiautomator.provisioning.AutomationDriver;
+import com.android.afwtest.uiautomator.test.AfwTestUiWatcher;
+
+/**
+ * QR code provisioning test.
+ */
+public class QRCodeProvisioningTest extends UiAutomatorTestCase {
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void setUp() throws Exception {
+        super.setUp();
+
+        AfwTestUiWatcher.register(getUiDevice());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void tearDown() throws Exception {
+        AfwTestUiWatcher.unregister(getUiDevice());
+
+        super.tearDown();
+    }
+
+    /**
+     * Gets application context.
+     *
+     * @return application context
+     */
+    protected Context getContext() {
+        return getInstrumentation().getContext();
+    }
+
+    /**
+     * Test QR code provisioning flow.
+     */
+    public void testQRCodeProvisioning() throws Exception {
+        // Start provisioning
+        String deviceAdminPkgName = Utils.startProvisioning(getContext(), DEFAULT_TEST_CONFIG_FILE);
+        assertNotNull(deviceAdminPkgName);
+        AutomationDriver driver = new AutomationDriver(getUiDevice());
+        assertTrue("QR Code provisioning didn't finish",
+                driver.runQRCodeProvisioning(TestConfig.getDefault()));
+        DevicePolicyManager devicePolicyManager =
+                (DevicePolicyManager) getContext().getSystemService(Context.DEVICE_POLICY_SERVICE);
+        // Verify if the device is provisioned.
+        assertTrue("Provisioning failed", devicePolicyManager.isDeviceOwnerApp(deviceAdminPkgName));
+    }
+}
