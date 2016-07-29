@@ -23,12 +23,10 @@ import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
-import android.support.test.uiautomator.UiScrollable;
-import android.support.test.uiautomator.UiSelector;
-import android.widget.ScrollView;
 
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
+import com.android.afwtest.uiautomator.utils.Device;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
 
 import java.io.IOException;
@@ -85,10 +83,14 @@ public final class GoogleServicesPage extends UiPage {
 
         WidgetUtils.waitAndClick(getUiDevice(), GMS_CHECK_BOX_SELECTOR, DEFAULT_TIMEOUT_MS);
 
-        // Scroll down
-        UiScrollable page = new UiScrollable(
-                new UiSelector().className(ScrollView.class.getName()));
-        page.flingToEnd(5);
+        // Scroll up so that the Next button appears.
+        for (int i = 0; i < 5; ++i) {
+            Device.swipeUp(getUiDevice());
+            if (WidgetUtils.safeWait(getUiDevice(),
+                    GMS_NEXT_BUTTON_RES_SELECTOR, TimeUnit.SECONDS.toMillis(3)) != null) {
+                break;
+            }
+        }
 
         WidgetUtils.waitAndClick(getUiDevice(), GMS_NEXT_BUTTON_RES_SELECTOR, DEFAULT_TIMEOUT_MS);
     }
