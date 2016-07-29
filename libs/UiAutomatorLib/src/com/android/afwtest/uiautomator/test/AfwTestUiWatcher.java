@@ -134,7 +134,6 @@ public final class AfwTestUiWatcher implements UiWatcher {
     private AfwTestUiWatcher(UiDevice uiDevice) throws Exception {
         mUiDevice = uiDevice;
         mAppCrashWhitelist = new ArrayList<String>();
-        mAppCrashWhitelist.add("Google Play services");
         mAppCrashWhitelist.addAll(TestConfig.getDefault().getAppCrashWhitelist());
     }
 
