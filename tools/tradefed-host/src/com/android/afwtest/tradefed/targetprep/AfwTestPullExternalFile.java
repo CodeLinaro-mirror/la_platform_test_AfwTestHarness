@@ -27,7 +27,6 @@ import com.android.tradefed.targetprep.TargetSetupError;
 import com.android.tradefed.util.FileUtil;
 
 import java.io.File;
-import java.io.IOException;
 
 /**
  * A target cleaner to copy file from the external storage of the device to host after the
