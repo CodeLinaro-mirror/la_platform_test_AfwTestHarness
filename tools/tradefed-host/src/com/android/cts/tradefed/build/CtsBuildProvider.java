@@ -15,13 +15,12 @@
  */
 package com.android.cts.tradefed.build;
 
+import com.android.ddmlib.Log;
 import com.android.tradefed.build.FolderBuildInfo;
 import com.android.tradefed.build.IBuildInfo;
 import com.android.tradefed.build.IBuildProvider;
 import com.android.tradefed.build.IFolderBuildInfo;
 import com.android.tradefed.config.Option;
-import com.android.tradefed.log.LogUtil.CLog;
-import com.android.ddmlib.Log;
 
 import java.io.File;
 
