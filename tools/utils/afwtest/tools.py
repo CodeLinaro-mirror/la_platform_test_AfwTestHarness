@@ -29,9 +29,6 @@ class TestPackage(object):
 
   The package structure is currently stored using Python dictionaries and lists. Translation
   to XML is done via a DOM tree that gets created on demand.
-
-  TODO: Instead of using an internal data structure, using a DOM tree directly would increase
-  the usability. For example, one could easily create an instance by parsing an existing XML.
   """
 
   class TestSuite(object):
