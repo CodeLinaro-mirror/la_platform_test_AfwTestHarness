@@ -326,7 +326,7 @@
                         <TR>
                             <TD class="rowtitle">Afw Test Harness Version</TD>
                             <TD>
-                                <xsl:value-of select="1.4"/>
+                                <xsl:value-of select="1.5"/>
                             </TD>
                         </TR>
                         <TR>
