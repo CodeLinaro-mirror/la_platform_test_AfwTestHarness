@@ -107,7 +107,7 @@ Run Afw Test Harness
 5. If the device supports both 64 bits & 32 bits abi, you can force the test
    harness to run on a specific abi, e.g.:
 
-   cts-tf > run cts --plan afw-userdebug-build --force-abi 64
+   cts-tf > run cts --plan afw-userdebug-build --force-abi 64 -l DEBUG
 
 6.For more options:
    cts-tf > run cts --help

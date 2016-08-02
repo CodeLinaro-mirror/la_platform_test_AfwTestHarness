@@ -23,9 +23,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 
-import java.io.IOException;
-
 import com.android.afwtest.common.nfcprovisioning.NfcBumpSimulator;
+
+import java.io.IOException;
 
 /**
  * Activity to send a nfc bump.
