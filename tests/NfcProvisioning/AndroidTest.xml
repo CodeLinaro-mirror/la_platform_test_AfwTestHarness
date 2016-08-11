@@ -24,9 +24,6 @@
     <!-- General device setup. -->
     <include name="afw-test-common"/>
 
-    <!-- Push afw-test.props -->
-    <include name="afw-test-push-test-suite-config"/>
-
     <!-- Dump testing environment info to android-cts/repository/logs/ -->
     <target_preparer class="com.android.afwtest.tradefed.targetprep.AfwTestEnvDumper" >
         <option name="file-name-prefix" value="AfwTestNfcProvisioningTestCases"/>

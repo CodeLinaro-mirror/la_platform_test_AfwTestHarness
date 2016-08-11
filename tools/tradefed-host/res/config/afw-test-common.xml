@@ -28,4 +28,7 @@
         <option name="run-command" value="settings put global package_verifier_enable 0" />
     </target_preparer>
 
+    <!-- Push afw-test.props -->
+    <include name="afw-test-push-test-suite-config"/>
+
 </configuration>

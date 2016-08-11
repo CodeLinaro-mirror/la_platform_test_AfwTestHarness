@@ -30,9 +30,6 @@
     <!-- Connect wifi -->
     <include name="afw-test-wifi"/>
 
-    <!-- Push afw-test.props -->
-    <include name="afw-test-push-test-suite-config"/>
-
     <!-- Uninstall TestDpc and reset users. -->
     <include name="afw-test-uninstall-testdpc-and-reset-users"/>
 
