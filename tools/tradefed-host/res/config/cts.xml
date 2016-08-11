@@ -27,6 +27,7 @@
         <option name="screenshot-on-failure" value="true"/>
         <option name="screenshot" value="true"/>
         <option name="bugreport" value="true"/>
+        <option name="skip-connectivity-check" value="true"/>
     </test>
     <logger class="com.android.tradefed.log.FileLogger" />
     <result_reporter class="com.android.cts.tradefed.result.CtsXmlResultReporter" />
