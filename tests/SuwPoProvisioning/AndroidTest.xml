@@ -31,9 +31,6 @@
     <!-- Connect wifi -->
     <include name="afw-test-wifi"/>
 
-    <!-- Push afw-test.props -->
-    <include name="afw-test-push-test-suite-config"/>
-
     <!-- Remove non-primary user after the test. -->
     <target_preparer class="com.android.afwtest.tradefed.targetprep.AfwTestUserRemover">
         <option name="remove-users-before-test" value="false"/>
