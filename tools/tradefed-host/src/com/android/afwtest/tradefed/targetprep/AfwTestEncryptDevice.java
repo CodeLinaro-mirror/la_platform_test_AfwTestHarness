@@ -24,6 +24,9 @@ import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.targetprep.ITargetPreparer;
 import com.android.tradefed.targetprep.TargetSetupError;
+import com.android.tradefed.device.CollectingOutputReceiver;
+import com.android.ddmlib.NullOutputReceiver;
+
 
 import java.util.concurrent.TimeUnit;
 
@@ -48,6 +51,18 @@ public class AfwTestEncryptDevice extends AfwTestTargetPreparer implements ITarg
     @Option(name = "attempts",
             description = "Number of attempts to encrypt the device")
     private int mAttempts = 3;
+
+    /** Adb command timeout, in milliseconds. */
+    private static final int CMD_TIMEOUT = (int)TimeUnit.MINUTES.toMillis(2);
+
+    /** The password for encrypting and decrypting the device. */
+    private static final String ENCRYPTION_PASSWORD = "android";
+
+    /** Encrypting with inplace can take up to 2 hours. */
+    private static final int ENCRYPTION_INPLACE_TIMEOUT_MIN = 2 * 60;
+
+    /** Encrypting with wipe can take up to 20 minutes. */
+    private static final long ENCRYPTION_WIPE_TIMEOUT_MIN = 20;
 
     /**
      * {@inheritDoc}
@@ -87,7 +102,46 @@ public class AfwTestEncryptDevice extends AfwTestTargetPreparer implements ITarg
      * @return {@code true} if device was encrypted successfully; {@code false} otherwise
      */
     protected boolean encryptDevice(ITestDevice device) throws DeviceNotAvailableException {
-        return device.encryptDevice(mInplace);
+        if (!device.isEncryptionSupported()) {
+            throw new UnsupportedOperationException(String.format("Can't encrypt device %s: "
+                    + "encryption not supported", device.getSerialNumber()));
+        }
+
+        if (device.isDeviceEncrypted()) {
+            CLog.d("Device %s is already encrypted, skipping...", device.getSerialNumber());
+            return true;
+        }
+
+        String encryptMethod;
+        long timeout;
+        if (mInplace) {
+            encryptMethod = "inplace";
+            timeout = ENCRYPTION_INPLACE_TIMEOUT_MIN;
+        } else {
+            encryptMethod = "wipe";
+            timeout = ENCRYPTION_WIPE_TIMEOUT_MIN;
+        }
+
+        CLog.i("Encrypting device %s via %s", device.getSerialNumber(), encryptMethod);
+
+        // enable crypto takes one of the following formats:
+        // cryptfs enablecrypto <wipe|inplace> <passwd>
+        // cryptfs enablecrypto <wipe|inplace> default|password|pin|pattern [passwd]
+        // Try the first one first, if it outputs "500 <process_id> Usage: ...", try the second.
+        CollectingOutputReceiver receiver = new CollectingOutputReceiver();
+        String command = String.format("vdc cryptfs enablecrypto %s \"%s\"", encryptMethod,
+                ENCRYPTION_PASSWORD);
+        device.executeShellCommand(command, receiver, timeout, TimeUnit.MINUTES, 1);
+        if (receiver.getOutput().split(":")[0].matches("500 \\d+ Usage")) {
+            command = String.format("vdc cryptfs enablecrypto %s default", encryptMethod);
+            device.executeShellCommand(command,
+                    new NullOutputReceiver(), timeout, TimeUnit.MINUTES, 1);
+        }
+
+        device.waitForDeviceNotAvailable(CMD_TIMEOUT);
+        device.waitForDeviceOnline();
+
+        return device.isDeviceEncrypted();
     }
 
     /**
