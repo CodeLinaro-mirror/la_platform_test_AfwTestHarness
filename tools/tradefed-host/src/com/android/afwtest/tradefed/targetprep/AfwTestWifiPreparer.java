@@ -38,6 +38,15 @@ import java.util.Properties;
 @OptionClass(alias = "afw-test-wifi")
 public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements ITargetCleaner {
 
+    /**
+     * Package name of the system util app.
+     */
+    private static final String UTIL_PKG_NAME = "com.android.afwtest.util";
+
+    /** Shell command template for connect/disconnect wifi. */
+    private static final String ADB_SHELL_CMD_TEMPL =
+            "am instrument -w %s com.android.afwtest.util/.Wifi";
+
     @Option(name = "wifi-config-file",
             description = "The file name containing wifi configuration.")
     private String mConfigFileName = null;
@@ -45,6 +54,10 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
     @Option(name = "wifi-ssid-key",
             description = "The key of wifi ssid in the config file.")
     private String mWifiSsidKey = null;
+
+    @Option(name = "wifi-security-type-key",
+            description = "The key of wifi security type in the config file.")
+    private String mWifiSecurityType = null;
 
     @Option(name = "wifi-password-key",
             description = "The key of wifi password in the config file.")
@@ -57,6 +70,9 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
     @Option(name = "disconnect-wifi-after-test",
             description = "Disconnect from wifi network after test completes.")
     private boolean mDisconnectWifiAfterTest = true;
+
+    /** Whether to connect with AfwThUtil app. */
+    private boolean mWifiConnectedWithUtilApp = false;
 
     /**
      * {@inheritDoc}
@@ -74,30 +90,38 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
         }
 
         File configFile = new File(getCtsBuildHelper(buildInfo).getTestCasesDir(), mConfigFileName);
-        Properties props = null;
+        Properties props;
         try {
             props = readProperties(configFile);
         } catch (IOException e) {
-            throw new TargetSetupError("Failed to read prop file: " + configFile.getAbsolutePath());
+            throw new TargetSetupError(
+                    String.format("Failed to read prop file: %s", configFile.getAbsolutePath()));
         }
 
         String wifiSsid = props.getProperty(mWifiSsidKey, "");
+        String wifiSecurityType = props.getProperty(mWifiSecurityType, "");
         String wifiPassword = props.getProperty(mWifiPasswordKey, "");
 
         if (wifiSsid.isEmpty()) {
-            throw new TargetSetupError(
-                    mWifiSsidKey + " not specified in file " + configFile.getAbsolutePath());
+            throw new TargetSetupError(String.format(
+                    "%s not specified in file %s", mWifiSsidKey, configFile.getAbsolutePath()));
+        }
+
+        // tradefed doesn't support WEP wifi; connect to it by AfwThUtil
+        if ("WEP".equals(wifiSecurityType)) {
+            mWifiConnectedWithUtilApp = true;
+            connectWifiWithUtilApp(device, wifiSsid, wifiSecurityType, wifiPassword);
+            return;
         }
 
         // Implement retry.
         for (int i = 0; i < mWifiAttempts; ++i) {
             try {
-
                 if (device.connectToWifiNetworkIfNeeded(wifiSsid, wifiPassword)) {
                     return;
                 }
-            } catch(Exception e) {
-                CLog.e("Error trying to connect to Wifi:", e);
+            } catch (Exception e) {
+                CLog.e(e);
             }
             boolean lastAttempt = (i + 1) == mWifiAttempts;
             if (!lastAttempt) {
@@ -117,12 +141,76 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
             throws DeviceNotAvailableException {
 
         if (mDisconnectWifiAfterTest && device.isWifiEnabled()) {
-            if (device.disconnectFromWifi()) {
-                CLog.i("Successfully disconnected from wifi network on %s",
-                        device.getSerialNumber());
+            if (mWifiConnectedWithUtilApp) {
+                disconnectWifiWithUtilApp(device);
             } else {
-                CLog.w("Failed to disconnect from wifi network on %s", device.getSerialNumber());
+                if (device.disconnectFromWifi()) {
+                    CLog.i("Successfully disconnected from wifi network on %s",
+                            device.getSerialNumber());
+                } else {
+                    CLog.w("Failed to disconnect from wifi network on %s",
+                            device.getSerialNumber());
+                }
             }
+        }
+    }
+
+    /**
+     * Connects to wifi with AfwThUtil app.
+     *
+     * @param device test device
+     * @param wifiSSID WIFI SSID
+     * @param securityType WIFI security type
+     * @param password WIFI password
+     */
+    private void connectWifiWithUtilApp(ITestDevice device,
+            String wifiSSID,
+            String securityType,
+            String password)
+            throws TargetSetupError, DeviceNotAvailableException {
+        String args = String.format("-e action connect -e ssid %s", wifiSSID);
+        if (securityType != null && !securityType.isEmpty()) {
+            args = String.format("%s -e security_type %s", args, securityType);
+        }
+        if (password != null && !password.isEmpty()) {
+            args = String.format("%s -e password %s", args, password);
+        }
+
+        String cmdStr = String.format(ADB_SHELL_CMD_TEMPL, args);
+        CLog.i(String.format("Shell: %s", cmdStr));
+        String result = device.executeShellCommand(cmdStr);
+        if (result != null && result.contains("result=SUCCESS")) {
+            CLog.i(String.format(
+                    "Successfully connected to wifi network %s(security_type=%s) on %s",
+                    wifiSSID,
+                    securityType,
+                    device.getSerialNumber()));
+        } else {
+            throw new TargetSetupError(String.format(
+                    "Failed to connected to wifi network %s(security_type=%s) on %s: %s",
+                    wifiSSID,
+                    securityType,
+                    device.getSerialNumber(),
+                    result));
+        }
+    }
+
+    /**
+     * Disconnects from Wifi with AfwThUtil app.
+     *
+     * @param device test device
+     */
+    private void disconnectWifiWithUtilApp(ITestDevice device) throws DeviceNotAvailableException {
+        String cmdStr = String.format(ADB_SHELL_CMD_TEMPL, "-e action disconnect");
+        CLog.i(String.format("Shell: %s", cmdStr));
+        String result = device.executeShellCommand(cmdStr);
+        if (result != null && result.contains("result=SUCCESS")) {
+            CLog.i(String.format("Successfully disconnected from wifi network on %s",
+                    device.getSerialNumber()));
+        } else {
+            CLog.w(String.format("Failed to disconnect from wifi network on %s: %s",
+                    device.getSerialNumber(),
+                    result));
         }
     }
 

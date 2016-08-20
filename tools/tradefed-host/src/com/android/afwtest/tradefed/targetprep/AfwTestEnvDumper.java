@@ -86,7 +86,7 @@ public class AfwTestEnvDumper extends AfwTestTargetPreparer implements ITargetCl
             os.write(str.getBytes());
             StreamUtil.flushAndCloseStream(os);
 
-            CLog.i("Dumped file: " + dumpFile.getAbsolutePath());
+            CLog.i(String.format("Dumped file: %s", dumpFile.getAbsolutePath()));
         } catch (IOException exception) {
             CLog.e("Failed to dump app versions to file", e);
         }
@@ -95,7 +95,7 @@ public class AfwTestEnvDumper extends AfwTestTargetPreparer implements ITargetCl
     /**
      * Gets environment configurations as string.
      *
-     * @param deivce testing device
+     * @param device testing device
      * @return environment configuration as string
      */
     protected String getEnv(ITestDevice device) throws DeviceNotAvailableException {

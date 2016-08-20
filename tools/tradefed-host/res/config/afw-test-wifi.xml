@@ -16,9 +16,15 @@
 
 <configuration description="Connect to wifi network">
 
+    <!-- Install device admin app -->
+    <target_preparer class="com.android.cts.tradefed.targetprep.CtsApkInstaller">
+        <option name="test-file-name" value="AfwThUtil.apk" />
+    </target_preparer>
+
     <target_preparer class="com.android.afwtest.tradefed.targetprep.AfwTestWifiPreparer" >
         <option name="wifi-config-file" value="afw-test.props"/>
         <option name="wifi-ssid-key" value="wifi_ssid"/>
+        <option name="wifi-security-type-key" value="wifi_security_type"/>
         <option name="wifi-password-key" value="wifi_password"/>
         <option name="disconnect-wifi-after-test" value="false"/>
     </target_preparer>
