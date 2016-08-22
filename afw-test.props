@@ -1,4 +1,5 @@
 device_admin_pkg_name=com.afwsamples.testdpc
+device_admin_receiver=com.afwsamples.testdpc.DeviceAdminReceiver
 device_admin_pkg_location=https://testdpc-latest-apk.appspot.com
 device_admin_pkg_signature_hash=gJD2YwtOiWJHkSMkkIfLRlj-quNqG1fb6v100QmzM9w=
 wifi_ssid=

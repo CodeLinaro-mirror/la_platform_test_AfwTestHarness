@@ -18,6 +18,7 @@
 afw_th_test_packages := \
     AfwTestNfcProvisioningTestCases \
     AfwTestNonSuwPoProvisioningTestCases \
+    AfwTestQRCodeProvisioningTestCases \
     AfwTestSuwDoProvisioningTestCases \
     AfwTestSuwPoProvisioningTestCases
 

@@ -33,6 +33,7 @@ import com.android.afwtest.uiautomator.pages.gms.GoogleAppsDevicePolicyPage;
 import com.android.afwtest.uiautomator.pages.gms.GoogleServicesPage;
 import com.android.afwtest.uiautomator.pages.managedprovisioning.ErrorPage;
 import com.android.afwtest.uiautomator.pages.managedprovisioning.NfcProvisioningPage;
+import com.android.afwtest.uiautomator.pages.managedprovisioning.QRCodeProvisioningPage;
 import com.android.afwtest.uiautomator.pages.managedprovisioning.SetupYourDevicePage;
 import com.android.afwtest.uiautomator.pages.managedprovisioning.SetupYourProfilePage;
 import com.android.afwtest.uiautomator.pages.packageinstaller.DeviceAccessPage;
@@ -83,6 +84,16 @@ public class AutomationDriver {
      */
     public boolean runNfcProvisioning(TestConfig testConfig) throws Exception {
         return navigate(getNfcProvisioningPages(testConfig));
+    }
+
+    /**
+     * Runs the QR Code provisioning flow.
+     *
+     * @param testConfig test configurations required for provisioning automation
+     * @return {@code true} if provisioning completes, {@code false} otherwise
+     */
+    public boolean runQRCodeProvisioning(TestConfig testConfig) throws Exception {
+        return navigate(getQRCodeProvisioningPages(testConfig));
     }
 
     /**
@@ -155,6 +166,33 @@ public class AutomationDriver {
     private List<UiPage> getNfcProvisioningPages(TestConfig testConfig) {
         List<UiPage> pages = new LinkedList<>();
         pages.add(new NfcProvisioningPage(mUiDevice, testConfig));
+
+        // Land on the mdm page.
+        UiPage mdmPage =
+                new LandingPage(mUiDevice, testConfig, By.pkg(testConfig.getDeviceAdminPkgName()));
+        PageSkipper pageSkipper = new PageSkipper(mUiDevice, mdmPage.uniqueElement(), testConfig);
+
+        pages.add(pageSkipper);
+        pages.add(mdmPage);
+
+        // Setup page skipper.
+        Set<String> packageNameBlacklist = new HashSet<String>();
+        packageNameBlacklist.add(MANAGED_PROVISIONING_PKG_NAME);
+        packageNameBlacklist.add(testConfig.getDeviceAdminPkgName());
+        pageSkipper.setPackageNameBlacklist(packageNameBlacklist);
+
+        return pages;
+    }
+
+    /**
+     * Gets the list of {@link UiPage} for QR code provisioning flow.
+     *
+     * @param testConfig test configurations required for provisioning automation
+     * @return list of {@link UiPage} representing the setup wizard DO provisioning flow
+     */
+    private List<UiPage> getQRCodeProvisioningPages(TestConfig testConfig) {
+        List<UiPage> pages = new LinkedList<>();
+        pages.add(new QRCodeProvisioningPage(mUiDevice, testConfig));
 
         // Land on the mdm page.
         UiPage mdmPage =

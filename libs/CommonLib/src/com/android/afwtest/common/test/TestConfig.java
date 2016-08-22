@@ -20,6 +20,7 @@ import static com.android.afwtest.common.Constants.KEY_APP_CRASH_WHITELIST;
 import static com.android.afwtest.common.Constants.KEY_DEVICE_ADMIN_PKG_CHECKSUM;
 import static com.android.afwtest.common.Constants.KEY_DEVICE_ADMIN_PKG_LOCATION;
 import static com.android.afwtest.common.Constants.KEY_DEVICE_ADMIN_PKG_NAME;
+import static com.android.afwtest.common.Constants.KEY_DEVICE_ADMIN_RECEIVER;
 import static com.android.afwtest.common.Constants.KEY_DEVICE_ADMIN_PKG_SIGNATURE_HASH;
 import static com.android.afwtest.common.Constants.KEY_MUTE_APP_CRASH_DIALOGS;
 import static com.android.afwtest.common.Constants.KEY_OEM_WIDGETS;
@@ -126,6 +127,25 @@ public final class TestConfig {
      */
     public String getDeviceAdminPkgName(String defaultValue) {
         return mProps.getProperty(KEY_DEVICE_ADMIN_PKG_NAME, defaultValue);
+    }
+
+    /**
+     * Gets device admin receiver.
+     *
+     * @return device admin receiver
+     */
+    public String getDeviceAdminReceiver() {
+        return mProps.getProperty(KEY_DEVICE_ADMIN_RECEIVER);
+    }
+
+    /**
+     * Gets device admin receiver.
+     *
+     * @param defaultValue default value if device admin receiver is not found
+     * @return device admin receiver
+     */
+    public String getDeviceAdminReceiver(String defaultValue) {
+        return mProps.getProperty(KEY_DEVICE_ADMIN_RECEIVER, defaultValue);
     }
 
     /**
