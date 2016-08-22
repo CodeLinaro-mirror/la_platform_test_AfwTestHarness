@@ -27,6 +27,11 @@ public final class Constants {
     public static final String KEY_DEVICE_ADMIN_PKG_NAME = "device_admin_pkg_name";
 
     /**
+     * Property key of device admin receiver, used in the test configuration file.
+     */
+    public static final String KEY_DEVICE_ADMIN_RECEIVER = "device_admin_receiver";
+
+    /**
      * Property key of device admin package location, used in the test configuration file.
      */
     public static final String KEY_DEVICE_ADMIN_PKG_LOCATION = "device_admin_pkg_location";
@@ -171,6 +176,19 @@ public final class Constants {
      */
     public static final String ACTION_SEND_NFC_BUMP
             = "com.android.afwtest.systemutil.action.SEND_NFC_BUMP";
+
+    /**
+     * Start QR code provisioning action.
+     */
+    public static final String ACTION_START_QR_CODE_PROVISIONING
+            = "com.android.afwtest.systemutil.action.START_QR_CODE_PROVISIONING";
+
+
+    /**
+     * Constant string for the user to specify the path of the file
+     * that contains QR code provisioning configurations.
+     */
+    public static final String QR_CODE_FILE = "QRCodeFile";
 
     /**
      * Private constructor to prevent instantiation.

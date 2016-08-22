@@ -22,6 +22,7 @@
 
     <uses-permission android:name="android.permission.CHANGE_CONFIGURATION"/>
     <uses-permission android:name="android.permission.DISPATCH_NFC_MESSAGE" />
+    <uses-permission android:name="android.permission.DISPATCH_PROVISIONING_MESSAGE"/>
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
     <uses-permission android:name="android.permission.MANAGE_ACCOUNTS" />
 
@@ -48,5 +49,17 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <!-- Start QR Code provisioning activity -->
+        <activity
+                android:name="com.android.afwtest.systemutil.StartQRCodeProvisioning"
+                android:label="QR code provisioning"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.afwtest.systemutil.action.START_QR_CODE_PROVISIONING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
     </application>
 </manifest>
