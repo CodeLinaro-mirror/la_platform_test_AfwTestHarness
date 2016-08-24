@@ -92,9 +92,13 @@ public class AfwTestUserRemover implements ITargetCleaner {
             }
 
             if (device.removeUser(userId)) {
-                CLog.i("Successfully removed user %d on %s", userId, device.getSerialNumber());
+                CLog.i(String.format("Successfully removed user %d on %s",
+                        userId,
+                        device.getSerialNumber()));
             } else {
-                CLog.e("Failed to remove user %d on %s", userId, device.getSerialNumber());
+                CLog.e(String.format("Failed to remove user %d on %s",
+                        userId,
+                        device.getSerialNumber()));
                 success = false;
             }
         }

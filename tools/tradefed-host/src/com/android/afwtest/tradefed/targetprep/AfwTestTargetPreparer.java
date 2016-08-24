@@ -171,7 +171,7 @@ public abstract class AfwTestTargetPreparer {
     protected void fastbootFormat(ITestDevice device, String partition)
             throws DeviceNotAvailableException, TargetSetupError {
 
-        CLog.i("Attempting: fastboot format %s", partition);
+        CLog.i(String.format("Attempting: fastboot format %s", partition));
         CommandResult r = device.executeLongFastbootCommand("format", partition);
         if (r.getStatus() != CommandStatus.SUCCESS) {
             throw new TargetSetupError(
