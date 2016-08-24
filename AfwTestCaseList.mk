@@ -25,7 +25,8 @@ afw_th_test_packages := \
 # Support packages
 afw_th_support_packages := \
     AfwThDeviceAdmin \
-    AfwThSystemUtil
+    AfwThSystemUtil \
+    AfwThUtil
 
 
 # All the test case apk files that will end up under the repository/testcases
