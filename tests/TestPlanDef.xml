@@ -19,7 +19,6 @@
         <package name="AfwTestNfcProvisioningTestCases"/>
         <package name="AfwTestQRCodeProvisioningTestCases"/>
         <package name="AfwTestSuwDoProvisioningTestCases"/>
-        <package name="AfwTestSuwPoProvisioningTestCases"/>
     </plan>
 
     <!-- For user build-->
