@@ -39,6 +39,8 @@ $(afw_th_dir)/all_afw_th_files_stamp: $(AFW_TH_TEST_CASES) $(AFW_TH_SUPPORT_PACK
 	$(hide) $(ACP) -f $(afw_th_tools_src_dir)/prebuilt/TestDeviceSetup.apk $(PRIVATE_DIR)/repository/testcases
 # Copy prebuilt CtsDeviceInfo which is required for afw-test-tradefed
 	$(hide) $(ACP) -f $(afw_th_tools_src_dir)/prebuilt/CtsDeviceInfo.apk $(PRIVATE_DIR)/repository/testcases
+# Copy prebuilt TestDpc which is required for afw-test-tradefed
+	$(hide) $(ACP) -f $(afw_th_tools_src_dir)/prebuilt/TestDpc.apk $(PRIVATE_DIR)/repository/testcases
 	$(hide) touch $@
 
 
