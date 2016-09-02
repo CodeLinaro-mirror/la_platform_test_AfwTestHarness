@@ -15,13 +15,8 @@
 -->
 
 <configuration description="Create managed profile">
-    <!-- Push TestDPC.apk -->
-    <target_preparer class="com.android.cts.tradefed.targetprep.CtsApkInstaller">
-        <option name="test-file-name" value="TestDpc.apk" />
-        <option name="install-arg" value="-r"/>
-    </target_preparer>
-
     <target_preparer class="com.android.afwtest.tradefed.targetprep.AfwTestManagedProfileCreator">
-        <option name="profile-owner" value="com.example.testdpc/.DeviceAdminReceiver"/>
+        <option name="profile-owner-apk" value="TestDpc.apk"/>
+        <option name="profile-owner-component" value="com.afwsamples.testdpc/.DeviceAdminReceiver"/>
     </target_preparer>
 </configuration>
