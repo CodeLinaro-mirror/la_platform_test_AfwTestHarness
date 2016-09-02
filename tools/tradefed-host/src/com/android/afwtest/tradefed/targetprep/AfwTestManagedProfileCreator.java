@@ -5,34 +5,32 @@ import com.android.tradefed.config.Option;
 import com.android.tradefed.config.OptionClass;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
+import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.targetprep.ITargetCleaner;
 import com.android.tradefed.targetprep.ITargetPreparer;
 import com.android.tradefed.targetprep.TargetSetupError;
-import com.android.tradefed.util.FileUtil;
-import com.android.cts.tradefed.targetprep.CtsApkInstaller;
 
-import java.io.File;
 /**
  * A {@link ITargetPreparer} that creates a managed profile in the testing device.
  */
 @OptionClass(alias = "afw-test-create-managed-profile")
-public class AfwTestManagedProfileCreator implements ITargetPreparer {
+public class AfwTestManagedProfileCreator extends AfwTestTargetPreparer
+        implements ITargetCleaner {
 
     @Option(name = "remove-after-test",
             description = "Remove work profile after test.")
     private boolean mRemoveAfterTest = true;
 
-    @Option(name = "profile-owner",
-            description = "Profile owner to set.")
-    private String mProfileOwner = null;
+    @Option(name = "profile-owner-component",
+            description = "Profile owner component to set; optional")
+    private String mProfileOwnerComponent = null;
 
     @Option(name = "profile-owner-apk",
-            description = "Profile owner apk path.")
-    private String mProfileOwnerPackage = null;
+            description = "Profile owner apk path; optional")
+    private String mProfileOwnerApk = null;
 
-    /* UserID for user in managed profile.*/
-    private int managedProfileUserId;
-
+    /** UserID for user in managed profile.*/
+    private int mManagedProfileUserId;
 
     /**
      * {@inheritDoc}
@@ -50,24 +48,42 @@ public class AfwTestManagedProfileCreator implements ITargetPreparer {
         if (!pmCmdTokens[0].contains("Success:")) {
             throw new TargetSetupError("Managed profile creation failed.");
         }
-        managedProfileUserId = Integer.parseInt(pmCmdTokens[pmCmdTokens.length-1]);
+        mManagedProfileUserId = Integer.parseInt(pmCmdTokens[pmCmdTokens.length-1]);
 
         // Start managed profile user.
-        device.startUser(managedProfileUserId);
+        device.startUser(mManagedProfileUserId);
 
-        if (mProfileOwner != null) {
-            String command = "dpm set-profile-owner --user " + managedProfileUserId + " " +
-                    mProfileOwner;
+        CLog.i(String.format("New user created: %d", mManagedProfileUserId));
+
+        if (mProfileOwnerComponent != null && mProfileOwnerApk != null) {
+            device.installPackageForUser(
+                    getApk(buildInfo, mProfileOwnerApk), true, mManagedProfileUserId);
+            String command = String.format("dpm set-profile-owner --user %d %s",
+                    mManagedProfileUserId, mProfileOwnerComponent);
             String commandOutput = device.executeShellCommand(command);
             String[] cmdTokens = commandOutput.split("\\s+");
             if (!cmdTokens[0].contains("Success:")) {
                 throw new RuntimeException(String.format("Fail to setup %s as profile owner.",
-                        mProfileOwner));
+                        mProfileOwnerComponent));
             }
+
+            CLog.i(String.format("% was set as profile owner of user %d",
+                    mProfileOwnerComponent, mManagedProfileUserId));
         }
 
         // Reboot device to create the apps in managed profile.
         device.reboot();
         device.waitForDeviceAvailable();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void tearDown(ITestDevice testDevice, IBuildInfo buildInfo, Throwable throwable)
+            throws DeviceNotAvailableException {
+        if (mRemoveAfterTest) {
+            testDevice.removeUser(mManagedProfileUserId);
+        }
     }
 }
