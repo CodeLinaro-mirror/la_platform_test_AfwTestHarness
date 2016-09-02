@@ -67,7 +67,7 @@ public class AfwTestManagedProfileCreator extends AfwTestTargetPreparer
                         mProfileOwnerComponent));
             }
 
-            CLog.i(String.format("% was set as profile owner of user %d",
+            CLog.i(String.format("%s was set as profile owner of user %d",
                     mProfileOwnerComponent, mManagedProfileUserId));
         }
 
