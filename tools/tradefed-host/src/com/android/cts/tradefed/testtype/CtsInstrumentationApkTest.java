@@ -47,6 +47,10 @@ public class CtsInstrumentationApkTest extends InstrumentationTest implements IB
     // 1 min in milliseconds
     private static final long ONE_MIN_MS = TimeUnit.MINUTES.toMillis(1);
 
+    /** ADB shell command to disable package verification. */
+    private static final String ADB_SHELL_CMD_DISABLE_PKG_VERIFY =
+            "settings put global package_verifier_enable 0";
+
 
     /** The file names of the CTS apks to install */
     private Collection<String> mInstallFileNames = new ArrayList<String>();
@@ -98,6 +102,10 @@ public class CtsInstrumentationApkTest extends InstrumentationTest implements IB
             Log.e(LOG_TAG, "Missing build");
             return;
         }
+
+        // Disable package verification in case it was not done.
+        Log.i(LOG_TAG, testDevice.executeShellCommand(ADB_SHELL_CMD_DISABLE_PKG_VERIFY));
+
         boolean success = true;
         for (String apkFileName : mInstallFileNames) {
             Log.d(LOG_TAG, String.format("Installing %s on %s", apkFileName,
