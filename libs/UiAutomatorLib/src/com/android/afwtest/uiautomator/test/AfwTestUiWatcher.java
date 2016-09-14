@@ -21,6 +21,7 @@ import static com.android.afwtest.uiautomator.Constants.ANDROID_PKG_NAME;
 import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_PKG_NAME;
 import static com.android.afwtest.uiautomator.utils.WidgetUtils.safeClick;
 import static com.android.afwtest.uiautomator.utils.WidgetUtils.safeClickAny;
+import static java.util.regex.Pattern.CASE_INSENSITIVE;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
@@ -75,16 +76,13 @@ public final class AfwTestUiWatcher implements UiWatcher {
      * Words to match for "Accept" button's text or description.
      */
     private static final String[] ACCEPT_WORDS = {
-            "[aA]ccept", "ACCEPT",
-            "[aA]gree", "AGREE",
-            "[aA]llow", "ALLOW",
-            "[cC]lose", "CLOSE"};
+            "accept", "agree", "allow", "close", "yes"};
 
     /**
      * {@link Pattern} to match any "Accept" word in {@link #ACCEPT_WORDS}.
      */
     private static final Pattern ACCEPT_BTN_PATTERN =
-            Pattern.compile(TextUtils.join("|", ACCEPT_WORDS));
+            Pattern.compile(TextUtils.join("|", ACCEPT_WORDS), CASE_INSENSITIVE);
 
     /**
      * Buttons with text matching {@link #ACCEPT_BTN_PATTERN}.
