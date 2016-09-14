@@ -16,10 +16,11 @@
 
 package com.android.afwtest.uiautomator.pages.gms;
 
-import static com.android.afwtest.uiautomator.Constants.GMS_ADD_ACCOUNT_PAGE_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
 import static com.android.afwtest.uiautomator.Constants.GMS_TEXT_FIELD_SELECTOR;
 
+import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
 
@@ -30,11 +31,19 @@ import com.android.afwtest.uiautomator.utils.WidgetUtils;
 
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
  * GMS Core add account page.
  */
 public final class AddAccountPage extends UiPage {
+
+    /**
+     * @{@link BySelector} unique to the add or verify account page.
+     */
+    public static final BySelector GMS_ADD_OR_VERIFY_ACCOUNT_PAGE_SELECTOR =
+            By.pkg(GMS_PKG_NAME)
+                    .desc(Pattern.compile("(Add|Verify) your account", Pattern.CASE_INSENSITIVE));
 
     /**
      * Default waiting time for widget, in milliseconds.
@@ -83,7 +92,7 @@ public final class AddAccountPage extends UiPage {
      */
     @Override
     public BySelector uniqueElement() {
-        return GMS_ADD_ACCOUNT_PAGE_SELECTOR;
+        return GMS_ADD_OR_VERIFY_ACCOUNT_PAGE_SELECTOR;
     }
 
     /**
@@ -98,6 +107,6 @@ public final class AddAccountPage extends UiPage {
                 GMS_NEXT_BUTTON_SELECTOR);
 
         WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_NEXT_BUTTON_SELECTOR, DEFAULT_TIMEOUT_MS);
-        WidgetUtils.waitToBeGone(getUiDevice(), GMS_ADD_ACCOUNT_PAGE_SELECTOR);
+        WidgetUtils.waitToBeGone(getUiDevice(), GMS_ADD_OR_VERIFY_ACCOUNT_PAGE_SELECTOR);
     }
 }
