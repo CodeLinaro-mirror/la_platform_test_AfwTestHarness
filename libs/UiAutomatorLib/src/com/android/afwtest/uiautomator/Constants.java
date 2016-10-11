@@ -18,6 +18,7 @@ package com.android.afwtest.uiautomator;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
+import android.view.View;
 import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.EditText;
@@ -94,7 +95,7 @@ public final class Constants {
      * {@link BySelector} for {@link Button} in GMS core with description "NEXT".
      */
     public static final BySelector GMS_NEXT_BUTTON_SELECTOR = By.pkg(GMS_PKG_NAME).clazz(
-            Button.class.getName()).desc("NEXT");
+            Pattern.compile(Button.class.getName() + "|" + View.class.getName())).desc("NEXT");
 
     /**
      * Resource Id {@link BySelector} for GmsCore NEXT button.
