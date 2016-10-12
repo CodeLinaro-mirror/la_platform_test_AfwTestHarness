@@ -26,6 +26,8 @@
         <option name="run-command" value="svc power stayon true"/>
         <!-- Disable package verification -->
         <option name="run-command" value="settings put global package_verifier_enable 0" />
+        <!-- Increase logcat buffer size -->
+        <option name="run-command" value="logcat -G 16M" />
     </target_preparer>
 
     <!-- Push afw-test.props -->
