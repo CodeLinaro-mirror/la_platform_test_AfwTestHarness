@@ -23,10 +23,15 @@ import static com.android.afwtest.uiautomator.Constants.TESTDPC_PKG_NAME;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
+import android.support.test.uiautomator.UiObject2;
+import android.view.View;
+import android.widget.Button;
 
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
+
+import java.util.regex.Pattern;
 
 /**
  * Setup finished page, which should be launched after DO or PO provisioning is successful.
@@ -41,9 +46,11 @@ public final class SetupFinishPage extends UiPage {
     /**
      * {@link BySelector} for TestDpc SuW layout title "Finish setup".
      */
-    private static final BySelector TESTDPC_FINISH_SETUP_PAGE_TITLE_SELECTOR =
-            By.res(TESTDPC_PKG_NAME, "suw_layout_title")
-                    .text("Finish setup");
+    private static final BySelector TESTDPC_FINISH_SETUP_PAGE_FINISH_BUTTON_SELECTOR =
+            By.pkg(TESTDPC_PKG_NAME)
+                .clazz(Pattern.compile(Button.class.getName() + "|" + View.class.getName()))
+                .text("FINISH")
+                .enabled(true);
 
     /**
      * Constructor.
@@ -72,7 +79,7 @@ public final class SetupFinishPage extends UiPage {
      */
     @Override
     public BySelector uniqueElement() {
-        return TESTDPC_FINISH_SETUP_PAGE_TITLE_SELECTOR;
+        return TESTDPC_FINISH_SETUP_PAGE_FINISH_BUTTON_SELECTOR;
     }
 
     /**
@@ -95,6 +102,20 @@ public final class SetupFinishPage extends UiPage {
                 throw new RuntimeException(String.format(
                         "Provisioning failed: %s is not setup to be managed by TestDpc!",
                          getTestConfig().getWorkAccountUsername()));
+            }
+
+            // Find page title to verify its text displays successful setup
+            BySelector titleSelector = By.res(TESTDPC_PKG_NAME, "suw_layout_title");
+            UiObject2 titleWidget = WidgetUtils.safeWait(getUiDevice(), titleSelector);
+            if (titleWidget == null) {
+                throw new RuntimeException("Provisioning failed: Could not find page title!");
+            }
+            if (!titleWidget.getText().equals("Finish setup")) {
+                throw new RuntimeException(
+                    String.format(
+                        "Provisioning failed: Unexpected page title: %s",
+                        titleWidget.getText()
+                    ));
             }
 
             // Save Time metric
