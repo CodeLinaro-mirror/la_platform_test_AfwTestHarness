@@ -30,7 +30,7 @@ import java.io.File;
 public class CtsBuildProvider implements IBuildProvider {
     private static final String TAG = "afwtest";
 
-    public static final String CTS_BUILD_VERSION = "1.5";
+    public static final String CTS_BUILD_VERSION = "1.6";
 
     public static final String CTS_PACKAGE = "com.android.cts.tradefed.testtype";
 
