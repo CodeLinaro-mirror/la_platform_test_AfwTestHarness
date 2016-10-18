@@ -17,9 +17,8 @@
 package com.android.afwtest.uiautomator.pages.gms;
 
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_SELECTOR;
-import static com.android.afwtest.uiautomator.Constants.GMS_WEBVIEW_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.GMS_PASSWORD_FIELD_SELECTOR;
 
-import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
 import android.view.KeyCharacterMap;
@@ -67,7 +66,7 @@ public final class EnterPasswordPage extends UiPage {
      */
     @Override
     public BySelector uniqueElement() {
-        return GMS_WEBVIEW_SELECTOR;
+        return GMS_PASSWORD_FIELD_SELECTOR;
     }
 
     /**

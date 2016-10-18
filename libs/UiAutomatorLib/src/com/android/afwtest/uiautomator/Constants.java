@@ -144,6 +144,12 @@ public final class Constants {
             By.pkg(GMS_PKG_NAME).desc("Add your account");
 
     /**
+     * {@link BySelector} for {@link EditText} with resource-name "password" in GMSCore.
+     */
+    public static final BySelector GMS_PASSWORD_FIELD_SELECTOR =
+            By.pkg(GMS_PKG_NAME).res("password");
+
+    /**
      * {@link BySelector} for {@link Button} in ManagedProvisioning to set up the profile/device.
      */
     public static final BySelector MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR = By.res(
