@@ -19,16 +19,15 @@ package com.android.afwtest.uiautomator.pages.gms;
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
 import static com.android.afwtest.uiautomator.Constants.GMS_TEXT_FIELD_SELECTOR;
+import static java.util.regex.Pattern.CASE_INSENSITIVE;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
-
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.TextField;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
-
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
@@ -42,8 +41,8 @@ public final class AddAccountPage extends UiPage {
      * @{@link BySelector} unique to the add or verify account page.
      */
     public static final BySelector GMS_ADD_OR_VERIFY_ACCOUNT_PAGE_SELECTOR =
-            By.pkg(GMS_PKG_NAME)
-                    .desc(Pattern.compile("(Add|Verify) your account", Pattern.CASE_INSENSITIVE));
+        By.pkg(GMS_PKG_NAME)
+            .desc(Pattern.compile("(Add|Verify) your account|Sign in", CASE_INSENSITIVE));
 
     /**
      * Default waiting time for widget, in milliseconds.

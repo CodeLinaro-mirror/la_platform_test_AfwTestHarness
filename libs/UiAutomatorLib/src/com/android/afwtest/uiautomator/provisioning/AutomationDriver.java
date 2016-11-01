@@ -22,7 +22,6 @@ import static com.android.afwtest.uiautomator.Constants.TESTDPC_PKG_NAME;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.UiDevice;
 import android.util.Log;
-
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.LandingPage;
 import com.android.afwtest.uiautomator.pages.PageSkipper;
@@ -40,7 +39,6 @@ import com.android.afwtest.uiautomator.pages.packageinstaller.DeviceAccessPage;
 import com.android.afwtest.uiautomator.pages.testdpc.SetupFinishPage;
 import com.android.afwtest.uiautomator.pages.testdpc.SetupManagementDoPage;
 import com.android.afwtest.uiautomator.pages.testdpc.SetupManagementPoPage;
-
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -137,7 +135,7 @@ public class AutomationDriver {
     }
 
     /**
-     * Navigates a list of {@link UiPage} one by one.
+     * Navigates a list of {@link UiPage} one by one. Optional pages will be skipped if not found.
      *
      * @param pages list of {@link UiPage} to navigate
      *
@@ -145,13 +143,17 @@ public class AutomationDriver {
      */
     protected boolean navigate(List<UiPage> pages) throws Exception {
         for (UiPage page : pages) {
-            if (!page.waitForLoading()) {
-                throw new RuntimeException("Failed to load page: " + page.getClass().getName());
+            if (page.waitForLoading()) {
+                Log.i(TAG, String.format("Navigating: %s", page.getClass().getName()));
+                page.navigate();
+                Log.i(TAG, String.format("Navigating: %s done", page.getClass().getName()));
+            } else if (page.isOptional()) {
+                Log.i(TAG, String.format("Failed to load page: %s; but it's optional, skipping",
+                    page.getClass().getName()));
+            } else {
+                throw new Exception(
+                    String.format("Failed to load page: %s", page.getClass().getName()));
             }
-
-            Log.d(TAG, String.format("Navigating: %s", page.getClass().getName()));
-            page.navigate();
-            Log.d(TAG, String.format("Navigating: %s done", page.getClass().getName()));
         }
 
         return true;

@@ -16,14 +16,14 @@
 
 package com.android.afwtest.uiautomator;
 
+import static java.util.regex.Pattern.CASE_INSENSITIVE;
+
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
-import android.view.View;
 import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
-
 import java.util.regex.Pattern;
 
 /**
@@ -88,14 +88,16 @@ public final class Constants {
     /**
      * {@link BySelector} for {@link Button} in GMS core with description "ACCEPT".
      */
-    public static final BySelector GMS_ACCEPT_BUTTON_SELECTOR = By.pkg(GMS_PKG_NAME).clazz(
-            Button.class.getName()).desc("ACCEPT");
+    public static final BySelector GMS_ACCEPT_BUTTON_SELECTOR =
+        By.pkg(GMS_PKG_NAME)
+            .desc(Pattern.compile("ACCEPT", CASE_INSENSITIVE));
 
     /**
      * {@link BySelector} for {@link Button} in GMS core with description "NEXT".
      */
-    public static final BySelector GMS_NEXT_BUTTON_SELECTOR = By.pkg(GMS_PKG_NAME).clazz(
-            Pattern.compile(Button.class.getName() + "|" + View.class.getName())).desc("NEXT");
+    public static final BySelector GMS_NEXT_BUTTON_SELECTOR =
+        By.pkg(GMS_PKG_NAME)
+            .desc(Pattern.compile("NEXT", CASE_INSENSITIVE));
 
     /**
      * Resource Id {@link BySelector} for GmsCore NEXT button.
@@ -141,7 +143,8 @@ public final class Constants {
      * @{@link BySelector} unique to the add account page of GmsCore.
      */
     public static final BySelector GMS_ADD_ACCOUNT_PAGE_SELECTOR =
-            By.pkg(GMS_PKG_NAME).desc("Add your account");
+            By.pkg(GMS_PKG_NAME)
+                .desc(Pattern.compile("Add your account|Sign in", CASE_INSENSITIVE));
 
     /**
      * {@link BySelector} for {@link EditText} with resource-name "password" in GMSCore.
