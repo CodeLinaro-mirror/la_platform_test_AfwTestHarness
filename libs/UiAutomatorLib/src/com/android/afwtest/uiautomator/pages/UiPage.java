@@ -93,6 +93,15 @@ public abstract class UiPage {
     }
 
     /**
+     * Gets if this page optional, e.g. might not appear in some flow.
+     *
+     * @return {@code true} if this page can be optional, {@code} false otherwise
+     */
+    public boolean isOptional() {
+        return false;
+    }
+
+    /**
      * Waits for this page to load.
      *
      * @return {@code true} if this page is loaded successful, {@code false} otherwise

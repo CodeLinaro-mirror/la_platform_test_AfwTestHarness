@@ -71,6 +71,15 @@ public final class GoogleServicesPage extends UiPage {
      * {@inheritDoc}
      */
     @Override
+    public boolean isOptional() {
+        // This page is optional.
+        return true;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public BySelector uniqueElement() {
         return GOOGLE_SERVICES_PAGE_SELECTOR;
     }
