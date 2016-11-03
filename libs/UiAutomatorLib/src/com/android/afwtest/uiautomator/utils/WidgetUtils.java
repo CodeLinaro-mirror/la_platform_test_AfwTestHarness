@@ -160,10 +160,12 @@ public class WidgetUtils {
      */
     public static boolean safeWaitAndClick(UiDevice uiDevice, BySelector selector) {
         try {
-            return waitAndClick(uiDevice, selector);
+            waitAndClick(uiDevice, selector);
+            return true;
         } catch (Exception e) {
             Log.e(TAG, "Failed to wait and click for widget ", e);
         }
+
         return false;
     }
 
@@ -172,11 +174,68 @@ public class WidgetUtils {
      *
      * @param uiDevice {@link UiDevice} object
      * @param selector {@link BySelector} of the widget to wait
+     */
+    public static void waitAndClick(UiDevice uiDevice, BySelector selector)
+            throws Exception {
+        waitAndClick(uiDevice, selector, DEFAULT_UI_WAIT_TIME_MS);
+    }
+
+    /**
+     * Waits and click on a child widget without throwing any exception.
+     *
+     * @param uiDevice {@link UiDevice} object
+     * @param parent {@link BySelector} of the parent widget to wait
+     * @param child {@link BySelector} of the child widget to wait
+     * @param timeoutMS timeout in milliseconds
      * @return {@code true} if click action was performed, {@code false} otherwise
      */
-    public static boolean waitAndClick(UiDevice uiDevice, BySelector selector)
-            throws Exception {
-        return waitAndClick(uiDevice, selector, DEFAULT_UI_WAIT_TIME_MS);
+    public static boolean safeWaitAndClick(UiDevice uiDevice, BySelector parent, BySelector child,
+            long timeoutMS) {
+        try {
+            waitAndClick(uiDevice, parent, child, timeoutMS);
+            return true;
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to wait and click on child widget ", e);
+        }
+
+        return false;
+    }
+
+    /**
+     * Waits and click on a child widget.
+     *
+     * @param uiDevice {@link UiDevice} object
+     * @param parent {@link BySelector} of the parent widget to wait
+     * @param child {@link BySelector} of the child widget to wait
+     * @param timeoutMS timeout in milliseconds
+     */
+    public static void waitAndClick(UiDevice uiDevice, BySelector parent, BySelector child,
+            long timeoutMS) throws Exception {
+        UiObject2 object = wait(uiDevice, parent, child, timeoutMS);
+        if (object == null) {
+            throw new Exception(String.format("Child widget(%s) not found", child.toString()));
+        }
+        object.click();
+    }
+
+    /**
+     * Waits for a child object into a parent widget.
+     *
+     * @param uiDevice {@link UiDevice} object
+     * @param parent {@link BySelector} of the parent widget to wait
+     * @param child {@link BySelector} of the child widget to wait
+     * @param timeoutMS timeout in milliseconds
+     * @return {@link UiObject2} if expected widget appears within timeout, {@code null} otherwise
+     */
+    public static UiObject2 wait(UiDevice uiDevice, BySelector parent, BySelector child,
+            long timeoutMS) throws Exception {
+
+        UiObject2 parentWidget = WidgetUtils.safeWait(uiDevice, parent, timeoutMS);
+        if (parentWidget == null) {
+            throw new Exception(String.format("Parent(%s) widget not found", parent.toString()));
+        }
+
+        return parentWidget.findObject(child);
     }
 
     /**
@@ -187,13 +246,14 @@ public class WidgetUtils {
      * @param timeoutMS timeout in milliseconds
      * @return {@code true} if click action was performed, {@code false} otherwise.
      */
-    public static boolean safeWaitAndClick(UiDevice uiDevice, BySelector selector,
-            long timeoutMS) {
+    public static boolean safeWaitAndClick(UiDevice uiDevice, BySelector selector, long timeoutMS) {
         try {
-            return waitAndClick(uiDevice, selector, timeoutMS);
+            waitAndClick(uiDevice, selector, timeoutMS);
+            return true;
         } catch (Exception e) {
             Log.e(TAG, "Failed to wait and click for widget ", e);
         }
+
         return false;
     }
 
@@ -204,17 +264,18 @@ public class WidgetUtils {
      * @param selector {@link BySelector} of the widget to wait
      * @param timeoutMS timeout in milliseconds
      * @param attempts number of attempts
-     * @return {@code true} if click action was performed, {@code false} otherwise
      */
-    public static boolean waitAndClick(UiDevice uiDevice, BySelector selector, long timeoutMS,
+    public static void waitAndClick(UiDevice uiDevice, BySelector selector, long timeoutMS,
             int attempts) throws Exception {
         for (int i = 0; i < attempts; ++i) {
-            if(waitAndClick(uiDevice, selector, timeoutMS)) {
-                return true;
+            if(safeWaitAndClick(uiDevice, selector, timeoutMS)) {
+                return;
             }
         }
 
-        return false;
+        throw new Exception(String.format("UI object not found: %s after %d attempts",
+                selector.toString(),
+                attempts));
     }
 
     /**
@@ -223,16 +284,14 @@ public class WidgetUtils {
      * @param uiDevice {@link UiDevice} object
      * @param selector {@link BySelector} of the widget to wait
      * @param timeoutMS timeout in milliseconds
-     * @return {@code true} if click action was performed, {@code false} otherwise
      */
-    public static boolean waitAndClick(UiDevice uiDevice, BySelector selector, long timeoutMS)
+    public static void waitAndClick(UiDevice uiDevice, BySelector selector, long timeoutMS)
             throws Exception {
         UiObject2 object = uiDevice.wait(Until.findObject(selector), timeoutMS);
         if (object == null) {
             throw new Exception(String.format("UI object not found: %s", selector.toString()));
         }
         object.click();
-        return true;
     }
 
     /**
