@@ -16,6 +16,7 @@
 
 package com.android.afwtest.uiautomator.pages.gms;
 
+import static com.android.afwtest.uiautomator.Constants.GMS_BTN_WITH_TEXT_OK;
 import static com.android.afwtest.uiautomator.Constants.GMS_CHECK_BOX_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_RES_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
@@ -23,12 +24,10 @@ import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
-
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.Device;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
-
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
@@ -96,11 +95,17 @@ public final class GoogleServicesPage extends UiPage {
         for (int i = 0; i < 5; ++i) {
             Device.swipeUp(getUiDevice());
             if (WidgetUtils.safeWait(getUiDevice(),
+                    GMS_NEXT_BUTTON_RES_SELECTOR, TimeUnit.SECONDS.toMillis(3)) != null
+                    || WidgetUtils.safeWait(getUiDevice(),
                     GMS_NEXT_BUTTON_RES_SELECTOR, TimeUnit.SECONDS.toMillis(3)) != null) {
                 break;
             }
         }
 
-        WidgetUtils.waitAndClick(getUiDevice(), GMS_NEXT_BUTTON_RES_SELECTOR, DEFAULT_TIMEOUT_MS);
+        if (!WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_NEXT_BUTTON_RES_SELECTOR)
+                && !WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_BTN_WITH_TEXT_OK)) {
+            throw new Exception("Failed to click Next button");
+        }
+
     }
 }

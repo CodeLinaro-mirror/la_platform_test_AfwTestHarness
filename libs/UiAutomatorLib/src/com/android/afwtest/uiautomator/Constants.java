@@ -41,6 +41,12 @@ public final class Constants {
     public static final String GMS_PKG_NAME = "com.google.android.gms";
 
     /**
+     * GMSCore package name regular expression string.
+     */
+    public static final String GMS_PKG_NAME_REGEX =
+            "com.google.android.gms(|.policy_auth|.setup)";
+
+    /**
      * Managed provisioning package name.
      */
     public static final String MANAGED_PROVISIONING_PKG_NAME = "com.android.managedprovisioning";
@@ -73,10 +79,22 @@ public final class Constants {
             "MP Work Profile creation";
 
     /**
+     * GMS button with text ok.
+     */
+    public static final BySelector GMS_BTN_WITH_TEXT_OK =
+        By.pkg(GMS_PKG_NAME).text(Pattern.compile("ok", CASE_INSENSITIVE));
+
+    /**
+     * GMS button with content description ok.
+     */
+    public static final BySelector GMS_BTN_WITH_DESC_OK =
+        By.pkg(GMS_PKG_NAME).desc(Pattern.compile("ok", CASE_INSENSITIVE));
+
+    /**
      * Regular expression string to match resource id of GMSCore NEXT button.
      */
     public static final String GMS_NEXT_BTN_RESOURCE_ID_REGEX =
-            GMS_PKG_NAME + ":id/(auth_setup_wizard_navbar_next|suw_navbar_next)";
+            GMS_PKG_NAME_REGEX + ":id/(auth_setup_wizard_navbar_next|suw_navbar_next)";
 
     /**
      * {@link BySelector} for {@link Button} in GMS core with description "ACCEPT".
@@ -84,6 +102,14 @@ public final class Constants {
     public static final BySelector GMS_ACCEPT_BUTTON_SELECTOR =
         By.pkg(GMS_PKG_NAME)
             .desc(Pattern.compile("ACCEPT", CASE_INSENSITIVE));
+
+    /**
+     * {@link BySelector} for {@link Button} in GMS core with text "NEXT".
+     */
+    public static final BySelector GMS_BUTTON_WITH_TEXT_NEXT =
+            By.pkg(GMS_PKG_NAME)
+                    .text(Pattern.compile("NEXT", CASE_INSENSITIVE));
+
 
     /**
      * {@link BySelector} for {@link Button} in GMS core with description "NEXT".
