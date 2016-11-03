@@ -24,6 +24,8 @@ import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.Switch;
+
 import java.util.regex.Pattern;
 
 /**
@@ -116,8 +118,15 @@ public final class Constants {
     /**
      * {@link BySelector} for {@link CheckBox} in GMS core with resource-id "agree_backup".
      */
-    public static final BySelector GMS_CHECK_BOX_SELECTOR =
+    public static final BySelector GMS_AGREE_BACKUP_SELECTOR =
             By.res(Pattern.compile(GMS_PKG_NAME_REGEX + ":id/agree_backup"));
+
+    /**
+     * {@link BySelector} for {@link Switch} in GMS core with resource-id
+     * "suw_items_switch".
+     */
+    public static final BySelector GMS_SWITCH_SELECTOR =
+            By.res(Pattern.compile(GMS_PKG_NAME_REGEX + ":id/suw_items_switch"));
 
     /**
      * {@link BySelector} for {@link Button} in GMS core with text "CLOSE".
