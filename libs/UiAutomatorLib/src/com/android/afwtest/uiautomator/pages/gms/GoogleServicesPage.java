@@ -16,10 +16,11 @@
 
 package com.android.afwtest.uiautomator.pages.gms;
 
-import static com.android.afwtest.uiautomator.Constants.GMS_CHECK_BOX_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.GMS_AGREE_BACKUP_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_CLOSE_BACKUP_MESSAGE_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_RES_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME_REGEX;
+import static com.android.afwtest.uiautomator.Constants.GMS_SWITCH_SELECTOR;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
@@ -91,8 +92,10 @@ public final class GoogleServicesPage extends UiPage {
      */
     @Override
     public void navigate() throws Exception {
-        // Un-check "agree backup" checkbox.
-        WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_CHECK_BOX_SELECTOR, DEFAULT_TIMEOUT_MS);
+
+        // Switch off auto-backup
+        WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_AGREE_BACKUP_SELECTOR, GMS_SWITCH_SELECTOR,
+                DEFAULT_TIMEOUT_MS);
 
         // Click on CLOSE button, if exists
         WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_CLOSE_BACKUP_MESSAGE_SELECTOR,
