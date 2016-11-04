@@ -27,6 +27,7 @@ import com.android.afwtest.uiautomator.pages.LandingPage;
 import com.android.afwtest.uiautomator.pages.PageSkipper;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.pages.gms.AddAccountPage;
+import com.android.afwtest.uiautomator.pages.gms.BackUpToDrivePage;
 import com.android.afwtest.uiautomator.pages.gms.EnterPasswordPage;
 import com.android.afwtest.uiautomator.pages.gms.GoogleAppsDevicePolicyPage;
 import com.android.afwtest.uiautomator.pages.gms.GoogleServicesPage;
@@ -223,6 +224,7 @@ public class AutomationDriver {
         List<UiPage> pages = new LinkedList<>();
         pages.add(new AddAccountPage(mUiDevice, testConfig));
         pages.add(new EnterPasswordPage(mUiDevice, testConfig));
+        pages.add(new BackUpToDrivePage(mUiDevice, testConfig));
         pages.add(new GoogleServicesPage(mUiDevice, testConfig));
         pages.add(new GoogleAppsDevicePolicyPage(mUiDevice, testConfig));
         pages.add(new DeviceAccessPage(mUiDevice, testConfig));
@@ -254,6 +256,7 @@ public class AutomationDriver {
         List<UiPage> pages = new LinkedList<>();
         pages.add(new AddAccountPage(mUiDevice, testConfig));
         pages.add(new EnterPasswordPage(mUiDevice, testConfig));
+        pages.add(new BackUpToDrivePage(mUiDevice, testConfig));
         pages.add(new GoogleServicesPage(mUiDevice, testConfig));
         pages.add(new GoogleAppsDevicePolicyPage(mUiDevice, testConfig));
         pages.add(new DeviceAccessPage(mUiDevice, testConfig));
@@ -285,6 +288,7 @@ public class AutomationDriver {
         List<UiPage> pages = new LinkedList<>();
         pages.add(new AddAccountPage(mUiDevice, testConfig));
         pages.add(new EnterPasswordPage(mUiDevice, testConfig));
+        pages.add(new BackUpToDrivePage(mUiDevice, testConfig));
         pages.add(new GoogleServicesPage(mUiDevice, testConfig));
         pages.add(new GoogleAppsDevicePolicyPage(mUiDevice, testConfig));
         pages.add(new DeviceAccessPage(mUiDevice, testConfig));
