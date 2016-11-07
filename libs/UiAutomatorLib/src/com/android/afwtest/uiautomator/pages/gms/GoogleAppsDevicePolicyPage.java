@@ -24,12 +24,10 @@ import android.os.SystemClock;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
-
 import com.android.afwtest.common.Timer;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
-
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
@@ -82,6 +80,15 @@ public final class GoogleAppsDevicePolicyPage extends UiPage {
     @Override
     public BySelector uniqueElement() {
         return MDM_ICON_SELECTOR;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected long getLoadingTimeoutInMs() {
+        // Accessing Google server takes long time
+        return TimeUnit.MINUTES.toMillis(5);
     }
 
     /**

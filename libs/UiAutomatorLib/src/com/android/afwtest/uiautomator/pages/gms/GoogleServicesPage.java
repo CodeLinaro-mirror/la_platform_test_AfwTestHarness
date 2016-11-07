@@ -30,7 +30,6 @@ import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.Device;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
-import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
@@ -64,9 +63,9 @@ public final class GoogleServicesPage extends UiPage {
      * {@inheritDoc}
      */
     @Override
-    protected long getLoadingTimeoutInMs() throws IOException {
+    protected long getLoadingTimeoutInMs() {
         // Accessing Google server takes long time
-        return 3 * super.getLoadingTimeoutInMs();
+        return TimeUnit.MINUTES.toMillis(5);
     }
 
     /**

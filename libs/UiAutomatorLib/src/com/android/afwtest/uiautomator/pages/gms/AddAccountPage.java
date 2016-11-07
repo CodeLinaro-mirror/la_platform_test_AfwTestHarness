@@ -28,7 +28,6 @@ import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.TextField;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
-import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
@@ -81,9 +80,9 @@ public final class AddAccountPage extends UiPage {
      * {@inheritDoc}
      */
     @Override
-    protected long getLoadingTimeoutInMs() throws IOException {
+    protected long getLoadingTimeoutInMs() {
         // "Checking..." and "Loading" may take longer time than normal pages
-        return 3 * super.getLoadingTimeoutInMs();
+        return TimeUnit.MINUTES.toMillis(5);
     }
 
     /**
