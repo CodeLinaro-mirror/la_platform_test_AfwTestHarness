@@ -23,11 +23,11 @@ import static com.android.afwtest.uiautomator.Constants.GMS_TEXT_FIELD_SELECTOR;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
-
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.utils.TextField;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
+import java.util.concurrent.TimeUnit;
 
 /**
  * GMS Core auth enter password page.
@@ -66,6 +66,15 @@ public final class EnterPasswordPage extends UiPage {
     public EnterPasswordPage(UiDevice uiDevice, TestConfig config, String customPasswordKey) {
         super(uiDevice, config);
         mPassword = config.getProperty(customPasswordKey);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected long getLoadingTimeoutInMs() {
+        // Accessing Google server takes long time
+        return TimeUnit.MINUTES.toMillis(5);
     }
 
     /**
