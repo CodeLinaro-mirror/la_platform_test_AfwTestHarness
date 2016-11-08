@@ -17,7 +17,7 @@
 <configuration description="Push the test suite configuration file: afw-test.props">
 
     <!-- Push test suite configuration file -->
-    <target_preparer class="com.android.cts.tradefed.targetprep.CtsFilePusher">
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
         <option name="push" value="afw-test.props->/data/local/tmp/afw-test.props"/>
         <option name="cleanup" value="true"/>
     </target_preparer>

@@ -32,7 +32,7 @@ public class CtsBuildProvider implements IBuildProvider {
 
     public static final String CTS_BUILD_VERSION = "2.2";
 
-    public static final String CTS_PACKAGE = "com.android.cts.tradefed.testtype";
+    public static final String CTS_PACKAGE = "com.android.compatibility.common.tradefed.testtype";
 
     @Option(name="cts-install-path", description="the path to the cts installation to use")
     private String mCtsRootDirPath = System.getProperty("CTS_ROOT");

@@ -23,7 +23,7 @@
         <uses-library android:name="android.test.runner" />
     </application>
 
-    <instrumentation android:name="android.support.test.uiautomator.UiAutomatorInstrumentationTestRunner"
+    <instrumentation android:name="android.support.test.runner.AndroidJUnitRunner"
                      android:targetPackage="com.android.afwtest.qrcodeprovisioning"
                      android:label="AfW QR Code Provisioning Test Package">
     </instrumentation>

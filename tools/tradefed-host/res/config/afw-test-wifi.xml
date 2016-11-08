@@ -17,7 +17,7 @@
 <configuration description="Connect to wifi network">
 
     <!-- Install device admin app -->
-    <target_preparer class="com.android.cts.tradefed.targetprep.CtsApkInstaller">
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.ApkInstaller">
         <option name="test-file-name" value="AfwThUtil.apk" />
     </target_preparer>
 

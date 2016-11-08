@@ -16,44 +16,49 @@
 
 package com.android.afwtest.nonsuwpoprovisioning;
 
+import static org.junit.Assert.assertTrue;
+
 import android.app.admin.DevicePolicyManager;
-import android.content.Context;
 import android.content.Intent;
-import android.support.test.uiautomator.UiAutomatorTestCase;
+import android.support.test.runner.AndroidJUnit4;
 
 import com.android.afwtest.common.AccountManagerUtils;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.provisioning.AutomationDriver;
+import com.android.afwtest.uiautomator.test.AbstractTestCase;
 import com.android.afwtest.uiautomator.test.AfwTestUiWatcher;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
 /**
  * Test profile owner provisioning started from Settings.
  */
-public class NonSuwPoProvisioningTest extends UiAutomatorTestCase {
+@RunWith(AndroidJUnit4.class)
+public class NonSuwPoProvisioningTest extends AbstractTestCase {
 
     /**
      * {@inheritDoc}
      */
-    @Override
+    @Before
     public void setUp() throws Exception {
-        super.setUp();
-
         AfwTestUiWatcher.register(getUiDevice());
     }
 
     /**
      * {@inheritDoc}
      */
-    @Override
+    @After
     public void tearDown() throws Exception {
         AfwTestUiWatcher.unregister(getUiDevice());
-
-        super.tearDown();
     }
 
     /**
      * Tests non-suw profile owner provisioning flow.
      */
+    @Test
     public void testNonSuwPoProvisioning() throws Exception {
 
         // Start Add Account activity.
@@ -68,6 +73,7 @@ public class NonSuwPoProvisioningTest extends UiAutomatorTestCase {
     /**
      * Tests provisioning a non-existing package.
      */
+    @Test
     public void testDisallowedProvisioning() throws Exception {
         Intent startProvisioning = new Intent(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE);
         // We're asking ManagedProvisioning to provision a non-existing package. It should not be
@@ -81,14 +87,5 @@ public class NonSuwPoProvisioningTest extends UiAutomatorTestCase {
         getContext().startActivity(startProvisioning);
         assertTrue("Non-SuW PO provisioning disallowed didn't finish",
                 automationDriver.runNonSuwPoProvisioningDisallowed(TestConfig.getDefault()));
-    }
-
-    /**
-     * Gets application context.
-     *
-     * @return application context
-     */
-    protected Context getContext() {
-        return getInstrumentation().getContext();
     }
 }

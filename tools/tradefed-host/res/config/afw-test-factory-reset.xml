@@ -30,7 +30,7 @@
     </target_preparer>
 
     <!-- Install device admin app -->
-    <target_preparer class="com.android.cts.tradefed.targetprep.CtsApkInstaller">
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.ApkInstaller">
         <option name="test-file-name" value="AfwThDeviceAdmin.apk" />
     </target_preparer>
 

@@ -17,44 +17,49 @@
 package com.android.afwtest.suwdoprovisioning;
 
 import static com.android.afwtest.uiautomator.Constants.TESTDPC_PKG_NAME;
+import static org.junit.Assert.assertTrue;
 
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
-import android.support.test.uiautomator.UiAutomatorTestCase;
+import android.support.test.runner.AndroidJUnit4;
 
 import com.android.afwtest.common.AccountManagerUtils;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.provisioning.AutomationDriver;
+import com.android.afwtest.uiautomator.test.AbstractTestCase;
 import com.android.afwtest.uiautomator.test.AfwTestUiWatcher;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
 /**
  * SuW device owner provisioning test.
  */
-public class SuwDoProvisioningTest extends UiAutomatorTestCase {
+@RunWith(AndroidJUnit4.class)
+public class SuwDoProvisioningTest extends AbstractTestCase{
 
     /**
      * {@inheritDoc}
      */
-    @Override
+    @Before
     public void setUp() throws Exception {
-        super.setUp();
-
         AfwTestUiWatcher.register(getUiDevice());
     }
 
     /**
      * {@inheritDoc}
      */
-    @Override
+    @After
     public void tearDown() throws Exception {
         AfwTestUiWatcher.unregister(getUiDevice());
-
-        super.tearDown();
     }
 
     /**
      * Tests Device Owner provisioning flow.
      */
+    @Test
     public void testDoProvisioning() throws Exception {
 
         AccountManagerUtils.startAddGoogleAccountActivity(getContext(), true);
@@ -69,14 +74,5 @@ public class SuwDoProvisioningTest extends UiAutomatorTestCase {
         // Verify if the device is provisioned.
         assertTrue("Provisioning failed",
                 devicePolicyManager.isDeviceOwnerApp(TESTDPC_PKG_NAME));
-    }
-
-    /**
-     * Gets application context.
-     *
-     * @return application context
-     */
-    protected Context getContext() {
-        return getInstrumentation().getContext();
     }
 }

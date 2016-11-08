@@ -17,10 +17,13 @@
 package com.android.afwtest.tradefed.testtype;
 
 import com.android.afwtest.tradefed.TestConfig;
+import com.android.compatibility.common.tradefed.testtype.IModuleRepo;
+import com.android.compatibility.common.tradefed.testtype.CompatibilityTest;
+import com.android.compatibility.common.tradefed.testtype.ModuleRepo;
 import com.android.cts.tradefed.build.CtsBuildHelper;
-import com.android.cts.tradefed.testtype.CtsTest;
 import com.android.tradefed.build.IBuildInfo;
 import com.android.tradefed.config.Option;
+import com.android.tradefed.config.OptionClass;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.log.LogUtil.CLog;
@@ -31,11 +34,12 @@ import java.io.File;
 import java.io.IOException;
 
 /**
- * Customized {@link CtsTest} for running afw-test tests.
+ * Customized {@link CompatibilityTest} for running afw-test tests.
  * <p>Supports running all the tests contained in an afw-test plan, or individual test packages.
  * </p>
  */
-public class AfwTest extends CtsTest {
+@OptionClass(alias = "compatibility")
+public class AfwTest extends CompatibilityTest {
 
     private static final String CMD_DISABLE_PKG_VERIFICATION =
             "settings put global package_verifier_enable 0";
@@ -43,6 +47,10 @@ public class AfwTest extends CtsTest {
     @Option(name = "afw-test-config-file",
             description = "Test harness config file to replace afw-test.props.")
     private String mConfigFile = null;
+
+    @Option(name = "screenshot",
+            description = "Take a screenshot on every test")
+    private boolean mScreenshot = false;
 
     /**
      * A {@link CtsBuildHelper} instance to access afw-test build info, such as the
@@ -54,14 +62,14 @@ public class AfwTest extends CtsTest {
      * {@inheritDoc}
      */
     public AfwTest() {
-        this(0 /*shardAssignment*/, 1 /*totalShards*/);
+        this(1 /*totalShards*/, new ModuleRepo() /*moduleRepo*/);
     }
 
     /**
      * {@inheritDoc}
      */
-    public AfwTest(int shardAssignment, int totalShards) {
-        super(shardAssignment, totalShards);
+    public AfwTest(int totalShards, IModuleRepo moduleRepo) {
+        super(totalShards, moduleRepo);
     }
 
     /**
@@ -103,7 +111,12 @@ public class AfwTest extends CtsTest {
         // to the testing device which will trigger package verification dialog.
         device.executeShellCommand(CMD_DISABLE_PKG_VERIFICATION);
 
-        super.run(listener);
+        ITestInvocationListener internalListener = listener;
+        if (mScreenshot) {
+            internalListener = new ScreenshotListener(internalListener, device);
+        }
+
+        super.run(internalListener);
     }
 
     /**

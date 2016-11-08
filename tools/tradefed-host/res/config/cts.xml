@@ -16,6 +16,8 @@
 <configuration
     description="Runs a test plan from Afw Test Harness installation">
 
+    <option name="compatibility:plan" value="cts"/>
+
     <build_provider class="com.android.cts.tradefed.build.CtsBuildProvider" />
     <device_recovery class="com.android.tradefed.device.WaitDeviceRecovery" >
         <option name="device-wait-time" value="480000"/>
@@ -23,18 +25,25 @@
         <option name="shell-wait-time" value="60000"/>
     </device_recovery>
     <test class="com.android.afwtest.tradefed.testtype.AfwTest">
-        <option name="disable-reboot" value="true"/>
         <option name="screenshot-on-failure" value="true"/>
         <option name="screenshot" value="true"/>
-        <option name="bugreport" value="true"/>
+        <option name="bugreport-on-failure" value="true"/>
         <option name="skip-connectivity-check" value="true"/>
     </test>
     <logger class="com.android.tradefed.log.FileLogger" />
-    <result_reporter class="com.android.cts.tradefed.result.CtsXmlResultReporter" />
-    <result_reporter class="com.android.cts.tradefed.result.CtsTestLogReporter" />
+    <result_reporter class="com.android.compatibility.common.tradefed.result.ConsoleReporter" />
+    <result_reporter class="com.android.compatibility.common.tradefed.result.ResultReporter" />
 
     <!-- Retry logic is overwritten in AfwTestWifiPreparer. Please use its wifi-attempts
          option directly. -->
     <option name="wifi-attempts" value="1" />
     <option name="wifi-retry-wait-time" value="30000" />
+
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.DeviceInfoCollector">
+        <option name="apk" value="CtsDeviceInfo.apk"/>
+        <option name="package" value="com.android.compatibility.common.deviceinfo"/>
+        <option name="src-dir" value="/sdcard/device-info-files/"/>
+        <option name="dest-dir" value="device-info-files/"/>
+    </target_preparer>
+
 </configuration>

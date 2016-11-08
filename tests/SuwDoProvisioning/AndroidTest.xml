@@ -35,4 +35,13 @@
     <target_preparer class="com.android.afwtest.tradefed.targetprep.AfwTestEnvDumper" >
         <option name="file-name-prefix" value="AfwTestSuwDoProvisioningTestCases"/>
     </target_preparer>
+
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.ApkInstaller">
+        <option name="cleanup-apks" value="true"/>
+        <option name="test-file-name" value="AfwTestSuwDoProvisioningTestCases.apk"/>
+    </target_preparer>
+
+    <test class="com.android.tradefed.testtype.AndroidJUnitTest">
+        <option name="package" value="com.android.afwtest.suwdoprovisioning"/>
+    </test>
 </configuration>

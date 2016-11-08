@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-AFW_TH_TESTCASES_OUT := $(HOST_OUT)/afw-th/android-cts/repository/testcases
+AFW_TH_TESTCASES_OUT := $(HOST_OUT)/afw-th/android-cts/testcases
 
 # default module config filename
 AFW_TEST_MODULE_TEST_CONFIG := AndroidTest.xml

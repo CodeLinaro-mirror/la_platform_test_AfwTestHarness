@@ -17,56 +17,53 @@
 package com.android.afwtest.nfcprovisioning;
 
 import static com.android.afwtest.common.test.TestConfig.DEFAULT_TEST_CONFIG_FILE;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.nfc.NfcAdapter;
 import android.nfc.NfcManager;
-import android.support.test.uiautomator.UiAutomatorTestCase;
+import android.support.test.runner.AndroidJUnit4;
 import android.util.Log;
 
 import com.android.afwtest.common.nfcprovisioning.Utils;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.provisioning.AutomationDriver;
+import com.android.afwtest.uiautomator.test.AbstractTestCase;
 import com.android.afwtest.uiautomator.test.AfwTestUiWatcher;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
 /**
  * NFC provisioning test.
  */
-public class NfcProvisioningTest extends UiAutomatorTestCase {
+@RunWith(AndroidJUnit4.class)
+public class NfcProvisioningTest extends AbstractTestCase {
 
     private static final String TAG = "afwtest.NfcProvisioningTest";
 
     /**
      * {@inheritDoc}
      */
-    @Override
+    @Before
     public void setUp() throws Exception {
-        super.setUp();
-
         AfwTestUiWatcher.register(getUiDevice());
     }
 
     /**
      * {@inheritDoc}
      */
-    @Override
+    @After
     public void tearDown() throws Exception {
         AfwTestUiWatcher.unregister(getUiDevice());
-
-        super.tearDown();
     }
 
-    /**
-     * Gets application context.
-     *
-     * @return application context
-     */
-    protected Context getContext() {
-        return getInstrumentation().getContext();
-    }
-
+    @Test
     public void testNfcProvisioning() throws Exception {
 
         // Skip the test if no nfc

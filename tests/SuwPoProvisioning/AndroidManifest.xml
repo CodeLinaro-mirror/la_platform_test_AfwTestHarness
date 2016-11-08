@@ -25,7 +25,7 @@
         <uses-library android:name="android.test.runner" />
     </application>
 
-    <instrumentation android:name="android.support.test.uiautomator.UiAutomatorInstrumentationTestRunner"
+    <instrumentation android:name="android.support.test.runner.AndroidJUnitRunner"
                      android:targetPackage="com.android.afwtest.suwpoprovisioning"
                      android:label="AfW SUW PO Provisioning Test Package">
     </instrumentation>

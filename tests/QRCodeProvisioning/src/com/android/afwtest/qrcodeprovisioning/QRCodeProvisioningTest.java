@@ -17,53 +17,50 @@
 package com.android.afwtest.qrcodeprovisioning;
 
 import static com.android.afwtest.common.test.TestConfig.DEFAULT_TEST_CONFIG_FILE;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
-import android.support.test.uiautomator.UiAutomatorTestCase;
+import android.support.test.runner.AndroidJUnit4;
 
 import com.android.afwtest.common.qrcodeprovisioning.Utils;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.provisioning.AutomationDriver;
+import com.android.afwtest.uiautomator.test.AbstractTestCase;
 import com.android.afwtest.uiautomator.test.AfwTestUiWatcher;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
 /**
  * QR code provisioning test.
  */
-public class QRCodeProvisioningTest extends UiAutomatorTestCase {
+@RunWith(AndroidJUnit4.class)
+public class QRCodeProvisioningTest extends AbstractTestCase {
 
     /**
      * {@inheritDoc}
      */
-    @Override
+    @Before
     public void setUp() throws Exception {
-        super.setUp();
-
         AfwTestUiWatcher.register(getUiDevice());
     }
 
     /**
      * {@inheritDoc}
      */
-    @Override
+    @After
     public void tearDown() throws Exception {
         AfwTestUiWatcher.unregister(getUiDevice());
-
-        super.tearDown();
-    }
-
-    /**
-     * Gets application context.
-     *
-     * @return application context
-     */
-    protected Context getContext() {
-        return getInstrumentation().getContext();
     }
 
     /**
      * Test QR code provisioning flow.
      */
+    @Test
     public void testQRCodeProvisioning() throws Exception {
         // Start provisioning
         String deviceAdminPkgName = Utils.startProvisioning(getContext(), DEFAULT_TEST_CONFIG_FILE);

@@ -120,38 +120,21 @@ public class CtsBuildHelper {
      * @return a {@link File} representing the results directory.
      */
     public File getResultsDir() {
-        return new File(getRepositoryDir(), "results");
+        return new File(getCtsDir(), "results");
     }
 
     /**
      * @return a {@link File} representing the directory to store result logs.
      */
     public File getLogsDir() {
-        return new File(getRepositoryDir(), "logs");
+        return new File(getCtsDir(), "logs");
     }
 
     /**
      * @return a {@link File} representing the test cases directory
      */
     public File getTestCasesDir() {
-        return new File(getRepositoryDir(), "testcases");
-    }
-
-    /**
-     * @return a {@link File} representing the test plan directory
-     */
-    public File getTestPlansDir() {
-        return new File(getRepositoryDir(), "plans");
-    }
-
-    /**
-     * @return a {@link File} representing the test plan with given name. note: no attempt will be
-     * made to ensure the plan actually exists
-     * @throws FileNotFoundException if plans directory does not exist
-     */
-    public File getTestPlanFile(String planName) throws FileNotFoundException {
-        String ctsPlanRelativePath = String.format("%s.xml", planName);
-        return new File(getTestPlansDir(), ctsPlanRelativePath);
+        return new File(getCtsDir(), "testcases");
     }
 
     /**
@@ -167,11 +150,6 @@ public class CtsBuildHelper {
             throw new FileNotFoundException(String.format(
                     "CTS test cases folder %s does not exist",
                     getTestCasesDir().getAbsolutePath()));
-        }
-        if (!getTestPlansDir().exists()) {
-            throw new FileNotFoundException(String.format(
-                    "CTS test plans folder %s does not exist",
-                    getTestPlansDir().getAbsolutePath()));
         }
     }
 }

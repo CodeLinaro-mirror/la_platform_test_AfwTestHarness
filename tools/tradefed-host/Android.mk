@@ -25,8 +25,7 @@ LOCAL_JAVA_RESOURCE_DIRS := res
 LOCAL_MODULE := afw-test-tradefed
 
 LOCAL_MODULE_TAGS := optional
-LOCAL_JAVA_LIBRARIES := tradefed-prebuilt
-LOCAL_STATIC_JAVA_LIBRARIES := old-cts-tradefed compatibility-common-util-hostsidelib
+LOCAL_JAVA_LIBRARIES := tradefed-prebuilt cts-tradefed compatibility-host-util
 
 LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/Android.mk
 
