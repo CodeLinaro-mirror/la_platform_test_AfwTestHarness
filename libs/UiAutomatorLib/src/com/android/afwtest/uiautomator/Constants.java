@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package com.android.afwtest.uiautomator;
 
 import static java.util.regex.Pattern.CASE_INSENSITIVE;
@@ -97,7 +96,11 @@ public final class Constants {
      * Regular expression string to match resource id of GMSCore NEXT button.
      */
     public static final String GMS_NEXT_BTN_RESOURCE_ID_REGEX =
-            GMS_PKG_NAME_REGEX + ":id/(auth_setup_wizard_navbar_next|suw_navbar_next)";
+            GMS_PKG_NAME_REGEX
+                    + ":id/(auth_setup_wizard_navbar_next"
+                    + "|suw_navbar_next"
+                    + "|google_services_next_button_item"
+                    + "|auth_device_management_download_next_button)";
 
     /**
      * {@link BySelector} for {@link Button} in GMS core with description "ACCEPT".
