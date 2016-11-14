@@ -70,7 +70,7 @@ public final class AfwTestUiWatcher implements UiWatcher {
      * {@link BySelector} for mute option on app stop dialog.
      */
     private static final BySelector APP_STOPPED_DIALOG_MUTE_SELECTOR =
-            By.res(ANDROID_PKG_NAME, "aerr_mute");
+            By.res(Pattern.compile(ANDROID_PKG_NAME + ":id/(aerr_mute|aerr_close)"));
 
     /**
      * Words to match for "Accept" button's text or description.
