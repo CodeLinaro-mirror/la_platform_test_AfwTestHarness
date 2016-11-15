@@ -41,7 +41,7 @@
         <option name="test-file-name" value="AfwTestSuwDoProvisioningTestCases.apk"/>
     </target_preparer>
 
-    <test class="com.android.tradefed.testtype.AndroidJUnitTest">
+    <test class="com.android.afwtest.tradefed.testtype.AfwAndroidJUnitTest">
         <option name="package" value="com.android.afwtest.suwdoprovisioning"/>
     </test>
 </configuration>
