@@ -21,20 +21,19 @@ afw_th_dir := $(HOST_OUT)/afw-th
 afw_th_tools_src_dir := $(afw_th_src_dir)/tools
 afw_th_tests_src_dir := $(afw_th_src_dir)/tests
 
-CTS2_TH_TF_JAR := $(HOST_OUT_JAVA_LIBRARIES)/cts-tradefed.jar
 TH_COMPATIBILITY_HOST_UTIL_JAR := $(HOST_OUT_JAVA_LIBRARIES)/compatibility-host-util.jar
 AFW_TH_TF_JAR := $(HOST_OUT_JAVA_LIBRARIES)/afw-test-tradefed.jar
 AFW_TH_TF_EXEC_PATH ?= $(HOST_OUT_EXECUTABLES)/afw-test-tradefed
 AFW_TH_TF_README_PATH := $(afw_th_tools_src_dir)/tradefed-host/README
 
-$(afw_th_dir)/all_afw_th_files_stamp: $(AFW_TH_TEST_CASES) $(AFW_TH_SUPPORT_PACKAGE_APKS) $(TF_JAR) $(AFW_TH_TF_JAR) $(AFW_TH_TF_EXEC_PATH) $(AFW_TH_TF_README_PATH) $(CTS2_TH_TF_JAR) $(TH_COMPATIBILITY_HOST_UTIL_JAR) $(ACP)
+$(afw_th_dir)/all_afw_th_files_stamp: $(AFW_TH_TEST_CASES) $(AFW_TH_SUPPORT_PACKAGE_APKS) $(TF_JAR) $(AFW_TH_TF_JAR) $(AFW_TH_TF_EXEC_PATH) $(AFW_TH_TF_README_PATH) $(TH_COMPATIBILITY_HOST_UTIL_JAR) $(ACP)
 
 # Make necessary directory for afw-test
 	$(hide) mkdir -p $(TMP_DIR)
 	$(hide) mkdir -p $(PRIVATE_DIR)/tools
 	$(hide) mkdir -p $(PRIVATE_DIR)/testcases
 # Copy executable and JARs to afw-test directory
-	$(hide) $(ACP) -fp $(TF_JAR) $(AFW_TH_TF_JAR) $(AFW_TH_TF_EXEC_PATH) $(AFW_TH_TF_README_PATH) $(CTS2_TH_TF_JAR) $(TH_COMPATIBILITY_HOST_UTIL_JAR) $(PRIVATE_DIR)/tools
+	$(hide) $(ACP) -fp $(TF_JAR) $(AFW_TH_TF_JAR) $(AFW_TH_TF_EXEC_PATH) $(AFW_TH_TF_README_PATH) $(TH_COMPATIBILITY_HOST_UTIL_JAR) $(PRIVATE_DIR)/tools
 # Copy prebuilt TestDeviceSetup which is required for afw-test-tradefed
 	$(hide) $(ACP) -f $(afw_th_tools_src_dir)/prebuilt/TestDeviceSetup.apk $(PRIVATE_DIR)/testcases
 # Copy prebuilt CtsDeviceInfo which is required for afw-test-tradefed
@@ -53,7 +52,7 @@ $(INTERNAL_AFW_TH_TARGET): PRIVATE_NAME := android-cts
 $(INTERNAL_AFW_TH_TARGET): PRIVATE_AFW_TH_DIR := $(afw_th_dir)
 $(INTERNAL_AFW_TH_TARGET): PRIVATE_DIR := $(afw_th_dir)/android-cts
 $(INTERNAL_AFW_TH_TARGET): TMP_DIR := $(afw_th_dir)/temp
-$(INTERNAL_AFW_TH_TARGET): $(afw_th_dir)/all_afw_th_files_stamp
+$(INTERNAL_AFW_TH_TARGET): $(afw_th_dir)/all_afw_th_files_stamp $(AFW_TH_TEST_XMLS)
 	$(hide) echo "Package Android for Work Test Harness: $@"
 	$(hide) $(ACP) -f $(afw_th_src_dir)/afw-test.props $(PRIVATE_DIR)/testcases
 	$(hide) $(ACP) -f $(afw_th_src_dir)/zip_exclude.lst $(afw_th_dir)
