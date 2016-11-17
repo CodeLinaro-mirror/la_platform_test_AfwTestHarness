@@ -23,4 +23,5 @@ AFW_TEST_MODULE_TEST_CONFIG := AndroidTest.xml
 BUILD_AFW_TEST_PACKAGE := test/AfwTestHarness/build/test_package.mk
 BUILD_AFW_TEST_SUPPORT_PACKAGE := test/AfwTestHarness/build/support_package.mk
 BUILD_AFW_TEST_MODULE_TEST_CONFIG := test/AfwTestHarness/build/module_test_config.mk
+BUILD_AFW_TEST_HOST_JAVA_LIBRARY := test/AfwTestHarness/build/test_host_java_library.mk
 

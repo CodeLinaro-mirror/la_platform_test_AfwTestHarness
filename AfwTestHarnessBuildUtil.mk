@@ -25,3 +25,7 @@ define afw-th-get-test-xmls
 	$(foreach name,$(1),$(AFW_TH_TESTCASES_OUT)/$(name).xml)
 endef
 
+define afw-th-get-lib-paths
+	$(foreach lib,$(1),$(AFW_TH_TESTCASES_OUT)/$(lib).jar)
+endef
+
