@@ -81,7 +81,7 @@ if [ -z ${CTS_ROOT} ]; then
 fi;
 
 JAR_DIR=${CTS_ROOT}/android-cts/tools
-JARS="tradefed-prebuilt.jar afw-test-tradefed.jar"
+JARS="tradefed-prebuilt.jar afw-test-tradefed.jar compatibility-host-util.jar"
 
 for JAR in $JARS; do
     checkFile ${JAR_DIR}/${JAR}
@@ -99,5 +99,5 @@ elif [ "$HOST" == "Darwin" ]; then
 fi
 
 java $RDBG_FLAG \
-  -cp ${JAR_PATH} -DCTS_ROOT=${CTS_ROOT} com.android.cts.tradefed.command.CtsConsole "$@"
+  -cp ${JAR_PATH} -DCTS_ROOT=${CTS_ROOT} com.android.compatibility.common.tradefed.command.CompatibilityConsole "$@"
 

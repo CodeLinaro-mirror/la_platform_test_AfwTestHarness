@@ -19,19 +19,26 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := $(call all-java-files-under, src)
+LOCAL_SRC_FILES += $(call all-java-files-under, ../../../../cts/common/host-side/tradefed/src)
 
 LOCAL_JAVA_RESOURCE_DIRS := res
+LOCAL_JAVA_RESOURCE_DIRS += ../../../../cts/common/host-side/tradefed/res
 
 LOCAL_MODULE := afw-test-tradefed
 
 LOCAL_MODULE_TAGS := optional
-LOCAL_JAVA_LIBRARIES := tradefed-prebuilt cts-tradefed compatibility-host-util
 
 LOCAL_ADDITIONAL_DEPENDENCIES := $(LOCAL_PATH)/Android.mk
 
 LOCAL_JAR_MANIFEST := MANIFEST.mf
 
-include $(BUILD_HOST_JAVA_LIBRARY)
+LOCAL_SUITE_BUILD_NUMBER := $(BUILD_NUMBER_FROM_FILE)
+LOCAL_SUITE_TARGET_ARCH := $(TARGET_ARCH)
+LOCAL_SUITE_NAME := CTS
+LOCAL_SUITE_FULLNAME := "for Work Test Harness"
+LOCAL_SUITE_VERSION := 2.2
+
+include $(BUILD_COMPATIBILITY_SUITE)
 
 # Build all sub-directories
 include $(call all-makefiles-under,$(LOCAL_PATH))
