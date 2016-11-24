@@ -16,9 +16,8 @@
 <configuration
     description="Runs a test plan from Afw Test Harness installation">
 
-    <option name="compatibility:plan" value="cts"/>
-
-    <build_provider class="com.android.cts.tradefed.build.CtsBuildProvider" />
+    <build_provider class="com.android.compatibility.common.tradefed.build.CompatibilityBuildProvider" />
+    <option name="compatibility-build-provider:plan" value="cts"/>
     <device_recovery class="com.android.tradefed.device.WaitDeviceRecovery" >
         <option name="device-wait-time" value="480000"/>
         <option name="bootloader-wait-time" value="60000"/>
@@ -44,6 +43,7 @@
         <option name="package" value="com.android.compatibility.common.deviceinfo"/>
         <option name="src-dir" value="/sdcard/device-info-files/"/>
         <option name="dest-dir" value="device-info-files/"/>
+        <option name="temp-dir" value="temp-device-info-files/"/>
     </target_preparer>
 
 </configuration>

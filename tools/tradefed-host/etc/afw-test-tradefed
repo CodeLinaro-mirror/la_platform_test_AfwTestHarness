@@ -81,7 +81,7 @@ if [ -z ${CTS_ROOT} ]; then
 fi;
 
 JAR_DIR=${CTS_ROOT}/android-cts/tools
-JARS="tradefed-prebuilt.jar afw-test-tradefed.jar compatibility-host-util.jar"
+JARS="tradefed.jar afw-test-tradefed.jar compatibility-host-util.jar"
 
 for JAR in $JARS; do
     checkFile ${JAR_DIR}/${JAR}

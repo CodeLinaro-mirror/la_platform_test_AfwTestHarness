@@ -17,10 +17,10 @@
 package com.android.afwtest.tradefed.testtype;
 
 import com.android.afwtest.tradefed.TestConfig;
+import com.android.compatibility.common.tradefed.build.CompatibilityBuildHelper;
 import com.android.compatibility.common.tradefed.testtype.IModuleRepo;
 import com.android.compatibility.common.tradefed.testtype.CompatibilityTest;
 import com.android.compatibility.common.tradefed.testtype.ModuleRepo;
-import com.android.cts.tradefed.build.CtsBuildHelper;
 import com.android.tradefed.build.IBuildInfo;
 import com.android.tradefed.config.Option;
 import com.android.tradefed.config.OptionClass;
@@ -53,10 +53,10 @@ public class AfwTest extends CompatibilityTest {
     private boolean mScreenshot = false;
 
     /**
-     * A {@link CtsBuildHelper} instance to access afw-test build info, such as the
+     * A {@link CompatibilityBuildHelper} instance to access afw-test build info, such as the
      * absolute paths of the test plan file and test case apks.
      */
-    private CtsBuildHelper mAfwTestBuild = null;
+    private CompatibilityBuildHelper mAfwTestBuild = null;
 
     /**
      * {@inheritDoc}
@@ -79,7 +79,7 @@ public class AfwTest extends CompatibilityTest {
     public void setBuild(IBuildInfo build) {
         super.setBuild(build);
 
-        mAfwTestBuild = CtsBuildHelper.createBuildHelper(build);
+        mAfwTestBuild = new CompatibilityBuildHelper(build);
     }
 
     /**
@@ -125,6 +125,6 @@ public class AfwTest extends CompatibilityTest {
      * @return {@link File} object keeping loaded content from afw-test.props
      */
     protected File getTestConfigFile() throws IOException {
-        return new File(mAfwTestBuild.getTestCasesDir(), "afw-test.props");
+        return new File(mAfwTestBuild.getTestsDir(), "afw-test.props");
     }
 }

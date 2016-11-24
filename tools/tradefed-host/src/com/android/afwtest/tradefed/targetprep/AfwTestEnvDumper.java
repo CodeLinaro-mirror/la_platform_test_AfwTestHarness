@@ -31,6 +31,7 @@ import com.android.tradefed.targetprep.TargetSetupError;
 import com.android.tradefed.util.StreamUtil;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -108,7 +109,7 @@ public class AfwTestEnvDumper extends AfwTestTargetPreparer implements ITargetCl
      * @param buildInfo reference to {@link IBuildInfo}
      * @return {@link File} object of a unique file
      */
-    private File getDumpFile(IBuildInfo buildInfo) {
+    private File getDumpFile(IBuildInfo buildInfo) throws FileNotFoundException {
         return new File(getCtsBuildHelper(buildInfo).getLogsDir(),
                 String.format("%s_%s_%s.txt",
                         mFileNamePrefix,

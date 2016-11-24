@@ -21,8 +21,8 @@ define afw-th-get-package-paths
 	$(foreach pkg,$(1),$(AFW_TH_TESTCASES_OUT)/$(pkg).apk)
 endef
 
-define afw-th-get-test-xmls
-	$(foreach name,$(1),$(AFW_TH_TESTCASES_OUT)/$(name).xml)
+define afw-th-get-test-configs
+	$(foreach name,$(1),$(AFW_TH_TESTCASES_OUT)/$(name).config)
 endef
 
 define afw-th-get-lib-paths

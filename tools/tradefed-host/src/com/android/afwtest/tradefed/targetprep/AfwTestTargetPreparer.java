@@ -17,7 +17,7 @@
 package com.android.afwtest.tradefed.targetprep;
 
 import com.android.afwtest.tradefed.TestConfig;
-import com.android.cts.tradefed.build.CtsBuildHelper;
+import com.android.compatibility.common.tradefed.build.CompatibilityBuildHelper;
 import com.android.tradefed.build.IBuildInfo;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
@@ -29,6 +29,7 @@ import com.android.tradefed.util.CommandStatus;
 import com.android.tradefed.util.RunUtil;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.concurrent.TimeUnit;
 
 
@@ -37,18 +38,18 @@ import java.util.concurrent.TimeUnit;
  */
 public abstract class AfwTestTargetPreparer {
 
-    private CtsBuildHelper mBuildHelper;
+    private CompatibilityBuildHelper mBuildHelper;
     private Long mTimeoutSecs = TimeUnit.MINUTES.toSeconds(5);
 
     /**
-     * Gets an instance of {@link CtsBuildHelper}.
+     * Gets an instance of {@link CompatibilityBuildHelper}.
      *
      * @param buildInfo reference to {@link IBuildInfo}
-     * @return reference to {@link CtsBuildHelper} instance
+     * @return reference to {@link CompatibilityBuildHelper} instance
      */
-    protected CtsBuildHelper getCtsBuildHelper(IBuildInfo buildInfo) {
+    protected CompatibilityBuildHelper getCtsBuildHelper(IBuildInfo buildInfo) {
         if (mBuildHelper == null) {
-            mBuildHelper = CtsBuildHelper.createBuildHelper(buildInfo);
+            mBuildHelper = new CompatibilityBuildHelper(buildInfo);
         }
         return mBuildHelper;
     }
@@ -59,8 +60,8 @@ public abstract class AfwTestTargetPreparer {
      * @param buildInfo reference to {@link IBuildInfo}
      * @return File path to repository folder.
      */
-    protected File getRepositoryDir(IBuildInfo buildInfo) {
-        return new File(getCtsBuildHelper(buildInfo).getCtsDir(), "repository");
+    protected File getRepositoryDir(IBuildInfo buildInfo) throws FileNotFoundException {
+        return getCtsBuildHelper(buildInfo).getDir();
     }
 
     /**
@@ -70,8 +71,12 @@ public abstract class AfwTestTargetPreparer {
      * @param fileName apk file name
      * @return {@link File} of the apk
      */
-    protected File getApk(IBuildInfo buildInfo, String fileName) {
-        return new File(getCtsBuildHelper(buildInfo).getTestCasesDir(), fileName);
+    protected File getApk(IBuildInfo buildInfo, String fileName) throws TargetSetupError {
+        try {
+            return new File(getCtsBuildHelper(buildInfo).getTestsDir(), fileName);
+        } catch (FileNotFoundException e) {
+            throw new TargetSetupError(String.format("Couldn't get apk: %s", fileName), e);
+        }
     }
 
     /**

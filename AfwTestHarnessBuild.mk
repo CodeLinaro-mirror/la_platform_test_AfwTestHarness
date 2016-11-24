@@ -22,6 +22,7 @@ afw_th_tools_src_dir := $(afw_th_src_dir)/tools
 afw_th_tests_src_dir := $(afw_th_src_dir)/tests
 
 TH_COMPATIBILITY_HOST_UTIL_JAR := $(HOST_OUT_JAVA_LIBRARIES)/compatibility-host-util.jar
+TF_JAR := $(HOST_OUT_JAVA_LIBRARIES)/tradefed.jar
 AFW_TH_TF_JAR := $(HOST_OUT_JAVA_LIBRARIES)/afw-test-tradefed.jar
 AFW_TH_TF_EXEC_PATH ?= $(HOST_OUT_EXECUTABLES)/afw-test-tradefed
 AFW_TH_TF_README_PATH := $(afw_th_tools_src_dir)/tradefed-host/README
@@ -52,7 +53,7 @@ $(INTERNAL_AFW_TH_TARGET): PRIVATE_NAME := android-cts
 $(INTERNAL_AFW_TH_TARGET): PRIVATE_AFW_TH_DIR := $(afw_th_dir)
 $(INTERNAL_AFW_TH_TARGET): PRIVATE_DIR := $(afw_th_dir)/android-cts
 $(INTERNAL_AFW_TH_TARGET): TMP_DIR := $(afw_th_dir)/temp
-$(INTERNAL_AFW_TH_TARGET): $(afw_th_dir)/all_afw_th_files_stamp $(AFW_TH_TEST_XMLS)
+$(INTERNAL_AFW_TH_TARGET): $(afw_th_dir)/all_afw_th_files_stamp $(AFW_TH_TEST_CONFIGS)
 	$(hide) echo "Package Android for Work Test Harness: $@"
 	$(hide) $(ACP) -f $(afw_th_src_dir)/afw-test.props $(PRIVATE_DIR)/testcases
 	$(hide) $(ACP) -f $(afw_th_src_dir)/zip_exclude.lst $(afw_th_dir)

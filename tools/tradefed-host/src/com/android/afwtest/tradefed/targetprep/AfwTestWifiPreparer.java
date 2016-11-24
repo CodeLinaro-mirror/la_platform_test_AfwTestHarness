@@ -28,6 +28,7 @@ import com.android.tradefed.util.RunUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
@@ -89,7 +90,12 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
             throw new TargetSetupError("wifi-ssid-key not specified");
         }
 
-        File configFile = new File(getCtsBuildHelper(buildInfo).getTestCasesDir(), mConfigFileName);
+        File configFile;
+        try {
+            configFile = new File(getCtsBuildHelper(buildInfo).getTestsDir(), mConfigFileName);
+        } catch (FileNotFoundException e) {
+            throw new TargetSetupError("Couldn't find tests directory");
+        }
         Properties props;
         try {
             props = readProperties(configFile);
