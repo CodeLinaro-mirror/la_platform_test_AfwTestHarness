@@ -17,7 +17,7 @@
 
   <include name="cts" />
 
-  <option name="compatibility:plan" value="afw-userdebug-build" />
+  <option name="compatibility-build-provider:plan" value="afw-userdebug-build" />
 
   <option name="compatibility:include-filter" value="AfwTestNfcProvisioningTestCases" />
   <option name="compatibility:include-filter" value="AfwTestQRCodeProvisioningTestCases" />

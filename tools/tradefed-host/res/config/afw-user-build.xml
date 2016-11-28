@@ -17,7 +17,7 @@
 
   <include name="cts" />
 
-  <option name="compatibility:plan" value="afw-user-build" />
+  <option name="compatibility-build-provider:plan" value="afw-user-build" />
 
   <option name="compatibility:include-filter" value="AfwTestNonSuwPoProvisioningTestCases" />
 
