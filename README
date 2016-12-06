@@ -80,15 +80,15 @@ Run Afw Test Harness
 
   $ ./android‐cts/tools/afw-test‐tradefed
 
-  Make sure the ./android‐cts/repository/testcases/afw-test.props has the
+  Make sure the ./android‐cts/testcases/afw-test.props has the
   testing work account and WIFI configuration.
 
-3. Run the test plan "afw-userdebug-build": run cts --plan afw-userdebug-build
+3. Run the test plan "afw-userdebug-build": run afw-userdebug-build
 
    Type 'list plans' to see all the test plans.
 
    Plan definitions can be found in:
-     out/host/<platform>/afw-th/android-cts/repository/plans.
+     out/host/<platform>/afw-th/android-cts/tools/afw-test-tradefed.jar/config.
 
   Each test plan is a xml file which contains all or several test packages from
   AfwTestHarness/tests.
@@ -97,17 +97,17 @@ Run Afw Test Harness
   Plan 'afw-user-build' can run on user build but requires the test device to be setup
   properly, including completing Setup Wizard and enabling USB debugging.
 
-4. Run a single test package, for example "com.android.afwtest.nfcprovisioning"
+4. Run a single test module, for example "AfwTestNfcProvisioningTestCases"
 
-   cts-tf > run cts --package com.google.android.afwtest.NfcProvisioning
+   cts-tf > run cts --module AfwTestNfcProvisioningTestCases
 
-   All packages can be found by executing "list packages" command in
+   All modules can be found by executing "list modules" command in
    afw-test-tradefed console.
 
 5. If the device supports both 64 bits & 32 bits abi, you can force the test
    harness to run on a specific abi, e.g.:
 
-   cts-tf > run cts --plan afw-userdebug-build --force-abi 64 -l DEBUG
+   cts-tf > run afw-userdebug-build --abi arm64-v8a -l DEBUG
 
 6.For more options:
    cts-tf > run cts --help
