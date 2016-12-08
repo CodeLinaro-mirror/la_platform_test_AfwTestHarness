@@ -62,14 +62,14 @@ public class AfwTest extends CompatibilityTest {
      * {@inheritDoc}
      */
     public AfwTest() {
-        this(1 /*totalShards*/, new ModuleRepo() /*moduleRepo*/);
+        this(1 /*totalShards*/, new ModuleRepo() /*moduleRepo*/, 0 /*shardIndex*/);
     }
 
     /**
      * {@inheritDoc}
      */
-    public AfwTest(int totalShards, IModuleRepo moduleRepo) {
-        super(totalShards, moduleRepo);
+    public AfwTest(int totalShards, IModuleRepo moduleRepo, Integer shardIndex) {
+        super(totalShards, moduleRepo, shardIndex);
     }
 
     /**
