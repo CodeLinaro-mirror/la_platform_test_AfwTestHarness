@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.afwtest.tradefed.testtype;
+package com.android.cts.tradefed.testtype;
 
 import com.android.afwtest.tradefed.TestConfig;
 import com.android.cts.tradefed.build.CtsBuildHelper;
@@ -29,6 +29,8 @@ import com.android.tradefed.util.FileUtil;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Collections;
+import java.util.Set;
 
 /**
  * Customized {@link CtsTest} for running afw-test tests.
@@ -43,6 +45,10 @@ public class AfwTest extends CtsTest {
     @Option(name = "afw-test-config-file",
             description = "Test harness config file to replace afw-test.props.")
     private String mConfigFile = null;
+
+    @Option(name = "abi",
+            description = "ABI to run the test on.")
+    private String mAbi = null;
 
     /**
      * A {@link CtsBuildHelper} instance to access afw-test build info, such as the
@@ -113,5 +119,20 @@ public class AfwTest extends CtsTest {
      */
     protected File getTestConfigFile() throws IOException {
         return new File(mAfwTestBuild.getTestCasesDir(), "afw-test.props");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    Set<String> getAbis() throws DeviceNotAvailableException {
+        Set<String> abis = super.getAbis();
+        if (mAbi == null) {
+            return abis;
+        }
+        if (abis.contains(mAbi)) {
+            return Collections.singleton(mAbi);
+        }
+        return Collections.emptySet();
     }
 }

@@ -22,7 +22,7 @@
         <option name="bootloader-wait-time" value="60000"/>
         <option name="shell-wait-time" value="60000"/>
     </device_recovery>
-    <test class="com.android.afwtest.tradefed.testtype.AfwTest">
+    <test class="com.android.cts.tradefed.testtype.AfwTest">
         <option name="disable-reboot" value="true"/>
         <option name="screenshot-on-failure" value="true"/>
         <option name="screenshot" value="true"/>
