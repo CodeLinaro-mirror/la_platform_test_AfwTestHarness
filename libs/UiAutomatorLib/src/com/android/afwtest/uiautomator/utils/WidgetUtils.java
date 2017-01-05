@@ -16,12 +16,19 @@
 
 package com.android.afwtest.uiautomator.utils;
 
+import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.Direction;
 import android.support.test.uiautomator.UiDevice;
+import android.support.test.uiautomator.UiObject;
 import android.support.test.uiautomator.UiObject2;
+import android.support.test.uiautomator.UiObjectNotFoundException;
+import android.support.test.uiautomator.UiScrollable;
+import android.support.test.uiautomator.UiSelector;
 import android.support.test.uiautomator.Until;
 import android.util.Log;
+import android.widget.ListView;
+import android.widget.TextView;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -316,11 +323,33 @@ public class WidgetUtils {
         waitToBeGone(uiDevice, selector, DEFAULT_UI_WAIT_TIME_MS);
     }
 
+    /**
+     * Click on an item in a {@link ListView}.
+     *
+     * @param uiDevice {@link UiDevice} object
+     * @param pageTitle The title of the {@link ListView} page
+     * @param itemTitle The title of the {@link ListView} item to be opened
+     */
+    public static void openListViewItemByText(UiDevice uiDevice, String pageTitle, String itemTitle)
+            throws Exception {
+        safeWait(uiDevice, By.text(pageTitle), DEFAULT_UI_WAIT_TIME_MS);
+
+        UiScrollable page = new UiScrollable(new UiSelector().className(ListView.class.getName()));
+        if (!page.waitForExists(DEFAULT_UI_WAIT_TIME_MS)) {
+            throw new UiObjectNotFoundException("Cannot find list view \"" + pageTitle + "\"");
+        }
+        UiObject item = page.getChildByText(new UiSelector().className(TextView.class), itemTitle);
+        if (!item.waitForExists(DEFAULT_UI_WAIT_TIME_MS)) {
+            throw new UiObjectNotFoundException("Cannot find item \"" + itemTitle + "\"");
+        }
+
+        item.click();
+    }
 
     /**
      * Gets properties of a {@link UiObject2} as a String, for debugging purpose.
      *
-     * @param obj {@link UiObject2} to get properties from
+     * @param widget {@link UiObject2} to get properties from
      * @return properties of given {@link UiObject2} as String
      */
     public static String getWidgetPropertiesAsString(UiObject2 widget) {
