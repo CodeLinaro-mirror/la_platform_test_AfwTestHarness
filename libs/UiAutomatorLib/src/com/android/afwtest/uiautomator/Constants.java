@@ -38,6 +38,11 @@ public final class Constants {
     public static final String ANDROID_PKG_NAME = "android";
 
     /**
+     * System UI package name.
+     */
+    public static final String SYSTEM_UI_PKG_NAME = "com.android.systemui";
+
+    /**
      * GMSCore package name.
      */
     public static final String GMS_PKG_NAME = "com.google.android.gms";
