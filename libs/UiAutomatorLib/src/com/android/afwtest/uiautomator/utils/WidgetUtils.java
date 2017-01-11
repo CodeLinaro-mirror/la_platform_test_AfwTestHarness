@@ -16,7 +16,6 @@
 
 package com.android.afwtest.uiautomator.utils;
 
-import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.Direction;
 import android.support.test.uiautomator.UiDevice;
@@ -27,7 +26,6 @@ import android.support.test.uiautomator.UiScrollable;
 import android.support.test.uiautomator.UiSelector;
 import android.support.test.uiautomator.Until;
 import android.util.Log;
-import android.widget.ListView;
 import android.widget.TextView;
 
 import java.util.List;
@@ -62,7 +60,6 @@ public class WidgetUtils {
             return false;
         }
     }
-
 
     /**
      * Tries to click any of the given list of buttons; return if any button
@@ -324,26 +321,41 @@ public class WidgetUtils {
     }
 
     /**
-     * Click on an item in a {@link ListView}.
+     * Scroll a scrollable UI widget so that an item with certain {@link TextView} text is in view.
      *
-     * @param uiDevice {@link UiDevice} object
-     * @param pageTitle The title of the {@link ListView} page
-     * @param itemTitle The title of the {@link ListView} item to be opened
+     * @param container Selector for the scrollable widget.
+     * @param item Text that appears in the target item.
+     * @return The target item as a {@link UiObject} when it first appears, or {@code null} if
+     *         not found.
+     * @throws UiObjectNotFoundException If the scrollable does not exist.
      */
-    public static void openListViewItemByText(UiDevice uiDevice, String pageTitle, String itemTitle)
-            throws Exception {
-        safeWait(uiDevice, By.text(pageTitle), DEFAULT_UI_WAIT_TIME_MS);
+    public static UiObject scrollToItem(UiSelector container, String item)
+            throws UiObjectNotFoundException {
+        UiSelector itemSelector = new UiSelector().className(TextView.class).text(item);
+        return scrollToItem(container, itemSelector);
+    }
 
-        UiScrollable page = new UiScrollable(new UiSelector().className(ListView.class.getName()));
-        if (!page.waitForExists(DEFAULT_UI_WAIT_TIME_MS)) {
-            throw new UiObjectNotFoundException("Cannot find list view \"" + pageTitle + "\"");
-        }
-        UiObject item = page.getChildByText(new UiSelector().className(TextView.class), itemTitle);
-        if (!item.waitForExists(DEFAULT_UI_WAIT_TIME_MS)) {
-            throw new UiObjectNotFoundException("Cannot find item \"" + itemTitle + "\"");
+    /**
+     * Scroll a scrollable UI widget so that a certain item is in view.
+     *
+     * @param container Selector for the scrollable widget.
+     * @param item Selector that specifies the target item.
+     * @return The target item as a {@link UiObject} when it first appears, or {@code null} if
+     *         not found.
+     * @throws UiObjectNotFoundException If the scrollable does not exist.
+     */
+    public static UiObject scrollToItem(UiSelector container, UiSelector item)
+            throws UiObjectNotFoundException {
+        UiScrollable scrollable = new UiScrollable(container);
+        if (!scrollable.waitForExists(DEFAULT_UI_WAIT_TIME_MS)) {
+            throw new UiObjectNotFoundException("Cannot find scrollable " + scrollable);
         }
 
-        item.click();
+        if (scrollable.scrollIntoView(item)) {
+            return scrollable.getChild(item);
+        } else {
+            return null;
+        }
     }
 
     /**
