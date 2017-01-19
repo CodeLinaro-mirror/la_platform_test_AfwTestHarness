@@ -193,7 +193,7 @@ public final class Constants {
      * {@link BySelector} for {@link Button} in ManagedProvisioning to set up the profile/device.
      */
     public static final BySelector MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR = By.res(
-            Pattern.compile(MANAGED_PROVISIONING_PKG_NAME + ":id/(suw_navbar_next|setup_button)"));
+            Pattern.compile(MANAGED_PROVISIONING_PKG_NAME + ":id/next_button"));
 
     /**
      * {@link BySelector} in ManagedProvisioning.

@@ -27,15 +27,12 @@ import com.android.afwtest.uiautomator.pages.LandingPage;
 import com.android.afwtest.uiautomator.pages.PageSkipper;
 import com.android.afwtest.uiautomator.pages.UiPage;
 import com.android.afwtest.uiautomator.pages.gms.AddAccountPage;
-import com.android.afwtest.uiautomator.pages.gms.BackUpToDrivePage;
 import com.android.afwtest.uiautomator.pages.gms.EnterPasswordPage;
 import com.android.afwtest.uiautomator.pages.gms.GoogleAppsDevicePolicyPage;
 import com.android.afwtest.uiautomator.pages.gms.GoogleServicesPage;
 import com.android.afwtest.uiautomator.pages.managedprovisioning.ErrorPage;
-import com.android.afwtest.uiautomator.pages.managedprovisioning.NfcProvisioningPage;
-import com.android.afwtest.uiautomator.pages.managedprovisioning.QRCodeProvisioningPage;
 import com.android.afwtest.uiautomator.pages.managedprovisioning.SetupYourDevicePage;
-import com.android.afwtest.uiautomator.pages.managedprovisioning.SetupYourProfilePage;
+import com.android.afwtest.uiautomator.pages.managedprovisioning.TermsPage;
 import com.android.afwtest.uiautomator.pages.packageinstaller.DeviceAccessPage;
 import com.android.afwtest.uiautomator.pages.testdpc.SetupFinishPage;
 import com.android.afwtest.uiautomator.pages.testdpc.SetupManagementDoPage;
@@ -168,7 +165,7 @@ public class AutomationDriver {
      */
     private List<UiPage> getNfcProvisioningPages(TestConfig testConfig) {
         List<UiPage> pages = new LinkedList<>();
-        pages.add(new NfcProvisioningPage(mUiDevice, testConfig));
+        pages.add(new SetupYourDevicePage(mUiDevice, testConfig));
 
         // Land on the mdm page.
         UiPage mdmPage =
@@ -195,7 +192,7 @@ public class AutomationDriver {
      */
     private List<UiPage> getQRCodeProvisioningPages(TestConfig testConfig) {
         List<UiPage> pages = new LinkedList<>();
-        pages.add(new QRCodeProvisioningPage(mUiDevice, testConfig));
+        pages.add(new SetupYourDevicePage(mUiDevice, testConfig));
 
         // Land on the mdm page.
         UiPage mdmPage =
@@ -224,7 +221,6 @@ public class AutomationDriver {
         List<UiPage> pages = new LinkedList<>();
         pages.add(new AddAccountPage(mUiDevice, testConfig));
         pages.add(new EnterPasswordPage(mUiDevice, testConfig));
-        pages.add(new BackUpToDrivePage(mUiDevice, testConfig));
         pages.add(new GoogleServicesPage(mUiDevice, testConfig));
         pages.add(new GoogleAppsDevicePolicyPage(mUiDevice, testConfig));
         pages.add(new DeviceAccessPage(mUiDevice, testConfig));
@@ -256,12 +252,11 @@ public class AutomationDriver {
         List<UiPage> pages = new LinkedList<>();
         pages.add(new AddAccountPage(mUiDevice, testConfig));
         pages.add(new EnterPasswordPage(mUiDevice, testConfig));
-        pages.add(new BackUpToDrivePage(mUiDevice, testConfig));
         pages.add(new GoogleServicesPage(mUiDevice, testConfig));
         pages.add(new GoogleAppsDevicePolicyPage(mUiDevice, testConfig));
         pages.add(new DeviceAccessPage(mUiDevice, testConfig));
         pages.add(new SetupManagementPoPage(mUiDevice, testConfig));
-        pages.add(new SetupYourProfilePage(mUiDevice, testConfig));
+        pages.add(new TermsPage(mUiDevice, testConfig));
 
         UiPage landingPage = new SetupFinishPage(mUiDevice, testConfig);
         PageSkipper pageSkipper =
@@ -288,12 +283,11 @@ public class AutomationDriver {
         List<UiPage> pages = new LinkedList<>();
         pages.add(new AddAccountPage(mUiDevice, testConfig));
         pages.add(new EnterPasswordPage(mUiDevice, testConfig));
-        pages.add(new BackUpToDrivePage(mUiDevice, testConfig));
         pages.add(new GoogleServicesPage(mUiDevice, testConfig));
         pages.add(new GoogleAppsDevicePolicyPage(mUiDevice, testConfig));
         pages.add(new DeviceAccessPage(mUiDevice, testConfig));
         pages.add(new SetupManagementPoPage(mUiDevice, testConfig));
-        pages.add(new SetupYourProfilePage(mUiDevice, testConfig));
+        pages.add(new TermsPage(mUiDevice, testConfig));
         pages.add(new SetupFinishPage(mUiDevice, testConfig));
         return pages;
     }

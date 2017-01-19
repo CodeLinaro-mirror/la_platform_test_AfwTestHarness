@@ -16,18 +16,26 @@
 
 package com.android.afwtest.uiautomator.pages.managedprovisioning;
 
-import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_PKG_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_PKG_NAME;
+import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.STAT_TESTDPC_WORK_PROFILE_CREATION_TIME;
 
+import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
 
 import com.android.afwtest.common.test.TestConfig;
-import com.android.afwtest.uiautomator.pages.UiPage;
+import com.android.afwtest.uiautomator.utils.WidgetUtils;
+
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
 /**
- * A {@link UiPage} to manage QR code provisioning process.
+ * Managed Provisioning terms and conditions page.
  */
-public final class QRCodeProvisioningPage extends BasePage {
+public class TermsPage extends BasePage {
+
+    private static final long DEFAULT_TIMEOUT_MS = TimeUnit.SECONDS.toMillis(20);
 
     /**
      * Constructor.
@@ -35,7 +43,7 @@ public final class QRCodeProvisioningPage extends BasePage {
      * @param uiDevice {@link UiDevice} object
      * @param config {@link TestConfig} object holding test configurations
      */
-    public QRCodeProvisioningPage(UiDevice uiDevice, TestConfig config) {
+    public TermsPage(UiDevice uiDevice, TestConfig config) {
         super(uiDevice, config);
     }
 
@@ -44,7 +52,7 @@ public final class QRCodeProvisioningPage extends BasePage {
      */
     @Override
     public BySelector uniqueElement() {
-        return MANAGED_PROVISIONING_PKG_SELECTOR;
+        return MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR;
     }
 
     /**
@@ -52,8 +60,22 @@ public final class QRCodeProvisioningPage extends BasePage {
      */
     @Override
     public void navigate() throws Exception {
+        WidgetUtils.waitAndClick(getUiDevice(), MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR,
+                DEFAULT_TIMEOUT_MS);
+
+        onProvisioningStarted();
+
+        // Wait for the provisioning to finish.
         if (!waitForProvisioningToFinish()) {
-            throw new RuntimeException("QR code Provisioning timeout");
+            throw new RuntimeException("PO Provisioning timeout");
         }
+    }
+
+    /**
+     * Handles provisioning started event.
+     */
+    protected void onProvisioningStarted() throws Exception {
+        // Default to be TestDpc provisioning
+        getProvisioningStatsLogger().startTime(STAT_TESTDPC_WORK_PROFILE_CREATION_TIME);
     }
 }
