@@ -407,11 +407,6 @@ public class WidgetUtils {
             throw new UiObjectNotFoundException("Cannot find scrollable " + container);
         }
 
-        // Check if given container is scrollable
-        if (!scrollable.isScrollable()) {
-            throw new IllegalArgumentException("Given container is not scrollable");
-        }
-
         setGestureMargins(scrollable, DEFAULT_SWIPE_DEADZONE_PCT);
 
         // Determine scrolling direction
