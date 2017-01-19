@@ -27,6 +27,8 @@ AFW_TH_TF_JAR := $(HOST_OUT_JAVA_LIBRARIES)/afw-test-tradefed.jar
 AFW_TH_TF_EXEC_PATH ?= $(HOST_OUT_EXECUTABLES)/afw-test-tradefed
 AFW_TH_TF_README_PATH := $(afw_th_tools_src_dir)/tradefed-host/README
 
+AFW_TH_PREBUILT_UTILS_PATH := $(foreach prebuilt, $(afw_th_prebuilt_utils), $(afw_th_tools_src_dir)/prebuilt/$(prebuilt))
+
 $(afw_th_dir)/all_afw_th_files_stamp: $(AFW_TH_TEST_CASES) $(AFW_TH_SUPPORT_PACKAGE_APKS) $(TF_JAR) $(AFW_TH_TF_JAR) $(AFW_TH_TF_EXEC_PATH) $(AFW_TH_TF_README_PATH) $(TH_COMPATIBILITY_HOST_UTIL_JAR) $(ACP)
 
 # Make necessary directory for afw-test
@@ -35,12 +37,7 @@ $(afw_th_dir)/all_afw_th_files_stamp: $(AFW_TH_TEST_CASES) $(AFW_TH_SUPPORT_PACK
 	$(hide) mkdir -p $(PRIVATE_DIR)/testcases
 # Copy executable and JARs to afw-test directory
 	$(hide) $(ACP) -fp $(TF_JAR) $(AFW_TH_TF_JAR) $(AFW_TH_TF_EXEC_PATH) $(AFW_TH_TF_README_PATH) $(TH_COMPATIBILITY_HOST_UTIL_JAR) $(PRIVATE_DIR)/tools
-# Copy prebuilt TestDeviceSetup which is required for afw-test-tradefed
-	$(hide) $(ACP) -f $(afw_th_tools_src_dir)/prebuilt/TestDeviceSetup.apk $(PRIVATE_DIR)/testcases
-# Copy prebuilt CtsDeviceInfo which is required for afw-test-tradefed
-	$(hide) $(ACP) -f $(afw_th_tools_src_dir)/prebuilt/CtsDeviceInfo.apk $(PRIVATE_DIR)/testcases
-# Copy prebuilt TestDpc which is required for afw-test-tradefed
-	$(hide) $(ACP) -f $(afw_th_tools_src_dir)/prebuilt/TestDpc.apk $(PRIVATE_DIR)/testcases
+	$(hide) $(ACP) -fp $(AFW_TH_PREBUILT_UTILS_PATH) $(PRIVATE_DIR)/testcases
 	$(hide) touch $@
 
 
