@@ -19,6 +19,7 @@ package com.android.afwtest.uiautomator.utils;
 import android.graphics.Rect;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.Direction;
+import android.support.test.uiautomator.StaleObjectException;
 import android.support.test.uiautomator.UiDevice;
 import android.support.test.uiautomator.UiObject;
 import android.support.test.uiautomator.UiObject2;
@@ -43,6 +44,11 @@ public class WidgetUtils {
      * Waiting time for each call to UiDevice.wait().
      */
     private static final long DEFAULT_UI_WAIT_TIME_MS = TimeUnit.SECONDS.toMillis(5);
+
+    /**
+     * Number of attempts to call {@link UiDevice#wait()} to avoid {@link StaleObjectException}.
+     */
+    private static final int DEFAULT_UI_ATTEMPTS_COUNT = 3;
 
     /**
      * Margin of swipe's starting and ending points inside the target.
@@ -163,7 +169,7 @@ public class WidgetUtils {
      *         {@code null} otherwise
      */
     public static UiObject2 safeWait(UiDevice uiDevice, BySelector selector) {
-        return safeWait(uiDevice, selector, DEFAULT_UI_WAIT_TIME_MS);
+        return safeWait(uiDevice, selector, DEFAULT_UI_WAIT_TIME_MS, DEFAULT_UI_ATTEMPTS_COUNT);
     }
 
     /**
@@ -192,7 +198,7 @@ public class WidgetUtils {
      */
     public static void waitAndClick(UiDevice uiDevice, BySelector selector)
             throws Exception {
-        waitAndClick(uiDevice, selector, DEFAULT_UI_WAIT_TIME_MS);
+        waitAndClick(uiDevice, selector, DEFAULT_UI_WAIT_TIME_MS, DEFAULT_UI_ATTEMPTS_COUNT);
     }
 
     /**
@@ -417,9 +423,12 @@ public class WidgetUtils {
         while (scrollable.scroll(oppositeDirection, DEFAULT_SWIPE_PCT));
 
         // Scroll while target item is not visible and scrolling is still possible
-        UiObject2 foundItem;
-        while ((foundItem = scrollable.findObject(item)) == null &&
-                scrollable.scroll(scrollDirection, DEFAULT_SWIPE_PCT));
+        UiObject2 foundItem = scrollable.findObject(item);
+        boolean isScrollingPossible = true;
+        while (foundItem == null && isScrollingPossible) {
+            isScrollingPossible = scrollable.scroll(scrollDirection, DEFAULT_SWIPE_PCT);
+            foundItem = scrollable.findObject(item);
+        }
         uiDevice.waitForIdle();
         return foundItem;
     }
