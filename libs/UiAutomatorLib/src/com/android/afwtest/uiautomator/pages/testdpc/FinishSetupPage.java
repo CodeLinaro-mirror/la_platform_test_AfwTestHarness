@@ -34,9 +34,9 @@ import com.android.afwtest.uiautomator.utils.WidgetUtils;
 import java.util.regex.Pattern;
 
 /**
- * Setup finished page, which should be launched after DO or PO provisioning is successful.
+ * Finish Setup page, which should be launched after DO or PO provisioning is successful.
  */
-public final class SetupFinishPage extends UiPage {
+public final class FinishSetupPage extends UiPage {
 
     /**
      * Flag indicating if account was migrated.
@@ -59,7 +59,7 @@ public final class SetupFinishPage extends UiPage {
      * @param config {@link TestConfig} object holding test configurations
      * @param isAccountMigrated whether account was migrated
      */
-    public SetupFinishPage(UiDevice uiDevice, TestConfig config, boolean isAccountMigrated) {
+    public FinishSetupPage(UiDevice uiDevice, TestConfig config, boolean isAccountMigrated) {
         super(uiDevice, config);
         mIsAccountMigrated = isAccountMigrated;
     }
@@ -70,7 +70,7 @@ public final class SetupFinishPage extends UiPage {
      * @param uiDevice {@link UiDevice} object
      * @param config {@link TestConfig} object holding test configurations
      */
-    public SetupFinishPage(UiDevice uiDevice, TestConfig config) {
+    public FinishSetupPage(UiDevice uiDevice, TestConfig config) {
         this(uiDevice, config, true);
     }
 

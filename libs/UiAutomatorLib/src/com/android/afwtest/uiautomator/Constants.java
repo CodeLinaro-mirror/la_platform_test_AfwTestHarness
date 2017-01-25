@@ -235,16 +235,6 @@ public final class Constants {
                     .checkable(true);
 
     /**
-     * {@link BySelector} for {@link RadioButton} with resource-id add_account on
-     * TestDpc Setup finished page.
-     */
-    public static final BySelector TESTDPC_ADD_ACCOUNT_RADIO_BUTTON_SELECTOR =
-            By.res(TESTDPC_PKG_NAME, "add_account")
-                    .clazz(RadioButton.class.getName())
-                    .clickable(true)
-                    .checkable(true);
-
-    /**
      * {@link BySelector} for the 'NEXT' navigate button on TestDpc pages.
      */
     public static final BySelector TESTDPC_NEXT_BUTTON_SELECTOR =

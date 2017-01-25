@@ -34,7 +34,7 @@ import com.android.afwtest.uiautomator.pages.managedprovisioning.ErrorPage;
 import com.android.afwtest.uiautomator.pages.managedprovisioning.SetupYourDevicePage;
 import com.android.afwtest.uiautomator.pages.managedprovisioning.TermsPage;
 import com.android.afwtest.uiautomator.pages.packageinstaller.DeviceAccessPage;
-import com.android.afwtest.uiautomator.pages.testdpc.SetupFinishPage;
+import com.android.afwtest.uiautomator.pages.testdpc.FinishSetupPage;
 import com.android.afwtest.uiautomator.pages.testdpc.SetupManagementDoPage;
 import com.android.afwtest.uiautomator.pages.testdpc.SetupManagementPoPage;
 import java.util.HashSet;
@@ -227,7 +227,7 @@ public class AutomationDriver {
         pages.add(new SetupManagementDoPage(mUiDevice, testConfig));
         pages.add(new SetupYourDevicePage(mUiDevice, testConfig));
 
-        UiPage landingPage = new SetupFinishPage(mUiDevice, testConfig);
+        UiPage landingPage = new FinishSetupPage(mUiDevice, testConfig);
         PageSkipper pageSkipper =
                 new PageSkipper(mUiDevice, landingPage.uniqueElement(), testConfig);
         pages.add(pageSkipper);
@@ -258,7 +258,7 @@ public class AutomationDriver {
         pages.add(new SetupManagementPoPage(mUiDevice, testConfig));
         pages.add(new TermsPage(mUiDevice, testConfig));
 
-        UiPage landingPage = new SetupFinishPage(mUiDevice, testConfig);
+        UiPage landingPage = new FinishSetupPage(mUiDevice, testConfig);
         PageSkipper pageSkipper =
                 new PageSkipper(mUiDevice, landingPage.uniqueElement(), testConfig);
         pages.add(pageSkipper);
@@ -288,7 +288,7 @@ public class AutomationDriver {
         pages.add(new DeviceAccessPage(mUiDevice, testConfig));
         pages.add(new SetupManagementPoPage(mUiDevice, testConfig));
         pages.add(new TermsPage(mUiDevice, testConfig));
-        pages.add(new SetupFinishPage(mUiDevice, testConfig));
+        pages.add(new FinishSetupPage(mUiDevice, testConfig));
         return pages;
     }
 
