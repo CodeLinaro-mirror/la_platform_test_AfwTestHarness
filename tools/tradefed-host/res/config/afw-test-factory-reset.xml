@@ -19,6 +19,7 @@
     <!-- Install privileged apps -->
     <target_preparer class="com.android.afwtest.tradefed.targetprep.AfwTestPrivAppInstaller">
         <option name="app-filename" value="AfwThSystemUtil.apk"/>
+        <option name="permission-file" value="afw-test-system-util-permissions.xml"/>
     </target_preparer>
 
     <!-- Remove Google accounts before and after test to avoid FRP -->

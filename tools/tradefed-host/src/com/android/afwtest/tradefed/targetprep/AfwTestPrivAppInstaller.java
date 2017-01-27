@@ -35,13 +35,18 @@ import java.util.Collection;
 public class AfwTestPrivAppInstaller extends AfwTestTargetPreparer implements ITargetCleaner {
 
     /**
-     * System folder for privileged apps.
+     * System folder for privileged apps and forlder for permissions.
      */
     private static final String PRIV_APP_DIR = "/system/priv-app";
+    private static final String PERMISSIONS_APP_DIR = "/etc/permissions";
 
     @Option(name = "app-filename",
             description = "app to install")
     private Collection<String> mApps = new ArrayList<String>();
+
+    @Option(name = "permission-file",
+            description = "Permissions file required for the app")
+    private Collection<String> mPermissionsFiles = new ArrayList<String>();
 
     @Option(name = "cleanup",
             description = "true to delete the apk in teardown")
@@ -68,6 +73,16 @@ public class AfwTestPrivAppInstaller extends AfwTestTargetPreparer implements IT
                 CLog.i(String.format("Privileged app installed: %s", privApp));
             } else {
                 throw new TargetSetupError(String.format("Failed to install %s", privApp));
+            }
+        }
+
+        // Copy permission files (Required for API 25)
+        for (String file : mPermissionsFiles) {
+            String permissionFile = String.format("%s/%s", PERMISSIONS_APP_DIR, file);
+            if (device.pushFile(getApk(buildInfo, file), permissionFile)) {
+                CLog.i(String.format("Permissions file copied: %s", permissionFile));
+            } else {
+                throw new TargetSetupError(String.format("Failed to copy %s", permissionFile));
             }
         }
 
