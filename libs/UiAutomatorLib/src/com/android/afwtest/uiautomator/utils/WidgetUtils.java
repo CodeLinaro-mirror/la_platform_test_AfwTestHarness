@@ -516,4 +516,25 @@ public class WidgetUtils {
 
         return null;
     }
+
+    /**
+     * Presses back until element specified by either {@code targetSelector}
+     * or {@code limiterSelector} is found. If element specified by {@code targetSelector} is found,
+     * it is returned. {@code null} is returned otherwise.
+     *
+     * @param uiDevice current {@link UiDevice}.
+     * @param targetSelector {@link BySelector} of element to found.
+     * @param limiterSelector {@link BySelector} of boundary element to represent failed search.
+     * @return element specified by {@code targetSelector} if found, {@code null} otherwise.
+     */
+    public static UiObject2 safeGoBackUntilFound(UiDevice uiDevice, BySelector targetSelector,
+            BySelector limiterSelector) {
+        UiObject2 foundObject;
+        while ((foundObject = WidgetUtils.safeWait(uiDevice, targetSelector)) == null
+                && WidgetUtils.safeWait(uiDevice, limiterSelector) == null) {
+            uiDevice.pressBack();
+            uiDevice.waitForIdle();
+        }
+        return foundObject;
+    }
 }
