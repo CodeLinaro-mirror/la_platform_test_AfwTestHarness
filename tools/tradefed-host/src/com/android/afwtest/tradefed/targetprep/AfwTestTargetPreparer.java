@@ -178,5 +178,22 @@ public abstract class AfwTestTargetPreparer {
                     String.format("format %s failed: %s", partition, r.getStderr()));
         }
     }
+
+    /**
+     * "Soft" reboot the device by adb shell stop/start.
+     *
+     * @param device test device
+     */
+    protected void softReboot(ITestDevice device)
+            throws DeviceNotAvailableException, TargetSetupError {
+
+        CLog.i(String.format("Soft reboot device %s".format(device.getSerialNumber())));
+
+        device.executeShellCommand("stop");
+        device.executeShellCommand("start");
+        device.waitForDeviceAvailable();
+        // enableAdbRoot() will check if device.isEnableRoot()
+        device.enableAdbRoot();
+    }
 }
 
