@@ -429,7 +429,6 @@ public class WidgetUtils {
             isScrollingPossible = scrollable.scroll(scrollDirection, DEFAULT_SWIPE_PCT);
             foundItem = scrollable.findObject(item);
         }
-        uiDevice.waitForIdle();
         return foundItem;
     }
 
@@ -533,7 +532,6 @@ public class WidgetUtils {
         while ((foundObject = WidgetUtils.safeWait(uiDevice, targetSelector)) == null
                 && WidgetUtils.safeWait(uiDevice, limiterSelector) == null) {
             uiDevice.pressBack();
-            uiDevice.waitForIdle();
         }
         return foundObject;
     }
