@@ -31,7 +31,6 @@ afw_th_support_packages := \
 # Additional prebuilt utilities used by tests
 afw_th_prebuilt_utils := \
     CtsDeviceInfo.apk \
-    TestDeviceSetup.apk \
     TestDpc.apk
 
 afw_th_host_libraries :=
