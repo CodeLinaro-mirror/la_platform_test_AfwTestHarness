@@ -191,6 +191,16 @@ public final class Constants {
     public static final String QR_CODE_FILE = "QRCodeFile";
 
     /**
+     * Property key for leaving system apps enabled during provisioning.
+     */
+    public static final String LEAVE_ALL_SYSTEM_APPS_ENABLED = "leave_all_system_apps_enabled";
+
+    /**
+     * Property key for the admin extras bundle used during provisioning.
+     */
+    public static final String ADMIN_EXTRAS_BUNDLE = "admin_extras_bundle";
+
+    /**
      * Private constructor to prevent instantiation.
      */
     private Constants() {

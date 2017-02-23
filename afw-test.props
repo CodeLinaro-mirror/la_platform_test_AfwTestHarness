@@ -13,3 +13,5 @@ test_timeout_min=
 mute_app_crash_dialogs=true
 app_crash_whitelist=
 oem_widgets=
+leave_all_system_apps_enabled=
+admin_extras_bundle=
