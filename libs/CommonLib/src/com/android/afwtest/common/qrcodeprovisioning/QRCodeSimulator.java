@@ -17,14 +17,18 @@
 package com.android.afwtest.common.qrcodeprovisioning;
 
 import static android.app.admin.DevicePolicyManager.ACTION_PROVISION_MANAGED_DEVICE_FROM_TRUSTED_SOURCE;
+import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_ADMIN_EXTRAS_BUNDLE;
 import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME;
 import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION;
 import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM;
+import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED;
 import static com.android.afwtest.common.Preconditions.checkNotEmpty;
 
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.PersistableBundle;
+
 import com.android.afwtest.common.test.TestConfig;
 import java.io.IOException;
 import java.util.Properties;
@@ -53,7 +57,15 @@ public final class QRCodeSimulator {
                 .putExtra(EXTRA_PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION,
                         checkNotEmpty(testConfig.getDeviceAdminPkgLocation()))
                 .putExtra(EXTRA_PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM,
-                        checkNotEmpty(testConfig.getDeviceAdminPkgSignatureHash()));
+                        checkNotEmpty(testConfig.getDeviceAdminPkgSignatureHash()))
+                .putExtra(EXTRA_PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED,
+                        testConfig.getLeaveAllSystemAppsEnabled());
+
+        PersistableBundle adminExtras = testConfig.getAdminExtrasBundle();
+        if (adminExtras != null) {
+            provisioningIntent.putExtra(EXTRA_PROVISIONING_ADMIN_EXTRAS_BUNDLE, adminExtras);
+        }
+
         context.startActivity(provisioningIntent);
     }
 }

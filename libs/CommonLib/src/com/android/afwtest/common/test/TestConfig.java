@@ -16,6 +16,7 @@
 
 package com.android.afwtest.common.test;
 
+import static com.android.afwtest.common.Constants.ADMIN_EXTRAS_BUNDLE;
 import static com.android.afwtest.common.Constants.KEY_APP_CRASH_WHITELIST;
 import static com.android.afwtest.common.Constants.KEY_DEVICE_ADMIN_PKG_CHECKSUM;
 import static com.android.afwtest.common.Constants.KEY_DEVICE_ADMIN_PKG_LOCATION;
@@ -31,14 +32,21 @@ import static com.android.afwtest.common.Constants.KEY_WIFI_SECURITY_TYPE;
 import static com.android.afwtest.common.Constants.KEY_WIFI_SSID;
 import static com.android.afwtest.common.Constants.KEY_WORK_ACCOUNT_PASSWORD;
 import static com.android.afwtest.common.Constants.KEY_WORK_ACCOUNT_USERNAME;
+import static com.android.afwtest.common.Constants.LEAVE_ALL_SYSTEM_APPS_ENABLED;
 
+import android.os.PersistableBundle;
+import android.support.annotation.Nullable;
 import android.util.Log;
 
 import com.android.afwtest.common.FileUtils;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -408,4 +416,57 @@ public final class TestConfig {
         results.removeAll(Arrays.asList("", null));
         return results;
     }
+
+    /**
+     * Gets whether all system apps should be left enabled while provisioning
+     */
+    public boolean getLeaveAllSystemAppsEnabled() {
+        return Boolean.parseBoolean(mProps.getProperty(LEAVE_ALL_SYSTEM_APPS_ENABLED, "false"));
+    }
+
+    /**
+     * Gets the admin extras to be passed along during provisioning
+     */
+    @Nullable
+    public PersistableBundle getAdminExtrasBundle() {
+        try {
+            String rawExtrasString = getProperty(ADMIN_EXTRAS_BUNDLE, null);
+            if (rawExtrasString == null)
+                return null;
+
+            JSONObject adminExtras = new JSONObject(rawExtrasString);
+            PersistableBundle adminExtrasBundle = new PersistableBundle();
+            Iterator<String> keys = adminExtras.keys();
+
+            while (keys.hasNext()) {
+                String key = keys.next();
+                Object val = adminExtras.get(key);
+
+                if (val == null) {
+                    // Assume any null value from the provisioning data json is of type string.
+                    adminExtrasBundle.putString(key, null);
+                } else if (val instanceof Boolean) {
+                    adminExtrasBundle.putBoolean(key, (Boolean) val);
+                } else if (val instanceof Double) {
+                    adminExtrasBundle.putDouble(key, (Double) val);
+                } else if (val instanceof Integer) {
+                    adminExtrasBundle.putInt(key, (Integer) val);
+                } else if (val instanceof Long) {
+                    adminExtrasBundle.putLong(key, (Long) val);
+                } else if (val instanceof String) {
+                    adminExtrasBundle.putString(key, (String) val);
+                } else {
+                    throw new JSONException("Unsupported value for key: " + key);
+                }
+            }
+
+            return adminExtrasBundle;
+
+        } catch (JSONException e) {
+            Log.w(TAG, "Invalid JSON format for admin extras bundle, returning null");
+            return null;
+        }
+    }
+
+
 }
