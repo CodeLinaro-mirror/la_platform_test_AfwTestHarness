@@ -94,7 +94,7 @@ public final class GoogleServicesPage extends UiPage {
             if (WidgetUtils.safeWait(getUiDevice(),
                     GMS_NEXT_BUTTON_RES_SELECTOR, TimeUnit.SECONDS.toMillis(3)) != null
                     || WidgetUtils.safeWait(getUiDevice(),
-                    GMS_NEXT_BUTTON_RES_SELECTOR, TimeUnit.SECONDS.toMillis(3)) != null) {
+                    GMS_BTN_WITH_TEXT_OK, TimeUnit.SECONDS.toMillis(3)) != null) {
                 break;
             }
         }

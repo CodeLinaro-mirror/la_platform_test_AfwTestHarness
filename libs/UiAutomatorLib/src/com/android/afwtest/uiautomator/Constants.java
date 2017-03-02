@@ -51,7 +51,7 @@ public final class Constants {
      * GMSCore package name regular expression string.
      */
     public static final String GMS_PKG_NAME_REGEX =
-            "com.google.android.gms(|.policy_auth|.setup)";
+            Pattern.quote(GMS_PKG_NAME) + "(\\.[^:]+)?";
 
     /**
      * Managed provisioning package name.
