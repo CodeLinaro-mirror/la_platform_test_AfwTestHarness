@@ -450,6 +450,42 @@ public class WidgetUtils {
     }
 
     /**
+     * Scrolls a scrollable UI widget so that a certain item is in view and clicks this item.
+     *
+     * @param uiDevice current {@link UiDevice}.
+     * @param container {@link BySelector} of a scrollable container.
+     * @param item {@link BySelector} of an item to scroll to.
+     * @throws UiObjectNotFoundException if either scrollable or item could not be found.
+     */
+    public static void scrollToItemAndClick(UiDevice uiDevice,
+            BySelector container,
+            BySelector item) throws UiObjectNotFoundException {
+
+        scrollToItemAndClick(uiDevice, container, item, false);
+    }
+
+    /**
+     * Scrolls a scrollable UI widget so that a certain item is in view and clicks this item.
+     *
+     * @param uiDevice current {@link UiDevice}.
+     * @param container {@link BySelector} of a scrollable container.
+     * @param item {@link BySelector} of an item to scroll to.
+     * @param isHorizontal {@code true} if scrollable is horizontal, {@code false} otherwise.
+     * @throws UiObjectNotFoundException if either scrollable or item could not be found.
+     */
+    public static void scrollToItemAndClick(UiDevice uiDevice,
+            BySelector container,
+            BySelector item,
+            boolean isHorizontal) throws UiObjectNotFoundException {
+
+        UiObject2 foundItem = scrollToItem(uiDevice, container, item, isHorizontal);
+        if (foundItem == null) {
+            throw new UiObjectNotFoundException(item.toString() + " could not be found.");
+        }
+        foundItem.click();
+    }
+
+    /**
      * Set target object's gesture margins.
      * @param target target object.
      * @param marginPct gesture margin as target's dimension percentage.
