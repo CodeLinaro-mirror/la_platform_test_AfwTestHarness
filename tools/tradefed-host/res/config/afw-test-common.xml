@@ -24,6 +24,8 @@
         <option name="run-command" value="setprop persist.sys.no_req_encrypt true"/>
         <!-- Set device screen always on. -->
         <option name="run-command" value="svc power stayon true"/>
+        <!-- Turn off NFC to avoid devices sending bumps to each other -->
+        <option name="run-command" value="svc nfc disable" />
         <!-- Disable package verification -->
         <option name="run-command" value="settings put global package_verifier_enable 0" />
         <!-- Increase logcat buffer size -->

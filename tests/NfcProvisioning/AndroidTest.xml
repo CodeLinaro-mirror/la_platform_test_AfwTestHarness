@@ -34,6 +34,11 @@
         <option name="test-file-name" value="AfwTestNfcProvisioningTestCases.apk"/>
     </target_preparer>
 
+    <!-- Turn on NFC -->
+    <target_preparer class="com.android.tradefed.targetprep.RunCommandTargetPreparer">
+        <option name="run-command" value="svc nfc enable" />
+    </target_preparer>
+
     <test class="com.android.afwtest.tradefed.testtype.AfwAndroidJUnitTest">
         <option name="package" value="com.android.afwtest.nfcprovisioning"/>
     </test>
