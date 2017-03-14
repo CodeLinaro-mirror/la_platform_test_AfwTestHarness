@@ -110,6 +110,9 @@ public class AfwTest extends CtsTest {
         device.executeShellCommand(CMD_DISABLE_PKG_VERIFICATION);
 
         super.run(listener);
+
+        // Disable package verification again; it might be enabled by some tests.
+        device.executeShellCommand(CMD_DISABLE_PKG_VERIFICATION);
     }
 
     /**
