@@ -117,6 +117,9 @@ public class AfwTest extends CompatibilityTest {
         }
 
         super.run(internalListener);
+
+        // Disable package verification again; it might be enabled by some tests.
+        device.executeShellCommand(CMD_DISABLE_PKG_VERIFICATION);
     }
 
     /**
