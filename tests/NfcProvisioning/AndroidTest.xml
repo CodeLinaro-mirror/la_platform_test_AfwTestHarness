@@ -23,6 +23,10 @@
 
     <!-- General device setup. -->
     <include name="afw-test-common"/>
+    <!-- Turn on NFC -->
+    <target_preparer class="com.android.tradefed.targetprep.RunCommandTargetPreparer">
+        <option name="run-command" value="svc nfc enable" />
+    </target_preparer>
 
     <!-- Dump testing environment info to android-cts/repository/logs/ -->
     <target_preparer class="com.android.afwtest.tradefed.targetprep.AfwTestEnvDumper" >
@@ -32,11 +36,6 @@
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.ApkInstaller">
         <option name="cleanup-apks" value="true"/>
         <option name="test-file-name" value="AfwTestNfcProvisioningTestCases.apk"/>
-    </target_preparer>
-
-    <!-- Turn on NFC -->
-    <target_preparer class="com.android.tradefed.targetprep.RunCommandTargetPreparer">
-        <option name="run-command" value="svc nfc enable" />
     </target_preparer>
 
     <test class="com.android.afwtest.tradefed.testtype.AfwAndroidJUnitTest">

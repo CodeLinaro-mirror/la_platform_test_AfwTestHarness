@@ -325,7 +325,7 @@
                         </TR>
                         <TR>
                             <TD class="rowtitle">Afw Test Harness Version</TD>
-                            <TD>2.2</TD>
+                            <TD>3.0.1</TD>
                         </TR>
                         <TR>
                             <TD class="rowtitle">Test timeout</TD>
