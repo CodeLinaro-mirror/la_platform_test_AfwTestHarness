@@ -1,0 +1,73 @@
+// Copyright (C) 2017 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto2";
+
+option java_package = "com.android.afwtest.tradefed.targetprep.logcat";
+
+package com_android_afwtest_tradefed_targetprep_logcat;
+
+import "frameworks/base/proto/src/metrics_constants.proto";
+
+// Message representing Android Build Fingerprint.
+// google/bullhead/bullhead:7.1.1/N4F26O/3582057:user/release-keys
+message BuildFingerprint {
+  // google
+  required string product_brand = 1;
+  // bullhead
+  required string product_name = 2;
+  // bullhead
+  required string product_device = 3;
+  // 7.1.1
+  required string platform_version = 4;
+  // N4F26O
+  required string release = 5;
+  // 3582057
+  required string version_incremental = 6;
+  // user
+  required string type = 7;
+  // release-keys
+  optional string tags = 8;
+}
+
+// Message describing device on which invocation happened.
+message DeviceInfo {
+  // Fingerprint of the build on the device.
+  required BuildFingerprint build_fingerprint = 1;
+
+  // Version of Google Play Services installed on the device.
+  required string gms_version = 2;
+
+  // API level of the device.
+  required int64 api_level = 3;
+}
+
+// Message describing collection of metrics collected during an invocation.
+message InvocationMetrics {
+
+  // Message describing a single metric collected during an invocation.
+  message InvocationMetric {
+    required com_android_internal_logging.MetricsEvent.View metric_type = 1;
+    required string metric_value = 2;
+  }
+
+  // Timestamp of the invocation in milliseconds.
+  required int64 timestamp_millis = 1;
+
+  // Information about the device on which invocation happened.
+  required DeviceInfo device_info = 2;
+
+  // Collection of metrics.
+  repeated InvocationMetric metrics = 3;
+}
