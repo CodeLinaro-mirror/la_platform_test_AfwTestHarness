@@ -27,6 +27,7 @@
         <option name="screenshot-on-failure" value="true"/>
         <option name="screenshot" value="true"/>
         <option name="bugreport-on-failure" value="true"/>
+        <option name="primary-abi-only" value="true"/>
         <option name="skip-all-system-status-check" value="true"/>
     </test>
     <logger class="com.android.tradefed.log.FileLogger" />
@@ -37,6 +38,11 @@
          option directly. -->
     <option name="wifi-attempts" value="1" />
     <option name="wifi-retry-wait-time" value="30000" />
+
+    <target_preparer class="com.android.tradefed.targetprep.RunCommandTargetPreparer">
+        <option name="run-command" value="rm -rf /sdcard/device-info-files" />
+        <option name="run-command" value="rm -rf /sdcard/report-log-files" />
+    </target_preparer>
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.DeviceInfoCollector">
         <option name="apk" value="CtsDeviceInfo.apk"/>
