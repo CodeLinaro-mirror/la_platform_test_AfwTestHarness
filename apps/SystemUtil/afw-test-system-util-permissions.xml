@@ -16,6 +16,7 @@
 
 <permissions>
   <privapp-permissions package="com.android.afwtest.systemutil">
+    <permission name="android.permission.CHANGE_CONFIGURATION"/>
     <permission name="android.permission.DISPATCH_NFC_MESSAGE"/>
     <permission name="android.permission.DISPATCH_PROVISIONING_MESSAGE"/>
   </privapp-permissions>

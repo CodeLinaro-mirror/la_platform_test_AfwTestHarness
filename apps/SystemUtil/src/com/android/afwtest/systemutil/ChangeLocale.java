@@ -67,28 +67,30 @@ public class ChangeLocale extends Instrumentation {
                     codes.length > 1 ? new Locale(codes[0], codes[1]) : new Locale(codes[0]);
 
             // Change locale through reflection.
-            Class amnClass = Class.forName("android.app.ActivityManagerNative");
-            Method getDefault = amnClass.getMethod("getDefault");
-            getDefault.setAccessible(true);
-            Object amn = getDefault.invoke(amnClass);
+            final Class amClass = Class.forName("android.app.ActivityManager");
+            final Method getService = amClass.getMethod("getService");
+            getService.setAccessible(true);
+            final Object am = getService.invoke(amClass);
+            final Class iamClass = am.getClass();
 
-            Method getConfig = amnClass.getMethod("getConfiguration");
+            final Method getConfig = iamClass.getMethod("getConfiguration");
             getConfig.setAccessible(true);
-            Configuration config = (Configuration) getConfig.invoke(amn);
+            final Configuration config = (Configuration) getConfig.invoke(am);
 
-            Field field = config.getClass().getField("userSetLocale");
+            final Field field = config.getClass().getField("userSetLocale");
             field.setBoolean(config, true);
 
             // Set new locale.
             config.locale = locale;
 
             // Update configuration.
-            Method updateConfig = amnClass.getMethod("updateConfiguration", Configuration.class);
+            final Method updateConfig =
+                    iamClass.getMethod("updateConfiguration", Configuration.class);
             updateConfig.setAccessible(true);
-            updateConfig.invoke(amn, config);
+            updateConfig.invoke(am, config);
 
             // Success
-            Bundle results = new Bundle();
+            final Bundle results = new Bundle();
             results.putString("result", "SUCCESS");
             finish(Activity.RESULT_OK, results);
         } catch (Exception e) {
