@@ -14,30 +14,34 @@
  * limitations under the License.
  */
 
-package com.android.afwtest.tradefed.targetprep.logcat;
+package com.android.afwtest.tradefed.targetprep.metrics;
 
 /**
- * Custom checked exception to wrap exceptions from com.android.afwtest.tradefed.targetprep.logcat
+ * Custom checked exception to wrap exceptions from com.android.afwtest.tradefed.targetprep.metrics
  * package.
  */
-public final class LogcatException extends Exception {
+public final class MetricsCollectorException extends Exception {
 
-    public LogcatException() {
+    public MetricsCollectorException() {
+        super();
     }
 
-    public LogcatException(String message) {
+    public MetricsCollectorException(String message) {
         super(message);
     }
 
-    public LogcatException(String message, Throwable cause) {
+    public MetricsCollectorException(String message, Throwable cause) {
         super(message, cause);
     }
 
-    public LogcatException(Throwable cause) {
+    public MetricsCollectorException(Throwable cause) {
         super(cause);
     }
 
-    public LogcatException(String message, Throwable cause, boolean enableSuppression,
+    protected MetricsCollectorException(
+            String message,
+            Throwable cause,
+            boolean enableSuppression,
             boolean writableStackTrace) {
         super(message, cause, enableSuppression, writableStackTrace);
     }
