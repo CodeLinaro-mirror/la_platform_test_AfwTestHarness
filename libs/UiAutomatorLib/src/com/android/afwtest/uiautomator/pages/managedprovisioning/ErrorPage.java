@@ -39,7 +39,7 @@ public class ErrorPage extends BasePage {
     private static final long DEFAULT_TIMEOUT_MS = TimeUnit.SECONDS.toMillis(10);
 
     private static final BySelector ERROR_PAGE_SELECTOR =
-            By.pkg(MANAGED_PROVISIONING_PKG_NAME).text("Oops!");
+            By.pkg(MANAGED_PROVISIONING_PKG_NAME).text("Can't set up device");
 
     private static final BySelector OK_BUTTON_SELECTOR =
             By.pkg(MANAGED_PROVISIONING_PKG_NAME)
