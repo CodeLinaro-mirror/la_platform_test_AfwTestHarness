@@ -14,42 +14,32 @@
  * limitations under the License.
  */
 
-package com.android.afwtest.tradefed.targetprep.logcat;
+package com.android.afwtest.tradefed.targetprep.metrics;
+
+import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.InvocationMetrics;
 
 import com.android.tradefed.build.IBuildInfo;
 import com.android.tradefed.device.ITestDevice;
-import com.android.tradefed.targetprep.TargetSetupError;
 
-import java.util.Set;
-import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
-/**
- * Interface for classes used to process parsed logcat events.
- */
-public interface LogcatEventProcessor extends BiConsumer<Integer, String> {
+/** Collects metrics from a device during test invocation. */
+public interface MetricsCollector {
 
     /**
-     * Initializes event processor.
+     * Initializes metrics collector.
      *
      * @param iTestDevice current {@link ITestDevice}.
      * @param iBuildInfo current {@link IBuildInfo}.
-     * @throws TargetSetupError if initialization has failed.
+     * @param metricsConsumer {@link Consumer} to emit collected metrics.
+     * @throws MetricsCollectorException if an error occurred during initialization.
      */
-    default void init(ITestDevice iTestDevice, IBuildInfo iBuildInfo) throws TargetSetupError {
+    void init(
+            ITestDevice iTestDevice,
+            IBuildInfo iBuildInfo,
+            Consumer<InvocationMetrics.InvocationMetric> metricsConsumer)
+            throws MetricsCollectorException;
 
-    }
-
-    /**
-     * Destroys event processor.
-     */
-    default void destroy() throws LogcatException {
-
-    }
-
-    /**
-     * Sets the set of events to process.
-     *
-     * @param events set of events to process.
-     */
-    void setEventsToProcess(Set<String> events);
+    /** Cleans up metrics collector. */
+    void destroy();
 }
