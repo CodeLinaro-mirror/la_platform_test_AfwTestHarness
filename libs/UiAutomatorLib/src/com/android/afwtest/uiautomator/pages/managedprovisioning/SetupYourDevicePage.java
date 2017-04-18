@@ -17,6 +17,7 @@
 package com.android.afwtest.uiautomator.pages.managedprovisioning;
 
 import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_PKG_NAME;
+import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_SCROLL_VIEW_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.STAT_TESTDPC_WORK_PROFILE_CREATION_TIME;
 
@@ -47,6 +48,9 @@ public class SetupYourDevicePage extends BasePage {
     private static final BySelector SET_UP_YOUR_DEVICE_PAGE_SELECTOR =
             By.pkg(MANAGED_PROVISIONING_PKG_NAME)
                     .text(Pattern.compile("Set up work device"));
+
+    private static final BySelector LEARN_MORE_TEXT_1 =
+            By.res(MANAGED_PROVISIONING_PKG_NAME, "learn_more_text1");
 
     /**
      * {@link BySelector} for {@link CheckBox} with resource-id user_consent_checkbox on
@@ -82,8 +86,14 @@ public class SetupYourDevicePage extends BasePage {
     public void navigate() throws Exception {
         WidgetUtils.waitAndClick(getUiDevice(), MANAGED_PROVISIONING_SETUP_BUTTON_SELECTOR,
                 DEFAULT_TIMEOUT_MS);
-        WidgetUtils.waitAndClick(getUiDevice(), MANAGED_PROVISIONING_CONSENT_CHECKBOX_SELECTOR,
-                DEFAULT_TIMEOUT_MS);
+        if (null != WidgetUtils.safeWait(getUiDevice(), LEARN_MORE_TEXT_1)) {
+            WidgetUtils.scrollToItem(getUiDevice(),
+                    MANAGED_PROVISIONING_SCROLL_VIEW_SELECTOR,
+                    MANAGED_PROVISIONING_CONSENT_CHECKBOX_SELECTOR);
+            WidgetUtils.waitAndClick(getUiDevice(),
+                    MANAGED_PROVISIONING_CONSENT_CHECKBOX_SELECTOR,
+                    DEFAULT_TIMEOUT_MS);
+        }
 
         onProvisioningStarted();
 

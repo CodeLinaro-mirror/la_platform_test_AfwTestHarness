@@ -18,7 +18,9 @@ package com.android.afwtest.uiautomator.pages.gms;
 
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME;
+import static com.android.afwtest.uiautomator.Constants.GMS_TEXT_FIELD_SELECTOR;
 
+import android.os.SystemClock;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
@@ -90,6 +92,14 @@ public final class EnterPasswordPage extends UiPage {
      */
     @Override
     public void navigate() throws Exception {
+        WidgetUtils.waitAndClick(getUiDevice(),
+                GMS_TEXT_FIELD_SELECTOR,
+                TimeUnit.SECONDS.toMillis(5));
+        // Clicking the text field will bring up the keyboard and change the view hierachy of
+        // current screen; textField may become stale. Try to find it again before simulating
+        // the keyboard events.
+        SystemClock.sleep(TimeUnit.SECONDS.toMillis(5));
+
         //Enter password by key event
         KeyCharacterMap map = KeyCharacterMap.load(KeyCharacterMap.VIRTUAL_KEYBOARD);
         KeyEvent[] events = map.getEvents(mPassword.toCharArray());
