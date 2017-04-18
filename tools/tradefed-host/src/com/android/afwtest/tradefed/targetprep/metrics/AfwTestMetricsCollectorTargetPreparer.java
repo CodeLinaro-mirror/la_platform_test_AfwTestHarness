@@ -68,6 +68,10 @@ public class AfwTestMetricsCollectorTargetPreparer implements ITargetCleaner {
     @Override
     public void setUp(ITestDevice device, IBuildInfo buildInfo)
             throws TargetSetupError, BuildError, DeviceNotAvailableException {
+        if (!isCollectionEnabled()) {
+            return;
+        }
+
         try {
             createCollectors();
             for (MetricsCollector collector : mCollectors) {
@@ -83,6 +87,10 @@ public class AfwTestMetricsCollectorTargetPreparer implements ITargetCleaner {
     @Override
     public void tearDown(ITestDevice device, IBuildInfo buildInfo, Throwable e)
             throws DeviceNotAvailableException {
+        if (!isCollectionEnabled()) {
+            return;
+        }
+
         for (MetricsCollector collector : mCollectors) {
             collector.destroy();
         }
@@ -91,6 +99,15 @@ public class AfwTestMetricsCollectorTargetPreparer implements ITargetCleaner {
         } catch (MetricsCollectorException ex) {
             CLog.e(ex);
         }
+    }
+
+    /**
+     * Checks if metrics collection is enabled for current invocation.
+     *
+     * @return {@code true} if metrics collection is enabled, {@code false} otherwise.
+     */
+    protected boolean isCollectionEnabled() {
+        return true;
     }
 
     /**

@@ -16,23 +16,7 @@
 
 <configuration description="Common device setup configuration">
 
-    <!-- General device setup. -->
-    <target_preparer class="com.android.tradefed.targetprep.RunCommandTargetPreparer">
-        <!-- Disable heads up notifications. -->
-        <option name="run-command" value="settings put global heads_up_notifications_enabled 0"/>
-        <!-- Skip encryption, works for L only; for M+ it's disabled in nfc bump. -->
-        <option name="run-command" value="setprop persist.sys.no_req_encrypt true"/>
-        <!-- Set device screen always on. -->
-        <option name="run-command" value="svc power stayon true"/>
-        <!-- Turn off NFC to avoid devices sending bumps to each other -->
-        <option name="run-command" value="svc nfc disable" />
-        <!-- Disable package verification -->
-        <option name="run-command" value="settings put global package_verifier_enable 0" />
-        <!-- Increase logcat buffer size -->
-        <option name="run-command" value="logcat -G 16M" />
-    </target_preparer>
-
-    <!-- Push afw-test.props -->
-    <include name="afw-test-push-test-suite-config"/>
+    <!-- Include base common configuration -->
+    <include name="afw-test-common-base" />
 
 </configuration>
