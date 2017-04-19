@@ -23,6 +23,7 @@ import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.ScrollView;
 import android.widget.Switch;
 
 import java.util.regex.Pattern;
@@ -208,11 +209,20 @@ public final class Constants {
     public static final BySelector MANAGED_PROVISIONING_OK_BUTTON_SELECTOR = By.res(
             MANAGED_PROVISIONING_PKG_NAME, "positive_button");
 
+    public static final BySelector MANAGED_PROVISIONING_SCROLL_VIEW_SELECTOR =
+            By.pkg(MANAGED_PROVISIONING_PKG_NAME).clazz(ScrollView.class.getName());
+
     /**
      * {@link BySelector} for {@link Button} in Package Installer with resource-id ok_button.
      */
     public static final BySelector PACKAGE_INSTALLER_INSTALL_BUTTON_SELECTOR = By.res(
             PACKAGE_INSTALLER_PKG_NAME, "ok_button");
+
+    public static final BySelector TESTDPC_SETUP_MANAGEMENT_PAGE_TITLE_SELECTOR =
+            By.pkg(TESTDPC_PKG_NAME).text(Pattern.compile("Set.*management.*", CASE_INSENSITIVE));
+
+    public static final BySelector TESTDPC_SCROLL_VIEW_SELECTOR =
+            By.pkg(TESTDPC_PKG_NAME).clazz(ScrollView.class.getName());
 
     /**
      * {@link BySelector} for {@link RadioButton} with resource-id setup_device_owner on
