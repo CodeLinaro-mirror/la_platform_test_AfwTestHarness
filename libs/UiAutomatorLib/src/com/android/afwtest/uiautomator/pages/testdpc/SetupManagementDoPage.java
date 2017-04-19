@@ -17,7 +17,9 @@
 package com.android.afwtest.uiautomator.pages.testdpc;
 
 import static com.android.afwtest.uiautomator.Constants.TESTDPC_NEXT_BUTTON_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.TESTDPC_SCROLL_VIEW_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.TESTDPC_SETUP_DEVICE_OWNER_RADIO_BUTTON_SELECTOR;
+import static com.android.afwtest.uiautomator.Constants.TESTDPC_SETUP_MANAGEMENT_PAGE_TITLE_SELECTOR;
 
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
@@ -46,7 +48,7 @@ public final class SetupManagementDoPage extends UiPage {
      */
     @Override
     public BySelector uniqueElement() {
-        return TESTDPC_SETUP_DEVICE_OWNER_RADIO_BUTTON_SELECTOR;
+        return TESTDPC_SETUP_MANAGEMENT_PAGE_TITLE_SELECTOR;
     }
 
     /**
@@ -54,6 +56,9 @@ public final class SetupManagementDoPage extends UiPage {
      */
     @Override
     public void navigate() throws Exception {
+        WidgetUtils.scrollToItem(getUiDevice(),
+                TESTDPC_SCROLL_VIEW_SELECTOR,
+                TESTDPC_SETUP_DEVICE_OWNER_RADIO_BUTTON_SELECTOR);
         WidgetUtils.waitAndClick(getUiDevice(),
                 TESTDPC_SETUP_DEVICE_OWNER_RADIO_BUTTON_SELECTOR);
         WidgetUtils.waitAndClick(getUiDevice(), TESTDPC_NEXT_BUTTON_SELECTOR);
