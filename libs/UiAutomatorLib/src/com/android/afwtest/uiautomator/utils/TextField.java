@@ -16,7 +16,6 @@
 
 package com.android.afwtest.uiautomator.utils;
 
-import android.os.SystemClock;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
@@ -37,11 +36,6 @@ public final class TextField {
      * Default UI waiting time, in milliseconds.
      */
     private static final long DEFAULT_TIMEOUT_MS = TimeUnit.SECONDS.toMillis(5);
-
-    /**
-     * Keyboard pop up waiting time, in milliseconds.
-     */
-    private static final long KEYBOARD_START_TIME_MS = TimeUnit.SECONDS.toMillis(2);
 
     /**
      * Private constructor to prevent instantiation.
@@ -132,7 +126,9 @@ public final class TextField {
         // Clicking the text field will bring up the keyboard and change the view hierachy of
         // current screen; textField may become stale. Try to find it again before simulating
         // the keyboard events.
-        SystemClock.sleep(KEYBOARD_START_TIME_MS);
+        if (!WidgetUtils.waitForKeyboard(uiDevice, 3)) {
+            throw new RuntimeException("Could not find keyboard.");
+        }
         if (WidgetUtils.safeWait(uiDevice, textFieldSelector, DEFAULT_TIMEOUT_MS, 3) == null) {
             throw new RuntimeException(
                     "Failed to find text field: " + textFieldSelector.toString());

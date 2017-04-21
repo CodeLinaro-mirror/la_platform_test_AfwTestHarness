@@ -16,6 +16,7 @@
 
 package com.android.afwtest.uiautomator.utils;
 
+import android.os.SystemClock;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.Direction;
@@ -30,6 +31,7 @@ import android.util.Log;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -44,6 +46,21 @@ public class WidgetUtils {
      * Waiting time for each call to UiDevice.wait().
      */
     private static final long DEFAULT_UI_WAIT_TIME_MS = TimeUnit.SECONDS.toMillis(5);
+
+    /**
+     * Keyboard pop up waiting time, in milliseconds.
+     */
+    private static final long KEYBOARD_START_TIME_MS = TimeUnit.SECONDS.toMillis(2);
+
+    /**
+     * Shell command to execute in order to determine if keyboard is visible.
+     */
+    private static final String FIND_KEYBOARD_COMMAND = "dumpsys input_method";
+
+    /**
+     * String present in dumpsys command's output when keyboard is visible.
+     */
+    private static final String KEYBOARD_IS_SHOWN_STRING = "mInputShown=true";
 
     /**
      * Clicks on given {@link UiObject2} without throwing any exception.
@@ -413,5 +430,24 @@ public class WidgetUtils {
         }
 
         return null;
+    }
+
+    /**
+     * Waits until keyboard is visible.
+     *
+     * @param uiDevice current {@link UiDevice}.
+     * @param maxAttempts maximum attempts to find keyboard before reporting failure.
+     * @return {@code true} if keyboard was found and is visible, {@code false} otherwise.
+     * @throws IOException if could not run shell command to get dumpsys info.
+     */
+    public static boolean waitForKeyboard(UiDevice uiDevice, int maxAttempts) throws IOException {
+        while ((maxAttempts--) > 0) {
+            SystemClock.sleep(KEYBOARD_START_TIME_MS);
+            final String output = uiDevice.executeShellCommand(FIND_KEYBOARD_COMMAND);
+            if (output.contains(KEYBOARD_IS_SHOWN_STRING)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
