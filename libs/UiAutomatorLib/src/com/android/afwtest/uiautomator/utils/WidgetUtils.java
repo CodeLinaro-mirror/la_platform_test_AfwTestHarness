@@ -654,23 +654,4 @@ public class WidgetUtils {
 
         return result;
     }
-
-    /**
-     * Waits until keyboard is visible.
-     *
-     * @param uiDevice current {@link UiDevice}.
-     * @param maxAttempts maximum attempts to find keyboard before reporting failure.
-     * @return {@code true} if keyboard was found and is visible, {@code false} otherwise.
-     * @throws IOException if could not run shell command to get dumpsys info.
-     */
-    public static boolean waitForKeyboard(UiDevice uiDevice, int maxAttempts) throws IOException {
-        while ((maxAttempts--) > 0) {
-            SystemClock.sleep(KEYBOARD_START_TIME_MS);
-            final String output = uiDevice.executeShellCommand(FIND_KEYBOARD_COMMAND);
-            if (output.contains(KEYBOARD_IS_SHOWN_STRING)) {
-                return true;
-            }
-        }
-        return false;
-    }
 }
