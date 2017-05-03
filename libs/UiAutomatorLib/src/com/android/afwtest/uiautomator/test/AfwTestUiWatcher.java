@@ -114,6 +114,12 @@ public final class AfwTestUiWatcher implements UiWatcher {
             Arrays.asList(MANAGED_PROVISIONING_PKG_NAME,
                     "Setup Wizard");
 
+
+    /**
+     * Whether it is allowed to use {@link #ACCEPT_WORDS} to skip pages.
+     */
+    private static boolean sAllowPageSkipping = true;
+
     /**
      * List of packages whose crash should be ignored.
      */
@@ -158,14 +164,30 @@ public final class AfwTestUiWatcher implements UiWatcher {
     }
 
     /**
+     * Allows skipping pages using {@link #ACCEPT_WORDS}.
+     */
+    public static void allowPageSkipping() {
+        sAllowPageSkipping = true;
+    }
+
+    /**
+     * Disallows skipping pages using {@link #ACCEPT_WORDS}.
+     */
+    public static void disallowPageSkipping() {
+        sAllowPageSkipping = false;
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
     public boolean checkForCondition() {
 
-        // The order of the conditions matters.
         try {
-            return clearAppStoppedDialog() || checkAcceptButtons();
+            // Use temp variables to avoid short-circuit boolean evaluation.
+            boolean isAppsStopped = clearAppStoppedDialog();
+            boolean isPagesSkipped = (sAllowPageSkipping && checkAcceptButtons());
+            return isAppsStopped || isPagesSkipped;
         } catch (Exception e) {
             // Don't throw exception as it will crashes the test runner
             Log.e(TAG, UI_WATCHER_NAME, e);
