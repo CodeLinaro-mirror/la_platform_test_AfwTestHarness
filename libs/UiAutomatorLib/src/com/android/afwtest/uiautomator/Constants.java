@@ -106,8 +106,8 @@ public final class Constants {
                     + ":id/(auth_setup_wizard_navbar_next"
                     + "|suw_navbar_next"
                     + "|google_services_next_button_item"
-                    + "|auth_device_management_download_next_button)";
-
+                    + "|auth_device_management_download_next_button"
+                    + "|next_button)";
     /**
      * {@link BySelector} for {@link Button} in GMS core with description "ACCEPT".
      */
