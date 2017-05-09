@@ -52,7 +52,7 @@ public final class Constants {
      * GMSCore package name regular expression string.
      */
     public static final String GMS_PKG_NAME_REGEX =
-            "com.google.android.gms(|.policy_auth|.setup)";
+            "com.google.android.gms(|.policy_auth|.setup|.policy_sidecar_o)";
 
     /**
      * Managed provisioning package name.
