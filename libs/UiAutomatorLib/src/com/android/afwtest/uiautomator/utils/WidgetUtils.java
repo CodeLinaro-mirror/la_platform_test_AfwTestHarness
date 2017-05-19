@@ -457,7 +457,12 @@ public class WidgetUtils {
      * @param marginPct gesture margin as target's dimension percentage.
      */
     private static void setGestureMargins(UiObject2 target, float marginPct) {
-        final Rect bounds = callWithRetry(target::getVisibleBounds, DEFAULT_UI_ATTEMPTS_COUNT);
+        final Rect bounds = callWithRetry(new Supplier<Rect>() {
+            @Override
+            public Rect get() {
+                return target.getVisibleBounds();
+            }
+        }, DEFAULT_UI_ATTEMPTS_COUNT);
         final int horizontalMargin = (int)(bounds.width() * marginPct);
         final int verticalMargin = (int)(bounds.height() * marginPct);
         target.setGestureMargins(horizontalMargin,
@@ -562,6 +567,43 @@ public class WidgetUtils {
         }
 
         return result;
+    }
+
+    /**
+     * Presses back until element specified by either {@code targetSelector}
+     * or {@code limiterSelector} is found. If element specified by {@code targetSelector} is found,
+     * it is returned. {@code null} is returned otherwise.
+     *
+     * @param uiDevice current {@link UiDevice}.
+     * @param targetSelector {@link BySelector} of element to found.
+     * @param limiterSelector {@link BySelector} of boundary element to represent failed search.
+     * @param maxAttempts Max number of attempts
+     * @return element specified by {@code targetSelector} if found, {@code null} otherwise.
+     */
+    public static UiObject2 safeGoBackUntilFound(UiDevice uiDevice, BySelector targetSelector,
+            BySelector limiterSelector, int maxAttempts) {
+        UiObject2 foundObject = null;
+        while (maxAttempts-- > 0
+                && (foundObject = WidgetUtils.safeWait(uiDevice, targetSelector)) == null
+                && WidgetUtils.safeWait(uiDevice, limiterSelector) == null) {
+            uiDevice.pressBack();
+        }
+        return foundObject;
+    }
+
+    /**
+     * Presses back until element specified by either {@code targetSelector}
+     * or {@code limiterSelector} is found. If element specified by {@code targetSelector} is found,
+     * it is returned. {@code null} is returned otherwise.
+     *
+     * @param uiDevice current {@link UiDevice}.
+     * @param targetSelector {@link BySelector} of element to found.
+     * @param limiterSelector {@link BySelector} of boundary element to represent failed search.
+     * @return element specified by {@code targetSelector} if found, {@code null} otherwise.
+     */
+    public static UiObject2 safeGoBackUntilFound(UiDevice uiDevice, BySelector targetSelector,
+            BySelector limiterSelector) {
+        return safeGoBackUntilFound(uiDevice, targetSelector, limiterSelector, 10);
     }
 
     /**
