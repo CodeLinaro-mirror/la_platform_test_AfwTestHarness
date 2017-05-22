@@ -22,12 +22,12 @@ import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_AD
 import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION;
 import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM;
 import static android.app.admin.DevicePolicyManager.EXTRA_PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED;
-import static com.android.afwtest.common.Preconditions.checkNotEmpty;
 
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.os.PersistableBundle;
+import android.text.TextUtils;
 
 import com.android.afwtest.common.test.TestConfig;
 import java.io.IOException;
@@ -50,18 +50,31 @@ public final class QRCodeSimulator {
         // Fire an intent to start qrcode provisioning
         Intent provisioningIntent =
                 new Intent(ACTION_PROVISION_MANAGED_DEVICE_FROM_TRUSTED_SOURCE);
+
+        String deviceAdminPkgName = testConfig.getDeviceAdminPkgName();
+        String deviceAdminReceiver = testConfig.getDeviceAdminReceiver();
+        String deviceAdminPkgLocation = testConfig.getDeviceAdminPkgLocation();
+        String deviceAdminPkgSignatureHash = testConfig.getDeviceAdminPkgSignatureHash();
+        PersistableBundle adminExtras = testConfig.getAdminExtrasBundle();
+
+        if (!TextUtils.isEmpty(deviceAdminPkgName) && !TextUtils.isEmpty(deviceAdminReceiver)) {
+            provisioningIntent
+                    .putExtra(EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME,
+                            new ComponentName(deviceAdminPkgName, deviceAdminReceiver));
+        }
+        if (!TextUtils.isEmpty(deviceAdminPkgLocation)) {
+            provisioningIntent
+                    .putExtra(EXTRA_PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION,
+                    deviceAdminPkgLocation);
+        }
+        if (!TextUtils.isEmpty(deviceAdminPkgSignatureHash)) {
+            provisioningIntent
+                    .putExtra(EXTRA_PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM,
+                            deviceAdminPkgSignatureHash);
+        }
         provisioningIntent
-                .putExtra(EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME,
-                        new ComponentName(checkNotEmpty(testConfig.getDeviceAdminPkgName()),
-                                checkNotEmpty(testConfig.getDeviceAdminReceiver())))
-                .putExtra(EXTRA_PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION,
-                        checkNotEmpty(testConfig.getDeviceAdminPkgLocation()))
-                .putExtra(EXTRA_PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM,
-                        checkNotEmpty(testConfig.getDeviceAdminPkgSignatureHash()))
                 .putExtra(EXTRA_PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED,
                         testConfig.getLeaveAllSystemAppsEnabled());
-
-        PersistableBundle adminExtras = testConfig.getAdminExtrasBundle();
         if (adminExtras != null) {
             provisioningIntent.putExtra(EXTRA_PROVISIONING_ADMIN_EXTRAS_BUNDLE, adminExtras);
         }
