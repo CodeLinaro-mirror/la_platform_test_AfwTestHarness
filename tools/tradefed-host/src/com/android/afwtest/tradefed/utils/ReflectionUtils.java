@@ -42,6 +42,7 @@ public final class ReflectionUtils {
      * @throws IllegalArgumentException if class specified by name is not assignable to the class
      *     specified by class instance.
      */
+    @SuppressWarnings("unchecked")
     public static <T> T getInstanceOf(String className, Class<T> clazz, Object... args)
             throws ClassNotFoundException, NoSuchMethodException, IllegalAccessException,
                     InstantiationException, InvocationTargetException {

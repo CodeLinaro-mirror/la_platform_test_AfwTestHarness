@@ -19,6 +19,7 @@ package com.android.afwtest.tradefed.targetprep.metrics;
 import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.BuildFingerprint;
 import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.DeviceInfo;
 import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.InvocationMetrics;
+import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.InvocationMetrics.InvocationMetric;
 
 import com.android.afwtest.tradefed.utils.ReflectionUtils;
 import com.android.compatibility.common.tradefed.build.CompatibilityBuildHelper;
@@ -38,6 +39,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.function.Consumer;
@@ -57,7 +59,7 @@ public class AfwTestMetricsCollectorTargetPreparer implements ITargetCleaner {
 
     // Common list of collected metrics.
     @GuardedBy("mMetricsLock")
-    private final List<InvocationMetrics.InvocationMetric> mMetrics = new ArrayList<>();
+    private final List<InvocationMetric> mMetrics = new ArrayList<>();
 
     // Lock to synchronize access to common list of collected metrics
     // from multiple metrics collectors.
@@ -116,7 +118,7 @@ public class AfwTestMetricsCollectorTargetPreparer implements ITargetCleaner {
      *
      * @param metric metric to add to the list of collected metrics.
      */
-    private void addMetricToList(InvocationMetrics.InvocationMetric metric) {
+    private void addMetricToList(InvocationMetric metric) {
         mMetricsLock.writeLock().lock();
         mMetrics.add(metric);
         mMetricsLock.writeLock().unlock();
@@ -167,12 +169,17 @@ public class AfwTestMetricsCollectorTargetPreparer implements ITargetCleaner {
         FileOutputStream os = null;
         try {
             InvocationMetrics metrics = new InvocationMetrics();
+            metrics.id = UUID.randomUUID().toString();
             metrics.timestampMillis = System.currentTimeMillis();
             metrics.deviceInfo = getDeviceInfo(device, buildInfo);
 
             mMetricsLock.readLock().lock();
-            metrics.metrics = mMetrics.toArray(InvocationMetrics.InvocationMetric.emptyArray());
+            metrics.metrics = mMetrics.toArray(InvocationMetric.emptyArray());
             mMetricsLock.readLock().unlock();
+
+            if (metrics.metrics.length == 0) {
+                return;
+            }
 
             File logsDir = buildHelper.getLogsDir();
             // createTempFile generates unique file name.

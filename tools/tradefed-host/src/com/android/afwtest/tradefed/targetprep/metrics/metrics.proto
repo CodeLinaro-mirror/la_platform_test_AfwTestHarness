@@ -58,20 +58,43 @@ message InvocationMetrics {
   enum MetricType {
     UNKNOWN = 1;
     TOTAL_PROVISIONING_TIME_MS = 2;
+    TOTAL_PSS_BY_USER = 3;
+    PSS_BY_PROCESS = 4;
+  }
+
+  // Value of metric.
+  message MetricValue {
+    oneof value {
+      uint64 uint_value = 1;
+      sint64 sint_value = 2;
+      string string_value = 3;
+    }
+  }
+
+  // Wrapper object to bypass limitation of not being able to have map inside
+  // oneof.
+  message MetricValueMap {
+    map<string, MetricValue> values = 1;
   }
 
   // Message describing a single metric collected during an invocation.
   message InvocationMetric {
     required MetricType metric_type = 1;
-    required string metric_value = 2;
+    oneof metric_value {
+      MetricValue scalar_value = 2;
+      MetricValueMap map_value = 3;
+    }
   }
 
+  // Unique ID.
+  required string id = 1;
+
   // Timestamp of the invocation in milliseconds.
-  required int64 timestamp_millis = 1;
+  required int64 timestamp_millis = 2;
 
   // Information about the device on which invocation happened.
-  required DeviceInfo device_info = 2;
+  required DeviceInfo device_info = 3;
 
   // Collection of metrics.
-  repeated InvocationMetric metrics = 3;
+  repeated InvocationMetric metrics = 4;
 }

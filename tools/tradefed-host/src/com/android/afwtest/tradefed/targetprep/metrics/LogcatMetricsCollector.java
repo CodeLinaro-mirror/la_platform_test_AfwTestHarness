@@ -17,6 +17,8 @@
 package com.android.afwtest.tradefed.targetprep.metrics;
 
 import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.InvocationMetrics;
+import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.InvocationMetrics.InvocationMetric;
+import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.InvocationMetrics.MetricValue;
 import static com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
 import com.android.afwtest.tradefed.utils.StreamDiscarder;
@@ -61,7 +63,7 @@ public class LogcatMetricsCollector implements MetricsCollector {
     public void init(
             ITestDevice iTestDevice,
             IBuildInfo iBuildInfo,
-            Consumer<InvocationMetrics.InvocationMetric> metricsConsumer)
+            Consumer<InvocationMetric> metricsConsumer)
             throws MetricsCollectorException {
 
         try {
@@ -72,10 +74,13 @@ public class LogcatMetricsCollector implements MetricsCollector {
                                     mLogcatProcess.getInputStream(),
                                     (eventId, value) -> {
                                         if (mEventsToCollect.containsKey(eventId)) {
-                                            final InvocationMetrics.InvocationMetric metric =
-                                                    new InvocationMetrics.InvocationMetric();
+                                            final InvocationMetric metric = new InvocationMetric();
+                                            final MetricValue metricValue = new MetricValue();
+
+                                            metricValue.setStringValue(value);
+
                                             metric.metricType = mEventsToCollect.get(eventId);
-                                            metric.metricValue = value;
+                                            metric.setScalarValue(metricValue);
                                             metricsConsumer.accept(metric);
                                         }
                                     }));

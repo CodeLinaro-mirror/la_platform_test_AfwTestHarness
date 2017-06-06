@@ -16,7 +16,7 @@
 
 package com.android.afwtest.tradefed.targetprep.metrics;
 
-import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.InvocationMetrics;
+import static com.android.afwtest.tradefed.targetprep.metrics.nano.Metrics.InvocationMetrics.InvocationMetric;
 
 import com.android.tradefed.build.IBuildInfo;
 import com.android.tradefed.device.ITestDevice;
@@ -37,7 +37,7 @@ public interface MetricsCollector {
     void init(
             ITestDevice iTestDevice,
             IBuildInfo iBuildInfo,
-            Consumer<InvocationMetrics.InvocationMetric> metricsConsumer)
+            Consumer<InvocationMetric> metricsConsumer)
             throws MetricsCollectorException;
 
     /** Cleans up metrics collector. */
