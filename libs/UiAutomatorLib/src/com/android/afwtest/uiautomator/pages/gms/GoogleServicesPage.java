@@ -19,12 +19,14 @@ package com.android.afwtest.uiautomator.pages.gms;
 import static com.android.afwtest.uiautomator.Constants.GMS_BTN_WITH_TEXT_OK;
 import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_RES_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME_REGEX;
+import static java.util.regex.Pattern.CASE_INSENSITIVE;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
 import android.support.test.uiautomator.UiDevice;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.pages.UiPage;
+import com.android.afwtest.uiautomator.test.AfwTestUiWatcher;
 import com.android.afwtest.uiautomator.utils.Device;
 import com.android.afwtest.uiautomator.utils.WidgetUtils;
 import java.util.concurrent.TimeUnit;
@@ -36,15 +38,14 @@ import java.util.regex.Pattern;
 public final class GoogleServicesPage extends UiPage {
 
     /**
-     * Default UI waiting time, in milliseconds.
-     */
-    private static final long DEFAULT_TIMEOUT_MS = TimeUnit.SECONDS.toMillis(20);
-
-    /**
      * {@link BySelector} unique to this page.
      */
     private static final BySelector GOOGLE_SERVICES_PAGE_SELECTOR =
             By.pkg(Pattern.compile(GMS_PKG_NAME_REGEX)).text("Google services");
+
+    private static final BySelector GMS_BTN_WITH_TEXT_AGREE =
+        By.pkg(Pattern.compile(GMS_PKG_NAME_REGEX))
+            .text(Pattern.compile("agree", CASE_INSENSITIVE));
 
     /**
      * Constructor.
@@ -87,22 +88,22 @@ public final class GoogleServicesPage extends UiPage {
      */
     @Override
     public void navigate() throws Exception {
+        // Otherwise "Agree" will be clicked automatically.
+        AfwTestUiWatcher.disallowPageSkipping();
 
-        // Scroll up so that the Next button appears.
+        // Scroll up until "more" button becomes "agree".
         for (int i = 0; i < 5; ++i) {
             Device.swipeUp(getUiDevice());
-            if (WidgetUtils.safeWait(getUiDevice(),
-                    GMS_NEXT_BUTTON_RES_SELECTOR, TimeUnit.SECONDS.toMillis(3)) != null
-                    || WidgetUtils.safeWait(getUiDevice(),
-                    GMS_BTN_WITH_TEXT_OK, TimeUnit.SECONDS.toMillis(3)) != null) {
+            if (WidgetUtils.safeWait(getUiDevice(), GMS_BTN_WITH_TEXT_AGREE,
+                    TimeUnit.SECONDS.toMillis(3)) != null) {
                 break;
             }
         }
 
-        if (!WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_NEXT_BUTTON_RES_SELECTOR)
-                && !WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_BTN_WITH_TEXT_OK)) {
-            throw new Exception("Failed to click Next button");
+        if (!WidgetUtils.safeWaitAndClick(getUiDevice(), GMS_BTN_WITH_TEXT_AGREE)) {
+            throw new Exception("Failed to click Agree button");
         }
 
+        AfwTestUiWatcher.allowPageSkipping();
     }
 }
