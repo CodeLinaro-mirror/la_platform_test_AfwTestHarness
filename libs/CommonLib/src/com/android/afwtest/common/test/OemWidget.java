@@ -22,6 +22,7 @@ import static com.android.afwtest.common.Constants.KEY_OEM_WIDGET_CLASS;
 import static com.android.afwtest.common.Constants.KEY_OEM_WIDGET_DESCRIPTION;
 import static com.android.afwtest.common.Constants.KEY_OEM_WIDGET_PACKAGE;
 import static com.android.afwtest.common.Constants.KEY_OEM_WIDGET_RESOURCE_ID;
+import static com.android.afwtest.common.Constants.KEY_OEM_WIDGET_SCROLL_DIRECTION;
 import static com.android.afwtest.common.Constants.KEY_OEM_WIDGET_TEXT;
 
 import android.util.Log;
@@ -58,6 +59,10 @@ public final class OemWidget {
     // {@link com.android.afwtest.common.Constants#ACTION_SCROLL}.
     private final String mAction;
 
+    // If {@link #mAction} equals {@link com.android.afwtest.common.Constants#ACTION_SCROLL}
+    // this field specifies direction of scrolling.
+    private final String mScrollDirection;
+
     /**
      * Constructs a {@link OemWidget} from configuration file.
      *
@@ -78,6 +83,8 @@ public final class OemWidget {
         mPackage = testConfig.getProperty(widgetId + "." + KEY_OEM_WIDGET_PACKAGE, "");
         mClass = testConfig.getProperty(widgetId + "." + KEY_OEM_WIDGET_CLASS, "");
         mAction = testConfig.getProperty(widgetId + "." + KEY_OEM_WIDGET_ACTION, ACTION_CLICK);
+        mScrollDirection =
+                testConfig.getProperty(widgetId + "." + KEY_OEM_WIDGET_SCROLL_DIRECTION, "UP");
 
         // At least one property is specified.
         Preconditions.checkNotEmpty(mText + mDescription + mResourceId + mPackage + mClass);
@@ -149,12 +156,22 @@ public final class OemWidget {
     }
 
     /**
+     * Gets scrolling direction of this widget.
+     *
+     * @return scrolling direction of this widget.
+     */
+    public String getScrollDirection() {
+        return mScrollDirection;
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
     public String toString() {
         return String.format(
-                "OemWidget[Id=%s,text=[%s],desc=[%s],res=[%s],pkg=[%s],class=[%s],action=[%s]]",
-                mId, mText, mDescription, mResourceId, mPackage, mClass, mAction);
+                "OemWidget[Id=%s,text=[%s],desc=[%s],res=[%s],pkg=[%s],class=[%s],action=[%s],"
+                        + "scroll_direction=[%s]]",
+                mId, mText, mDescription, mResourceId, mPackage, mClass, mAction, mScrollDirection);
     }
 }

@@ -20,7 +20,6 @@ import static org.junit.Assert.assertTrue;
 
 import android.support.test.runner.AndroidJUnit4;
 
-import com.android.afwtest.common.AccountManagerUtils;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.provisioning.AutomationDriver;
 import com.android.afwtest.uiautomator.test.AbstractTestCase;
@@ -55,8 +54,6 @@ public class SuwPoProvisioningTest extends AbstractTestCase {
 
     @Test
     public void testPoProvisioning() throws Exception {
-
-        AccountManagerUtils.startAddGoogleAccountActivity(getContext(), true);
 
         AutomationDriver runner = new AutomationDriver(getUiDevice());
         assertTrue("SuW PO provisioning didn't finish",

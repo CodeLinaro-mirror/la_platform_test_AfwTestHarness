@@ -135,6 +135,12 @@ public final class Constants {
     public static final String KEY_OEM_WIDGET_ACTION = "action";
 
     /**
+     * Property key for the scrolling direction of an OEM widget. It can be any of {@code UP},
+     * {@code DOWN}, {@code LEFT} or {@code RIGHT}.
+     */
+    public static final String KEY_OEM_WIDGET_SCROLL_DIRECTION = "scroll_direction";
+
+    /**
      * Property key for the app crash dialog auto close strategy: whether to auto close
      * all non-fatal crashes.
      */

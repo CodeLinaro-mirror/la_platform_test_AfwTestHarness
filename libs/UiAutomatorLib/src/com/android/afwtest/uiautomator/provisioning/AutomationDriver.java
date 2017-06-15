@@ -18,6 +18,7 @@ package com.android.afwtest.uiautomator.provisioning;
 
 import static com.android.afwtest.uiautomator.Constants.MANAGED_PROVISIONING_PKG_NAME;
 import static com.android.afwtest.uiautomator.Constants.TESTDPC_PKG_NAME;
+import static com.android.afwtest.uiautomator.pages.gms.AddAccountPage.GMS_ADD_OR_VERIFY_ACCOUNT_PAGE_SELECTOR;
 
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.UiDevice;
@@ -250,6 +251,7 @@ public class AutomationDriver {
      */
     private List<UiPage> getSuwPoProvisioningPages(TestConfig testConfig) {
         List<UiPage> pages = new LinkedList<>();
+        pages.add(getToAddAccountSkipper(testConfig));
         pages.add(new AddAccountPage(mUiDevice, testConfig));
         pages.add(new EnterPasswordPage(mUiDevice, testConfig));
         pages.add(new GoogleServicesPage(mUiDevice, testConfig));
@@ -271,6 +273,16 @@ public class AutomationDriver {
         pageSkipper.setPackageNameBlacklist(packageNameBlacklist);
 
         return pages;
+    }
+
+    /**
+     * Gets {@link PageSkipper} to go through Setup Wizard to reach {@link AddAccountPage}.
+     *
+     * @param testConfig test configurations required for provisioning automation.
+     * @return {@link PageSkipper} to go through Setup Wizard to reach {@link AddAccountPage}.
+     */
+    private UiPage getToAddAccountSkipper(TestConfig testConfig) {
+        return new PageSkipper(mUiDevice, GMS_ADD_OR_VERIFY_ACCOUNT_PAGE_SELECTOR, testConfig);
     }
 
     /**

@@ -16,7 +16,6 @@
 
 package com.android.afwtest.uiautomator.pages;
 
-import static android.support.test.uiautomator.Direction.UP;
 import static com.android.afwtest.common.Constants.ACTION_CHECK;
 import static com.android.afwtest.common.Constants.ACTION_CLICK;
 import static com.android.afwtest.common.Constants.ACTION_SCROLL;
@@ -26,6 +25,7 @@ import static com.android.afwtest.uiautomator.utils.WidgetUtils.safeFling;
 import android.os.SystemClock;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.BySelector;
+import android.support.test.uiautomator.Direction;
 import android.support.test.uiautomator.UiDevice;
 import android.support.test.uiautomator.UiObject2;
 import android.text.TextUtils;
@@ -212,7 +212,9 @@ public final class PageSkipper extends UiPage {
                 if (widget.getAction().equals(ACTION_CHECK)) {
                     safeClick(getUiDevice().findObject(selector));
                 } else if (widget.getAction().equals(ACTION_SCROLL)){
-                    safeFling(getUiDevice().findObject(selector), UP);
+                    safeFling(
+                            getUiDevice().findObject(selector),
+                            Direction.valueOf(widget.getScrollDirection()));
                 } else if (widget.getAction().equals(ACTION_CLICK)) {
                     safeClick(getUiDevice().findObject(selector));
                 }
