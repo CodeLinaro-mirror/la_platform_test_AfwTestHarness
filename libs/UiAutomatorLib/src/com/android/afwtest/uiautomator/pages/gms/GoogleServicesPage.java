@@ -16,8 +16,6 @@
 
 package com.android.afwtest.uiautomator.pages.gms;
 
-import static com.android.afwtest.uiautomator.Constants.GMS_BTN_WITH_TEXT_OK;
-import static com.android.afwtest.uiautomator.Constants.GMS_NEXT_BUTTON_RES_SELECTOR;
 import static com.android.afwtest.uiautomator.Constants.GMS_PKG_NAME_REGEX;
 import static java.util.regex.Pattern.CASE_INSENSITIVE;
 
@@ -105,5 +103,16 @@ public final class GoogleServicesPage extends UiPage {
         }
 
         AfwTestUiWatcher.allowPageSkipping();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean waitForLoading() throws Exception {
+        AfwTestUiWatcher.disallowPageSkipping();
+        boolean result = super.waitForLoading();
+        AfwTestUiWatcher.allowPageSkipping();
+        return result;
     }
 }
