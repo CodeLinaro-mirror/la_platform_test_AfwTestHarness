@@ -36,7 +36,7 @@ import java.util.Properties;
  * A {@link ITargetPreparer} that connects to wifi network with configurations read from file.
  */
 @OptionClass(alias = "afw-test-wifi")
-public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements ITargetCleaner {
+public class AfwTestWifiPreparer extends AfwTestTargetPreparer implements ITargetCleaner {
 
     /**
      * Package name of the system util app.
@@ -81,6 +81,45 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
     public void setUp(ITestDevice device, IBuildInfo buildInfo) throws TargetSetupError,
             DeviceNotAvailableException {
 
+        WifiConfig wifiConfig = getWifiConfig(buildInfo);
+
+        // tradefed doesn't support WEP wifi; connect to it by AfwThUtil
+        if ("WEP".equals(wifiConfig.getSecurityType())) {
+            mWifiConnectedWithUtilApp = true;
+            connectWifiWithUtilApp(device,
+                    wifiConfig.getSSID(),
+                    wifiConfig.getSecurityType(),
+                    wifiConfig.getSecurityKey());
+            return;
+        }
+
+        // Implement retry.
+        for (int i = 0; i < mWifiAttempts; ++i) {
+            try {
+                if (device.connectToWifiNetworkIfNeeded(
+                        wifiConfig.getSSID(), wifiConfig.getSecurityKey())) {
+                    return;
+                }
+            } catch (Exception e) {
+                CLog.e(e);
+            }
+            boolean lastAttempt = (i + 1) == mWifiAttempts;
+            if (!lastAttempt) {
+                RunUtil.getDefault().sleep(device.getOptions().getWifiRetryWaitTime());
+            }
+        }
+
+        throw new TargetSetupError(String.format("Failed to connect to wifi network %s on %s",
+                wifiConfig.getSSID(), device.getSerialNumber()));
+    }
+
+    /**
+     * Loads configuration of Wi-Fi to be used.
+     *
+     * @param buildInfo data about the build under test.
+     * @return loaded Wi-Fi configuration.
+     */
+    protected WifiConfig getWifiConfig(IBuildInfo buildInfo) throws TargetSetupError {
         if (mConfigFileName == null) {
             throw new TargetSetupError("wifi-config-file not specified");
         }
@@ -107,30 +146,7 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
                     "%s not specified in file %s", mWifiSsidKey, configFile.getAbsolutePath()));
         }
 
-        // tradefed doesn't support WEP wifi; connect to it by AfwThUtil
-        if ("WEP".equals(wifiSecurityType)) {
-            mWifiConnectedWithUtilApp = true;
-            connectWifiWithUtilApp(device, wifiSsid, wifiSecurityType, wifiPassword);
-            return;
-        }
-
-        // Implement retry.
-        for (int i = 0; i < mWifiAttempts; ++i) {
-            try {
-                if (device.connectToWifiNetworkIfNeeded(wifiSsid, wifiPassword)) {
-                    return;
-                }
-            } catch (Exception e) {
-                CLog.e(e);
-            }
-            boolean lastAttempt = (i + 1) == mWifiAttempts;
-            if (!lastAttempt) {
-                RunUtil.getDefault().sleep(device.getOptions().getWifiRetryWaitTime());
-            }
-        }
-
-        throw new TargetSetupError(String.format("Failed to connect to wifi network %s on %s",
-                wifiSsid, device.getSerialNumber()));
+        return new WifiConfig(wifiSsid, wifiSecurityType, wifiPassword);
     }
 
     /**
@@ -234,6 +250,49 @@ public final class AfwTestWifiPreparer extends AfwTestTargetPreparer implements 
             if (input != null) {
                 input.close();
             }
+        }
+    }
+
+    /**
+     * Helper class to hold Wi-Fi configuration.
+     */
+    protected final static class WifiConfig {
+        private final String mSSID;
+        private final String mSecurityType;
+        private final String mSecurityKey;
+
+        /**
+         * Constructs new instance of Wi-Fi configuration holder.
+         *
+         * @param ssid SSID of Wi-Fi access point.
+         * @param securityType security type used by Wi-Fi access point.
+         * @param securityKey security key used by Wi-Fi access point.
+         */
+        protected WifiConfig(String ssid, String securityType, String securityKey) {
+            this.mSSID = ssid;
+            this.mSecurityType = securityType;
+            this.mSecurityKey = securityKey;
+        }
+
+        /**
+         * Returns SSID of Wi-Fi access point.
+         */
+        protected String getSSID() {
+            return mSSID;
+        }
+
+        /**
+         * Returns security type used by Wi-Fi access point.
+         */
+        protected String getSecurityType() {
+            return mSecurityType;
+        }
+
+        /**
+         * Returns security key used by Wi-Fi access point.
+         */
+        protected String getSecurityKey() {
+            return mSecurityKey;
         }
     }
 }
