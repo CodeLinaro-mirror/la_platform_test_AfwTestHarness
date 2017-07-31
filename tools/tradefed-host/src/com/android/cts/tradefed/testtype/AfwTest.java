@@ -54,7 +54,18 @@ public class AfwTest extends CtsTest {
      * A {@link CtsBuildHelper} instance to access afw-test build info, such as the
      * absolute paths of the test plan file and test case apks.
      */
-    private CtsBuildHelper mAfwTestBuild = null;
+    protected CtsBuildHelper mAfwTestBuild = null;
+
+    /**
+     * Internal {@link ITestInvocationListener} wrapping one provided by framework with additional
+     * listeners specific for {@link AfwTest}.
+     */
+    protected ITestInvocationListener mInternalListener = null;
+
+    /**
+     * A {@link ITestDevice} instance representing a device under test.
+     */
+    protected ITestDevice mDevice = null;
 
     /**
      * {@inheritDoc}
@@ -85,10 +96,24 @@ public class AfwTest extends CtsTest {
      */
     @Override
     public void run(ITestInvocationListener listener) throws DeviceNotAvailableException {
+        mInternalListener = listener;
+
+        beforeTest();
+        super.run(mInternalListener);
+        afterTest();
+    }
+
+
+    /**
+     * Executes general preparation steps before running the test.
+     *
+     * @throws DeviceNotAvailableException if connection to the device is lost.
+     */
+    protected void beforeTest() throws DeviceNotAvailableException {
         CLog.i("Running afw-test");
 
-        ITestDevice device = getDevice();
-        if (device == null) {
+        mDevice = getDevice();
+        if (mDevice == null) {
             throw new IllegalArgumentException("Device not found");
         }
 
@@ -107,12 +132,17 @@ public class AfwTest extends CtsTest {
         // Disable package verification.
         // This is necessary because CtsTest.run() will push TestDeviceSetup.apk
         // to the testing device which will trigger package verification dialog.
-        device.executeShellCommand(CMD_DISABLE_PKG_VERIFICATION);
+        mDevice.executeShellCommand(CMD_DISABLE_PKG_VERIFICATION);
+    }
 
-        super.run(listener);
-
+    /**
+     * Executes general tear down steps after running the test.
+     *
+     * @throws DeviceNotAvailableException if connection to the device is lost.
+     */
+    protected void afterTest() throws DeviceNotAvailableException {
         // Disable package verification again; it might be enabled by some tests.
-        device.executeShellCommand(CMD_DISABLE_PKG_VERIFICATION);
+        mDevice.executeShellCommand(CMD_DISABLE_PKG_VERIFICATION);
     }
 
     /**
