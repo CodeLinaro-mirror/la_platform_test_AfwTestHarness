@@ -22,13 +22,21 @@ import static org.junit.Assert.assertTrue;
 
 import android.app.admin.DevicePolicyManager;
 import android.content.Context;
+import android.os.SystemClock;
 import android.support.test.runner.AndroidJUnit4;
+import android.support.test.uiautomator.By;
+import android.support.test.uiautomator.BySelector;
+import android.support.test.uiautomator.UiObject2;
+import android.support.test.uiautomator.UiObjectNotFoundException;
 
 import com.android.afwtest.common.qrcodeprovisioning.Utils;
 import com.android.afwtest.common.test.TestConfig;
 import com.android.afwtest.uiautomator.provisioning.AutomationDriver;
 import com.android.afwtest.uiautomator.test.AbstractTestCase;
 import com.android.afwtest.uiautomator.test.AfwTestUiWatcher;
+import com.android.afwtest.uiautomator.utils.WidgetUtils;
+
+import java.util.regex.Pattern;
 
 import org.junit.After;
 import org.junit.Before;
@@ -40,6 +48,17 @@ import org.junit.runner.RunWith;
  */
 @RunWith(AndroidJUnit4.class)
 public class QRCodeProvisioningTest extends AbstractTestCase {
+
+    private static final String SUW_PACKAGE_NAME = "com.google.android.setupwizard";
+    private static final int TAP_COUNT = 6;
+    private static final int TAP_INTERVAL = 300;
+
+    private static final BySelector NEXT_BUTTON_SELECTOR =
+        By.text(Pattern.compile("next", Pattern.CASE_INSENSITIVE)).clickable(true);
+    private static final BySelector SWITCH_CAMERA_BUTTON_SELECTOR =
+        By.res(SUW_PACKAGE_NAME, "switch_camera_button");
+    private static final BySelector WELCOME_TITLE_SELECTOR =
+        By.text(Pattern.compile("welcome", Pattern.CASE_INSENSITIVE));
 
     /**
      * {@inheritDoc}
@@ -62,6 +81,18 @@ public class QRCodeProvisioningTest extends AbstractTestCase {
      */
     @Test
     public void testQRCodeProvisioning() throws Exception {
+        UiObject2 welcomeTitle = WidgetUtils.safeWait(getUiDevice(), WELCOME_TITLE_SELECTOR);
+        for (int i = 0; i < TAP_COUNT; i++) {
+            welcomeTitle.click();
+            SystemClock.sleep(TAP_INTERVAL);
+        }
+        WidgetUtils.waitAndClick(getUiDevice(), NEXT_BUTTON_SELECTOR);
+        UiObject2 frontCameraButton =
+            WidgetUtils.safeWait(getUiDevice(), SWITCH_CAMERA_BUTTON_SELECTOR);
+        if (frontCameraButton == null) {
+            throw new UiObjectNotFoundException("Cannot identify QR reader");
+        }
+
         // Start provisioning
         String deviceAdminPkgName = Utils.startProvisioning(getContext(), DEFAULT_TEST_CONFIG_FILE);
         assertNotNull(deviceAdminPkgName);
