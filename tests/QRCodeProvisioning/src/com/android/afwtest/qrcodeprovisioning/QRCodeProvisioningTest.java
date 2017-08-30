@@ -53,12 +53,15 @@ public class QRCodeProvisioningTest extends AbstractTestCase {
     private static final int TAP_COUNT = 6;
     private static final int TAP_INTERVAL = 300;
 
+    private static final int QR_READER_INSTALL_TIMEOUT = 30000;
+    private static final int QR_READER_INSTALL_ATTEMPTS = 6;
+
     private static final BySelector NEXT_BUTTON_SELECTOR =
         By.text(Pattern.compile("next", Pattern.CASE_INSENSITIVE)).clickable(true);
     private static final BySelector SWITCH_CAMERA_BUTTON_SELECTOR =
         By.res(SUW_PACKAGE_NAME, "switch_camera_button");
     private static final BySelector WELCOME_TITLE_SELECTOR =
-        By.text(Pattern.compile("welcome", Pattern.CASE_INSENSITIVE));
+        By.text(Pattern.compile("welcome|hi there", Pattern.CASE_INSENSITIVE));
 
     /**
      * {@inheritDoc}
@@ -88,7 +91,8 @@ public class QRCodeProvisioningTest extends AbstractTestCase {
         }
         WidgetUtils.waitAndClick(getUiDevice(), NEXT_BUTTON_SELECTOR);
         UiObject2 frontCameraButton =
-            WidgetUtils.safeWait(getUiDevice(), SWITCH_CAMERA_BUTTON_SELECTOR);
+            WidgetUtils.safeWait(getUiDevice(), SWITCH_CAMERA_BUTTON_SELECTOR,
+                QR_READER_INSTALL_TIMEOUT, QR_READER_INSTALL_ATTEMPTS);
         if (frontCameraButton == null) {
             throw new UiObjectNotFoundException("Cannot identify QR reader");
         }
