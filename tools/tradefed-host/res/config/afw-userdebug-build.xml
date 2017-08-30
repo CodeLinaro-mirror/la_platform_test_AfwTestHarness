@@ -22,5 +22,6 @@
   <option name="compatibility:include-filter" value="AfwTestNfcProvisioningTestCases" />
   <option name="compatibility:include-filter" value="AfwTestQRCodeProvisioningTestCases" />
   <option name="compatibility:include-filter" value="AfwTestSuwDoProvisioningTestCases" />
+  <option name="compatibility:include-filter" value="AfwTestSuwPoProvisioningTestCases" />
 
 </configuration>
