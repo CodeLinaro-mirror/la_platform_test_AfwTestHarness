@@ -53,6 +53,8 @@ import java.util.Set;
 public class AfwTestEnvDumper extends AfwTestTargetPreparer implements ITargetCleaner {
 
     private static final String DUMP_FILE_NAME_SUFFIX = "EnvDump";
+    private static final String GET_ANDROID_BUILD_FINGERPRINT_CMD =
+            "getprop ro.build.fingerprint";
 
     @Option(name = "file-name-prefix",
             description = "Dump file name prefix, suggested to be test apk file name",
@@ -99,7 +101,23 @@ public class AfwTestEnvDumper extends AfwTestTargetPreparer implements ITargetCl
      * @return environment configuration as string
      */
     protected String getEnv(ITestDevice device) throws DeviceNotAvailableException {
-        return getAppVersions(device);
+        String androidBuild = getAndroidBuildFingerprint(device);
+        String appVersions = getAppVersions(device);
+
+        return Joiner.on(System.lineSeparator()).join(androidBuild, appVersions);
+    }
+
+    /**
+     * Gets device's Android build fingerprint.
+     *
+     * @param device testing device
+     * @return device's Android build fingerprint.
+     * @throws DeviceNotAvailableException if connection to the device was lost during execution of
+     *     the command.
+     */
+    private String getAndroidBuildFingerprint(ITestDevice device)
+            throws DeviceNotAvailableException {
+        return device.executeShellCommand(GET_ANDROID_BUILD_FINGERPRINT_CMD);
     }
 
     /**
